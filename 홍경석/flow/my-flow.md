@@ -3,7 +3,7 @@
 - 작성일: 2026-12-28 · 작성: 홍경석 (Claude와 함께 정리)
 - 상태: **개인 초안, 팀 논의 전.** 팀 파일 `flow/flow.md`의 재료입니다.
 - 개발 담당이라 **화면 안에서 무엇이 처리되는지**를 중심으로 적었습니다. 사용자의 마음은 [이서림 님 흐름](../../이서림/flow/my-flow.md)에 있습니다.
-- 화면: [1차 시연 초안](../MVP/demo.html) (<https://llm04p2team02-hong-eight.vercel.app>)
+- 화면: [1차 시연 초안](../MVP/v0.1/demo.html) (<https://llm04p2team02-hong-eight.vercel.app>)
 
 ## 1. 전체 흐름
 
