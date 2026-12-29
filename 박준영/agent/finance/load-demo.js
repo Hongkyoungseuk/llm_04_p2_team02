@@ -1,4 +1,4 @@
-/* 홍경석/MVP/demo.html에서 지원 데이터(S)와 판정 규칙(judge, stateOf)을 꺼내 옵니다. Node 전용.
+/* 홍경석/MVP/v0.1/demo.html에서 지원 데이터(S)와 판정 규칙(judge, stateOf)을 꺼내 옵니다. Node 전용.
  * 규칙을 베껴 오지 않고 시연 화면의 것을 그대로 쓰기 위한 파일입니다.
  * demo.html의 구조(주석 "5. 화면 그리기" 앞까지가 데이터와 규칙)가 바뀌면 여기서 오류가 납니다.
  */
@@ -6,7 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 
-const DEMO = path.join(__dirname, '..', '..', '..', '홍경석', 'MVP', 'demo.html');
+const DEMO = path.join(__dirname, '..', '..', '..', '홍경석', 'MVP', 'v0.1', 'demo.html');
 
 function loadDemo(file = DEMO) {
   const html = fs.readFileSync(file, 'utf8');
