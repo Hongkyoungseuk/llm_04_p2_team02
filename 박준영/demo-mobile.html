@@ -142,6 +142,25 @@ h1{letter-spacing:-.03em}
 .counts li{color:#8a8a90}
 .opts span{color:#48484c}
 .hero p,.me{color:#8a8a90}
+
+/* ───── 읽기 쉽게: 접기, 판정 칩, 조건 표시 ───── */
+.counts{gap:8px;margin:20px 0 24px}
+.counts button{display:flex;align-items:baseline;gap:6px;min-height:48px;padding:6px 16px;background:#fff;border:1px solid #d9d9de;border-radius:999px;color:#8a8a90}
+.counts button[aria-pressed=true]{background:#eaf0ff;border-color:#2f5bea;color:#1c1c1e}
+.counts b{font-size:24px}
+.stage>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px}
+.stage>summary::-webkit-details-marker{display:none}
+.stage>summary h2{flex:1}
+.stage>summary::after{content:"";flex:none;width:9px;height:9px;margin:0 6px 0 0;border-right:2px solid #8a8a90;border-bottom:2px solid #8a8a90;transform:rotate(-135deg)}
+.stage:not([open])>summary::after{transform:rotate(45deg)}
+.stage:not([open]){padding-bottom:22px}
+.fold{margin-top:10px}
+.fold>summary{cursor:pointer;font-weight:700;font-size:16px;color:#48484c;padding:10px 0;min-height:44px}
+.fold .todo{padding-bottom:6px}
+.fold .card:first-of-type{margin-top:4px}
+.d ul.cond{list-style:none;padding-left:0}
+.cond li{display:flex;gap:8px;padding:3px 0}
+.cond li>span{flex:none}
 </style>
 </head>
 <body>
@@ -218,7 +237,6 @@ h1{letter-spacing:-.03em}
   </div></div>
   <div class="wrap">
     <ul class="counts" id="counts"></ul>
-    <label class="filter"><input type="checkbox" id="openOnly"> 지금 신청할 수 있는 지원만 보기</label>
     <div id="stages"></div>
     <details class="excluded"><summary id="exTitle"></summary><div id="excluded"></div></details>
     <p class="notice">이 결과는 참고용입니다. 받을 수 있는지는 담당 기관이 최종 결정합니다. 신청하기 전에 공고 원문을 꼭 확인하세요.</p>
@@ -472,37 +490,53 @@ form.addEventListener('submit', e => {
   if (msg){ target.focus(); return; }
   user = u;
   results = S.map(s => judge(s, u));
+  resetUi();
   render();
   $('#formView').hidden = true; $('#resultView').hidden = false;
   scrollTo(0, 0); $('#resultTitle').focus({preventScroll:true});
 });
 $('#back').onclick = () => { $('#resultView').hidden = true; $('#formView').hidden = false; scrollTo(0, 0); $('#age').focus({preventScroll:true}); };
-$('#openOnly').onchange = render;
+// 화면에서 접고 펼친 상태. 다시 그려도 그대로 두고, 조건을 새로 넣으면 처음으로 돌림
+let ui;
+function resetUi(){ ui = {only:null, stageClosed:new Set(), todoOpen:new Set(), closedOpen:new Set(), done:new Set()}; }
+resetUi();
+
+// 카드에는 "받는 것"의 첫 문장만 (괄호 안 설명은 상세 화면에서)
+const shortGet = g => g.split(/\. /)[0].replace(/\s*\([^)]*\)/g, '').trim().replace(/\.$/, '');
 
 function card(r){
-  const why = r.verdict === 'no' ? r.no[0] : r.verdict === 'check' ? `확인할 것 ${r.ask.length}가지: ${r.ask[0]}` : r.yes.join(' ');
+  // 대상이 아닌 지원은 받는 것 대신 이유 한 줄
+  const line = r.verdict === 'no' ? r.no[0] : shortGet(r.s.get);
   return `<button type="button" class="card" data-id="${r.s.id}">
     <span class="tags"><span class="tag ${r.verdict}">${VERDICT[r.verdict]}</span><span class="tag state">${stateOf(r.s).text}</span></span>
-    <strong>${r.s.name}</strong><span class="get">${r.s.get}</span><span class="why">${why}</span></button>`;
+    <strong>${r.s.name}</strong><span class="${r.verdict === 'no' ? 'why' : 'get'}">${line}</span></button>`;
 }
 
 function render(){
   const jobLabel = OPTIONS.job.find(o => o[0] === user.job)[1].replace(/(에 다녀요|를 찾고 있어요|이에요|예요)$/, m => ({'에 다녀요':' 재직','를 찾고 있어요':' 찾는 중'}[m] || ''));
   const fit = results.filter(r => r.verdict !== 'no');
   const now = fit.filter(r => stateOf(r.s).open);
-  const only = $('#openOnly').checked;
   $('#resultTitle').innerHTML = now.length ? `지금 살펴볼 지원이 <span class="hl">${now.length}건</span> 있어요` : '지금 신청할 수 있는 지원을 찾지 못했어요';
   $('#me').textContent = [`만 ${user.age}세`, user.gu, STAGES[user.stage], jobLabel, user.rent === 'unknown' ? '' : user.rent].filter(Boolean).join(', ');
   const n = v => results.filter(r => r.verdict === v).length;
-  $('#counts').innerHTML = ['ok','check','no'].map(v => `<li><b>${n(v)}</b>${VERDICT[v]}</li>`).join('');
+  // 판정 칩: 누르면 그 판정만 보고, 다시 누르면 전체
+  $('#counts').innerHTML = ['ok','check'].map(v =>
+    `<li><button type="button" data-only="${v}" aria-pressed="${ui.only === v}"><b>${n(v)}</b>${VERDICT[v]}</button></li>`).join('');
 
-  const rank = r => (stateOf(r.s).open ? 0 : 2) + (r.verdict === 'ok' ? 0 : 1);
+  const byVerdict = (a, b) => (a.verdict === 'ok' ? 0 : 1) - (b.verdict === 'ok' ? 0 : 1);
   $('#stages').innerHTML = STAGES.map((name, i) => {
-    const list = fit.filter(r => r.s.st === i && (!only || stateOf(r.s).open)).sort((a, b) => rank(a) - rank(b));
+    const mine = fit.filter(r => r.s.st === i && (!ui.only || r.verdict === ui.only)).sort(byVerdict);
+    const list = mine.filter(r => stateOf(r.s).open);
+    const closed = mine.filter(r => !stateOf(r.s).open);
+    const closedName = closed.every(r => stateOf(r.s).text.includes('마감')) ? '마감된 지원' : '마감됐거나 접수 확인이 필요한 지원';
     const here = String(i) === user.stage;
-    return `<section class="stage ${here ? 'now' : ''}"><h2>${name}${here ? '<span class="here">지금 여기</span>' : ''}</h2>
-      <h3>할 일</h3><ul class="todo">${TODOS[i].map(t => `<li><label><input type="checkbox"><span>${t}</span></label></li>`).join('')}</ul>
-      <h3>살펴볼 지원 ${list.length}건</h3>${list.map(card).join('') || '<p class="empty">이 시기에 보여드릴 지원이 없습니다.</p>'}</section>`;
+    return `<details class="stage ${here ? 'now' : ''}" data-stage="${i}" ${ui.stageClosed.has(i) ? '' : 'open'}>
+      <summary><h2>${name}${here ? '<span class="here">지금 여기</span>' : ''}</h2></summary>
+      <details class="fold" data-fold="todo" ${ui.todoOpen.has(i) ? 'open' : ''}><summary>할 일 ${TODOS[i].length}개</summary>
+        <ul class="todo">${TODOS[i].map((t, k) => `<li><label><input type="checkbox" data-todo="${i}-${k}" ${ui.done.has(i + '-' + k) ? 'checked' : ''}><span>${t}</span></label></li>`).join('')}</ul></details>
+      <h3>살펴볼 지원 ${list.length}건</h3>${list.map(card).join('') || `<p class="empty">${ui.only ? `이 시기에 지금 신청할 수 있는 “${VERDICT[ui.only]}” 지원이 없습니다.` : '이 시기에 지금 신청할 수 있는 지원이 없습니다.'}</p>`}
+      ${closed.length ? `<details class="fold" data-fold="closed" ${ui.closedOpen.has(i) ? 'open' : ''}><summary>${closedName} ${closed.length}건 보기</summary>${closed.map(card).join('')}</details>` : ''}
+    </details>`;
   }).join('');
   const ex = results.filter(r => r.verdict === 'no');
   $('#exTitle').textContent = `대상이 아닌 지원 ${ex.length}건과 이유 보기`;
@@ -513,17 +547,36 @@ document.addEventListener('click', e => {
   const c = e.target.closest('.card');
   if (c) openDetail(Number(c.dataset.id));
 });
+$('#counts').addEventListener('click', e => {
+  const b = e.target.closest('[data-only]');
+  if (!b) return;
+  ui.only = ui.only === b.dataset.only ? null : b.dataset.only;
+  render();
+  $(`#counts [data-only="${b.dataset.only}"]`).focus({preventScroll:true});
+});
+// 접고 펼친 것과 체크한 할 일을 기억 (toggle은 위로 전달되지 않아 capture로 받음)
+$('#stages').addEventListener('toggle', e => {
+  const d = e.target, st = d.closest('.stage');
+  if (!st) return;
+  const i = Number(st.dataset.stage);
+  const set = d === st ? ui.stageClosed : d.dataset.fold === 'todo' ? ui.todoOpen : ui.closedOpen;
+  (d === st ? !d.open : d.open) ? set.add(i) : set.delete(i);
+}, true);
+$('#stages').addEventListener('change', e => {
+  const k = e.target.dataset.todo;
+  if (k) e.target.checked ? ui.done.add(k) : ui.done.delete(k);
+});
 
 function openDetail(id){
   const r = results.find(x => x.s.id === id), s = r.s;
-  const list = (t, a) => a.length ? `<h3>${t}</h3><ul>${a.map(x => `<li>${x}</li>`).join('')}</ul>` : '';
+  const list = (t, mark, a) => a.length ? `<h3>${t}</h3><ul class="cond">${a.map(x => `<li><span aria-hidden="true">${mark}</span>${x}</li>`).join('')}</ul>` : '';
   const other = s.conflict && results.find(x => x.s.id === s.conflict);
   $('#detailBody').innerHTML = `
     <div class="tags"><span class="tag ${r.verdict}">${VERDICT[r.verdict]}</span><span class="tag state">${stateOf(s).text}</span></div>
     <h2 id="dTitle">${s.name}</h2>
     <dl><dt>받는 것</dt><dd>${s.get}</dd><dt>신청 시기</dt><dd>${s.when}</dd><dt>운영</dt><dd>${s.gu && s.by === '구' ? s.gu : s.by === '시' ? '광주시(전남광주통합특별시)' : '정부'}</dd></dl>
     ${other && other.verdict !== 'no' && r.verdict !== 'no' ? `<p class="warn">“${other.s.name}”: 이 지원과 함께 받을 수 없습니다. 하나만 고르세요.</p>` : ''}
-    ${list('맞지 않는 조건', r.no)}${list('직접 확인할 것', r.ask)}${list('맞는 조건', r.yes)}
+    ${list('맞지 않는 조건', '❌', r.no)}${list('직접 확인할 것', '❓', r.ask)}${list('맞는 조건', '✅', r.yes)}
     <h3>공고에 적힌 문장</h3>${s.quote ? `<blockquote>${s.quote}</blockquote>` : '<p>아직 공식 공고 문장을 확인하지 못했습니다.</p>'}
     <h3>출처</h3><p>${s.level ? s.level + ' (공식 공고 미확인)' : '공식 안내'}, ${CHECKED_AT} 확인</p>
     <div class="acts"><a href="${s.url}" target="_blank" rel="noopener">${s.level ? '출처 보기' : '공식 안내 보기'}</a><button type="button" class="ghost" id="close">닫기</button></div>`;
