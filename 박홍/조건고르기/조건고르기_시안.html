@@ -39,13 +39,15 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:
 .scroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
 .scroll::-webkit-scrollbar{display:none}
 
-/* ── 채팅앱으로 가는 버튼: 메인화면 맨 아래에 고정 ── */
-#home{bottom:72px}
-.ask{position:absolute;left:0;right:0;bottom:0;height:72px;padding:9px 16px 13px;background:var(--paper);border-top:1px solid var(--line)}
-.ask a{display:flex;align-items:center;gap:10px;height:100%;padding:0 14px 0 16px;border-radius:8px;background:var(--ink);color:#fff;font-weight:700;font-size:16px;text-decoration:none;touch-action:manipulation}
-.ask a:active{transform:scale(.98)}
+/* ── 리스트로 볼 때만 맨 아래에 고정: 마이페이지와 채팅 (타일로 볼 때는 타일로 들어 있음) ── */
+.ask{display:none;position:absolute;left:0;right:0;bottom:0;height:72px;padding:9px 16px 13px;background:var(--paper);border-top:1px solid var(--line);gap:8px}
+.listing .ask{display:flex}
+.listing #home{bottom:72px}
+.ask>*{display:flex;align-items:center;justify-content:center;gap:8px;flex:1;border-radius:8px;font-weight:700;font-size:16px;text-decoration:none;touch-action:manipulation}
+.ask button{background:#dfe2ea;color:#3d4558}
+.ask a{background:var(--ink);color:#fff}
+.ask>*:active{transform:scale(.98)}
 .ask svg{width:24px;height:24px;flex:none}
-.ask svg:last-of-type{width:20px;height:20px;margin-left:auto;stroke-width:2.2}
 
 /* ── 메인화면 ── */
 .main{padding:18px 16px 28px}
@@ -110,14 +112,10 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:
 .minis{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:4px;margin-bottom:6px}
 .minis i{display:grid;place-items:center;border-radius:3px;background:rgb(255 255 255/.17);font-style:normal;font-size:calc(14px*var(--z));font-weight:600;min-height:0}
 .minis svg{width:calc(22px*var(--z));height:calc(22px*var(--z))}
-.minis.four{grid-template-columns:repeat(4,1fr)}
 .minis.one{grid-template-columns:1fr}
 .minis.one i{background:none}
 .minis.one svg{width:calc(38px*var(--z));height:calc(38px*var(--z));stroke-width:1.4}
 .pack .lab{padding:0 3px 1px}
-.dim{background:#dfe2ea;color:#4b5366}
-.dim .minis i{background:rgb(255 255 255/.55)}
-
 /* 알림 타일: 분야가 아니라 요약이라 연한 색 */
 .due{background:var(--amber-bg);color:var(--amber)}
 .due .m{font-size:calc(14px*var(--z));font-weight:600;line-height:1.2}
@@ -126,20 +124,84 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:
 .sum{background:var(--blue-bg);color:var(--ink)}
 .sum .in{display:flex;align-items:center;gap:14px;flex:1}
 .sum .num{font-size:calc(54px*var(--z));font-weight:300;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--blue)}
-.sum .txt{font-size:calc(14px*var(--z));line-height:1.55}
+.sum .txt{display:block;font-size:calc(14px*var(--z));line-height:1.55}
 .sum .txt b{font-weight:700}
 .sum.sq .in{display:block}
 .sum.sq .num{font-size:46px}
 .sum.sq .txt{font-size:15px;line-height:1.4;margin-top:4px}
-/* 문화: 왼쪽 큰 아이콘, 오른쪽 글, 아래 이름 (옆의 '살펴볼 지원' 타일과 같은 짜임) */
-.live .in{display:flex;align-items:center;gap:9px;flex:1;min-height:0}
-.live .in svg{width:64px;height:64px;flex:none;margin-left:-7px;stroke-width:1.3}
-.live .t{display:block;font-size:16px;font-weight:700;line-height:1.28;letter-spacing:-.015em;text-wrap:pretty}
-.live .s{display:block;font-size:14px;line-height:1.4;margin-top:3px}
-.live .lab{font-size:14px}
-.live.tight .in{gap:7px}
-.live.tight .in svg{width:50px;height:50px;margin-left:-5px;stroke-width:1.45}
-.live.tight .t{font-size:15px} .live.tight .s{font-size:13.5px}
+/* 기능 타일(리스트로 보기, 마이페이지, 채팅)과 문화: 아이콘 하나, 이름, 짧은 말 */
+a.tile{text-decoration:none}
+.fn svg{width:calc(42px*var(--z));height:calc(42px*var(--z));margin:-1px 0 auto -4px;stroke-width:1.45}
+.fn .lab{font-size:calc(15.5px*var(--z));font-weight:700;letter-spacing:-.02em}
+.fn .s{font-size:calc(13.5px*var(--z));line-height:1.35;white-space:nowrap}
+.fn.view{background:var(--blue-bg);color:var(--blue)}
+.fn.view .lab{font-size:calc(14.5px*var(--z));white-space:normal}
+.fn.my{background:#dfe2ea;color:#3d4558}
+.fn.chat{background:var(--ink)}
+.sum.mini .txt{display:none}
+/* 납작한 타일: 곧 끝나는 지원, 마이페이지에서 켠 다른 분야 */
+.flat{flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;padding:4px 12px}
+.flat b{font-size:calc(15px*var(--z));font-weight:600;line-height:1.3}
+.flat .n{display:flex;align-items:center;gap:2px;margin-left:auto;font-size:calc(15px*var(--z));font-weight:700;white-space:nowrap}
+[aria-expanded=true].flat .n svg{transform:rotate(180deg)}
+.flat .n svg{width:18px;height:18px;stroke-width:2.2}
+.flat.end{background:var(--amber-bg);color:var(--amber)}
+.flat .d{font-size:calc(25px*var(--z));font-weight:300;letter-spacing:-.03em;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.flat.dim{background:#e9ebf1;color:#4b5366}
+.flat>svg{width:26px;height:26px;flex:none}
+.flat.dim b,.flat.dim .s{display:block}
+.flat.dim .s{font-size:calc(13px*var(--z));line-height:1.3}
+
+/* ── 리스트로 보기 ── */
+.lst{animation:fade .2s}
+.still .lst{animation:none}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.l-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.l-top b{display:block;font-size:calc(20px*var(--z));letter-spacing:-.015em;line-height:1.35}
+.l-top p span{color:var(--sub);font-size:calc(14px*var(--z))}
+.l-top button{display:flex;align-items:center;gap:7px;min-height:46px;padding:0 12px;border-radius:var(--r);background:var(--blue-bg);color:var(--blue);font-weight:600;font-size:calc(14.5px*var(--z));white-space:nowrap}
+.l-top button svg{width:20px;height:20px}
+.lst .flat{display:flex;width:100%;min-height:calc(54px*var(--z));border-radius:var(--r)}
+.lst section{margin-top:22px}
+.lst h2{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:10px;padding:7px 0;background:var(--paper);border-bottom:2px solid var(--c);font-size:calc(17px*var(--z));letter-spacing:-.01em}
+.lst h2 .ic{width:calc(32px*var(--z));height:calc(32px*var(--z));border-radius:4px;background:var(--c);color:#fff;display:grid;place-items:center;flex:none}
+.lst h2 .ic svg{width:calc(20px*var(--z));height:calc(20px*var(--z))}
+.lst h2 small{font-size:calc(14px*var(--z));font-weight:500;color:var(--sub)}
+.lst h2 .n{margin-left:auto;font-size:calc(15px*var(--z));font-weight:600;white-space:nowrap}
+.lst li+li{border-top:1px solid var(--line)}
+.lr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 12px;align-items:center;width:100%;min-height:calc(58px*var(--z));padding:9px 0}
+.lr b{font-size:calc(16px*var(--z));font-weight:600;line-height:1.35}
+.lr b em{font-style:normal;font-size:12.5px;font-weight:600;color:var(--c);margin-left:6px}
+.lr .g{grid-column:1;color:var(--sub);font-size:calc(14.5px*var(--z));line-height:1.4;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.lr .v{grid-column:2;grid-row:1/span 2;white-space:nowrap}
+.lr:active{background:#f0f2f7}
+.lst h3{font-size:calc(14.5px*var(--z));color:var(--sub);padding:14px 0 2px;border-top:1px solid var(--line)}
+.lst .todo label{padding:11px 0}
+.more-b{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;min-height:48px;border-top:1px solid var(--line);color:var(--sub);font-weight:600;font-size:calc(15px*var(--z))}
+.more-b svg{width:18px;height:18px;stroke-width:2.2}
+
+/* ── 마이페이지 ── */
+.my-c{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:8px 8px 8px 16px;font-size:calc(16px*var(--z))}
+.my-c button{flex:none;min-height:44px;padding:0 14px;border-radius:6px;background:var(--blue-bg);color:var(--blue);font-weight:700;font-size:calc(15px*var(--z))}
+.two{border:0;margin:0;padding:0;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.two label{position:relative;display:block}
+.two input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.two span{display:flex;align-items:center;justify-content:center;gap:9px;min-height:56px;border:1px solid #cdd2de;border-radius:8px;background:#fff;font-size:calc(16px*var(--z))}
+.two svg{width:24px;height:24px}
+.two input:checked+span{border-color:var(--blue);background:var(--blue-bg);color:var(--blue);font-weight:700;box-shadow:inset 0 0 0 1px var(--blue)}
+.two input:focus-visible+span,.sw input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.body .hint{color:var(--sub);font-size:calc(14.5px*var(--z));margin:-4px 0 6px}
+.sw li+li{border-top:1px solid var(--line)}
+.sw label{display:flex;align-items:center;gap:12px;min-height:calc(58px*var(--z));cursor:pointer}
+.sw .ic{width:36px;height:36px;border-radius:4px;background:var(--c);color:#fff;display:grid;place-items:center;flex:none}
+.sw .ic svg{width:21px;height:21px}
+.sw b{display:block;font-size:calc(16px*var(--z));font-weight:600;line-height:1.35}
+.sw .g{display:block;color:var(--sub);font-size:calc(14px*var(--z));line-height:1.35}
+.sw input{appearance:none;flex:none;width:50px;height:30px;margin:0 0 0 auto;border-radius:15px;background:#aab1c0;position:relative;cursor:pointer;transition:background .15s}
+.sw input::before{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw input:checked{background:var(--blue)}
+.sw input:checked::before{transform:translateX(20px)}
+.sw input:disabled{opacity:.45;cursor:default}
 
 /* 폭 360px쯤의 좁은 휴대폰: 작은 타일의 이름을 조금 줄임 */
 .narrow .pack .lab,.narrow .due .lab{font-size:13px;letter-spacing:-.03em}
@@ -157,7 +219,6 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:
 .kid b{font-size:calc(14.5px*var(--z));font-weight:600;line-height:1.3}
 .kid span{font-size:calc(13px*var(--z));margin-top:auto;padding-top:4px;opacity:.95}
 .kid:active{transform:scale(.97)}
-.kid.off{background:#fff;color:#4b5366}
 
 /* ── 안쪽 화면 ── */
 .layer{position:absolute;inset:0;background:var(--paper);overflow-y:auto;scrollbar-width:none;animation:slide .24s cubic-bezier(.2,.7,.2,1)}
@@ -370,6 +431,7 @@ blockquote{margin:0;padding:14px 16px;background:#f0f2f7;border-radius:var(--r);
       <div class="top"><div><h1>광주 생활 도우미</h1><p id="tags"></p></div>
         <button class="edit" type="button" id="edit"></button></div>
       <div class="grid" id="grid"></div>
+      <div class="lst" id="list" hidden></div>
       <p class="sr" id="say" aria-live="polite"></p>
       <p class="foot">2026년 12월 29일 기준이에요. 최종 자격은 담당 기관이 정합니다.</p>
     </div></main>
@@ -873,7 +935,8 @@ const I = {
   gym:'M4 9.500v5M7 7v10M17 7v10M20 9.500v5M7 12h10', frame:'M4 4.500h16v15H4zM4 16l4.500-4.500 3.500 3.500 3-3 5 5M15 8.500h.01', music:'M7 15.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5zM17 13.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5zM9.500 18V6l10-2v12',
   book:'M4 5.5c3-1 5.5-.5 8 1 2.500-1.500 5-2 8-1V19c-3-1-5.500-.5-8 1-2.500-1.500-5-2-8-1zM12 6.500V20', suit:'M8.500 3.500 4 6v14.500h16V6l-4.500-2.500L12 9.500zM12 9.500v11M8.500 3.500h7M15 14.500h2',
   talk:'M12 4.500c-4.700 0-8.500 3-8.500 6.800 0 2.200 1.300 4.100 3.300 5.400l-.6 3.300 3.700-2.100c.7.100 1.400.200 2.100.200 4.700 0 8.500-3 8.500-6.800S16.700 4.500 12 4.500zM8.300 11.300h.01M12 11.300h.01M15.700 11.300h.01',
-  down:'M6 9.500l6 6 6-6', next:'M9.500 5.500 16 12l-6.500 6.500', back:'M14.500 5.500 8 12l6.500 6.500', tune:'M4 7.500h9M17 7.500h3M4 16.500h3M11 16.500h9M15 5.500v4M9 14.500v4',
+  list:'M9 6h11.500M9 12h11.500M9 18h11.500M4 6h.01M4 12h.01M4 18h.01', tiles:'M4 4h9.500v9.500H4zM17 4h3v3.500h-3zM17 10.500h3v3h-3zM4 17h3.500v3H4zM11 17h9v3h-9z', me:'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4.500 20c.4-3.700 3.500-5.800 7.500-5.800s7.100 2.100 7.500 5.800',
+  down:'M6 9.5l6 6 6-6', next:'M9.500 5.500 16 12l-6.500 6.500', back:'M14.500 5.500 8 12l6.500 6.500', tune:'M4 7.500h9M17 7.500h3M4 16.500h3M11 16.500h9M15 5.500v4M9 14.500v4',
 };
 const icon = (n, cls = '') => `<svg viewBox="0 0 24 24" aria-hidden="true" class="${cls}"><path d="${I[n]}"/></svg>`;
 const VTXT = {ok:'맞아 보여요', check:'확인 필요'};
@@ -884,7 +947,7 @@ const CHAT = 'https://llm04p2team02-hong-eight.vercel.app/';
 
 /* ───────── 5. 상태 ───────── */
 const $ = q => document.querySelector(q);
-const S = {p:0, st:0, open:null, peek:false, route:[], done:{}, got:{}}; // got 받았다고 체크한 지원 // open 펼친 묶음, peek 큰 타일이 상세를 보이는 중
+const S = {p:0, st:0, open:null, peek:false, route:[], done:{}, got:{}, list:false, more:{}, show:{}}; // list 리스트로 보는 중, more 리스트에서 더 펼친 분야, show 마이페이지에서 켜고 끈 분야, // got 받았다고 체크한 지원 // open 펼친 묶음, peek 큰 타일이 상세를 보이는 중
 const person = () => ME; // 조건 고르기에서 고른 답으로 만든 결과 (아래 apply)
 const st = () => person().staged ? S.st : 0;
 const all = () => person().items;
@@ -897,35 +960,48 @@ const mainNow = () => pickMain(user(), f => now().filter(x => x.f === f).length)
 const large = () => user().age >= 65;
 const todos = () => stageTodos(user());
 const doneKey = i => `${st()}-${i}`;
+const loansOf = f => all().filter(x => x.aside && x.f === f);
+const closed = () => all().filter(x => !x.open);
+const FIELDS = ['home','money','job','family','shop','senior','move']; // 지원이 있을 수 있는 분야
+const others = () => [...FIELDS.filter(f => f !== mainNow().f && !inField(f).length), ...(closed().length ? ['closed'] : [])]; // 지금은 이 사람에게 필요 없는 것
+const otherSub = f => f === 'closed' ? `${closed().length}건` : loansOf(f).length ? `대출 ${loansOf(f).length}건` : f === 'move' ? '준비 중' : '맞는 지원 없음';
+const nameOf = f => f === 'closed' ? '올해 마감된 지원' : FIELD[f].name, iconOf = f => f === 'closed' ? 'closed' : FIELD[f].icon;
+const shown = f => S.show[f] ?? (f === 'culture' || !others().includes(f)); // 타일에 보일지: 따로 고르지 않았으면 지원이 있는 분야와 문화만
+const ending = () => now().filter(x => x.end), DDAY = `D-${31 - NOW.getDate()}`;
 const isGot = x => !!S.got[`${S.p}-${x.id}`];
 
 /* ───────── 6. 타일 배치: 이 함수가 "무엇을 크게 보일지"를 정함 ─────────
-   1) 고른 상황에서 가장 급한 분야 1개 → 큰 타일
+   1) 고른 상황에서 가장 급한 분야 1개 → 큰 타일. 그 오른쪽 위는 "리스트로 보기"
    2) 지원이 있는 나머지 분야 → 아이콘 묶음 (건수가 많은 순서)
-   3) 지원이 없는 분야와 올해 마감 → "다른 분야" 묶음 하나 */
+   3) 그 아래 한 줄은 문화 · 마이페이지 · 채팅
+   4) 더 아래는 납작한 타일: 곧 끝나는 지원, 마이페이지에서 켠 다른 분야
+   지원이 없는 분야와 올해 마감은 타일에 나오지 않고 리스트에서만 보임 */
 function plan(){
   const main = mainNow().f, cols = large() || grid.clientWidth < 310 ? 4 : 6; // 글자가 큰 화면과 아주 좁은 화면은 4칸
-  const packs = [...new Set(now().map(x => x.f))].filter(f => f !== main)
+  const packs = [...new Set(now().map(x => x.f))].filter(f => f !== main && shown(f))
     .sort((a, b) => inField(b).length - inField(a).length).map(f => ({k:'pack', key:f, f}));
-  const due = now().some(x => x.end) ? {k:'due', key:'due'} : null;
-  const todo = todos().length && !mainNow().todo.length ? {k:'todo', key:'todo'} : null; // 큰 타일이 다른 분야면 이사 할 일은 따로
-  const T = [], put = (t, c, r, w, h) => T.push({...t, c, r, w, h});
+  const M = [todos().length && !mainNow().todo.length && {k:'todo', key:'todo'}, ...packs].filter(Boolean); // 큰 타일이 다른 분야면 이사 할 일은 따로
+  const T = [], put = (t, c, r, w, h) => T.push({...t, c, r, w, h}), list = {k:'list', key:'list'}, sum = {k:'sum', key:'sum'};
+  const line = (row, r, h) => row.forEach((m, i) => put(m, 1 + i * cols / row.length, r, cols / row.length, h)); // 한 줄을 똑같이 나눔
   let r;
   if (cols === 6){
-    const M = [due, todo, ...packs, {k:'rest', key:'rest'}].filter(Boolean), a = M.shift(), b = M.shift();
     put({k:'big', key:main, f:main}, 1, 1, 4, 4);
-    put(a, 5, 1, 2, b ? 2 : 4); if (b) put(b, 5, 3, 2, 2);
-    r = 5;
-    const W = [{k:'sum', key:'sum'}, main !== 'culture' && {k:'live', key:'culture', f:'culture'}].filter(Boolean);
-    W.forEach((w, i) => { const m = M.shift(); if (!m) put(w, 1, r, 6, 2); else if (i % 2){ put(w, 1, r, 4, 2); put(m, 5, r, 2, 2); } else { put(m, 1, r, 2, 2); put(w, 3, r, 4, 2); } r += 2; });
-    while (M.length){ const row = M.splice(0, 3), w = 6 / row.length; row.forEach((m, i) => put(m, 1 + i * w, r, w, 2)); r += 2; }
+    put(list, 5, 1, 2, 2); r = 5;
+    if (!M.length) put({...sum, sq:1, mini:1}, 5, 3, 2, 2);
+    else {
+      put(M.shift(), 5, 3, 2, 2);
+      const m = M.shift(); if (m) put(m, 1, r, 2, 2); put(sum, m ? 3 : 1, r, m ? 4 : 6, 2); r += 2;
+    }
+    while (M.length){ const row = M.splice(0, 3), h = row.length > 1 ? 2 : 1; line(row, r, h); r += h; } // 하나만 남으면 납작하게
   } else {
-    put({k:'big', key:main, f:main}, 1, 1, 4, 3);
-    r = 4;
-    const M = [due, todo, ...packs, {k:'sum', key:'sum', sq:1}, {k:'rest', key:'rest'}].filter(Boolean);
-    while (M.length){ const row = M.splice(0, 2), w = 4 / row.length; row.forEach((m, i) => put(m, 1 + i * w, r, w, 2)); r += 2; }
-    if (!large() && main !== 'culture'){ put({k:'live', key:'culture', f:'culture'}, 1, r, 4, 2); r += 2; }
+    put({k:'big', key:main, f:main}, 1, 1, 4, 3); r = 4;
+    M.push(sum); M.splice(1, 0, list); // 첫 줄 오른쪽이 "리스트로 보기"
+    while (M.length){ const row = M.splice(0, 2), h = row.length > 1 || row[0].k === 'sum' ? 2 : 1; line(row.map(m => m.k === 'sum' && h > 1 && row.length > 1 ? {...m, sq:1} : m), r, h); r += h; }
   }
+  line([main !== 'culture' && shown('culture') && {k:'fn', key:'culture', f:'culture'}, {k:'fn', key:'my'}, {k:'fn', key:'chat'}].filter(Boolean), r, 2); r += 2;
+  if (ending().length) line([{k:'flat', key:'due'}], r++, 1);
+  const X = others().filter(shown).map(f => ({k:'flat', key:f}));
+  while (X.length) line(X.splice(0, 2), r++, 1);
   return {cols, T, rows:r - 1};
 }
 
@@ -957,17 +1033,11 @@ function brief(){
 }
 
 /* ───────── 7. 타일 속 내용 ───────── */
-const minis = (list, wide) => {
+const minis = list => {
   const show = list.length > 4 ? list.slice(0, 3) : list;
-  return `<span class="minis ${list.length === 1 ? 'one' : wide ? 'four' : ''}">${show.map(i => `<i>${icon(i)}</i>`).join('')}${list.length > 4 ? `<i>+${list.length - 3}</i>` : ''}</span>`;
+  return `<span class="minis ${list.length === 1 ? 'one' : ''}">${show.map(i => `<i>${icon(i)}</i>`).join('')}${list.length > 4 ? `<i>+${list.length - 3}</i>` : ''}</span>`;
 };
-const closed = () => all().filter(x => !x.open);
-function kidsOf(key){
-  if (key !== 'rest') return inField(key).map(x => ({id:x.id, icon:x.icon, name:x.short, sub:VTXT[x.v], c:FIELD[x.f].color}));
-  const k = ['home','job','family','senior','move'].filter(f => f !== mainNow().f && !inField(f).length ).map(f => ({field:f, icon:FIELD[f].icon, name:FIELD[f].name, sub:f === 'move' ? '준비 중' : '맞는 지원 없음', off:1}));
-  if (closed().length) k.push({field:'closed', icon:'closed', name:'올해 마감', sub:`${closed().length}건`, off:1});
-  return k;
-}
+const kidsOf = key => inField(key).map(x => ({id:x.id, icon:x.icon, name:x.short, sub:VTXT[x.v]}));
 function face(t){
   const n = t.f ? inField(t.f).length : 0;
   if (t.k === 'big'){
@@ -980,20 +1050,21 @@ function face(t){
   }
   if (t.k === 'pack'){
     const L = inField(t.f), one = L.length === 1;
+    if (t.h === 1) return {cls:'flat', c:FIELD[t.f].color, pack:!one, html:`${icon(one ? L[0].icon : FIELD[t.f].icon)}<b>${one ? L[0].name : FIELD[t.f].name}</b><span class="n">${one ? VTXT[L[0].v] + icon('next') : `${n}건${icon('down')}`}</span>`};
     return {cls:'pack', c:FIELD[t.f].color, pack:!one, html:`${minis(L.map(x => x.icon))}<span class="lab"><span>${one ? L[0].short : FIELD[t.f].name}</span>${one ? '' : `<span class="n">${n}${icon('down')}</span>`}</span>`};
   }
-  if (t.k === 'rest'){
-    const k = kidsOf('rest');
-    return {cls:'pack dim', pack:true, html:`${minis(k.map(x => x.icon), t.w > 3)}<span class="lab"><span>다른 분야</span><span class="n">${icon('down')}</span></span>`};
-  }
   if (t.k === 'todo') return {cls:'due plan', html:`<span class="m">${STAGES[st()]}</span><span class="d">${todos().filter((_, i) => !S.done[doneKey(i)]).length}</span><span class="lab">남은 할 일</span>`};
-  if (t.k === 'due') return {cls:'due', html:`<span class="m">12월</span><span class="d">31</span><span class="lab">끝나는 지원 ${now().filter(x => x.end).length}건</span>`};
+  if (t.k === 'list') return {cls:'fn view', html:`${icon('list')}<span class="lab">리스트로 보기</span>`};
+  if (t.k === 'fn'){
+    const [cls, ic, name, sub] = {culture:['', 'ticket', '문화', `행사 ${DATA.E.length}개`], my:['my', 'me', '마이페이지', '조건 · 설정'], chat:['chat', 'talk', '채팅', '물어보기']}[t.key];
+    return {cls:'fn ' + cls, c:t.f && FIELD[t.f].color, html:`${icon(ic)}<span class="lab"><span>${name}</span></span><span class="s">${sub}${t.key === 'chat' ? '<span class="sr">새 창으로 열려요</span>' : ''}</span>`};
+  }
+  if (t.key === 'due') return {cls:'flat end', html:`<span class="d">${DDAY}</span><b>12월 31일에 끝나는 지원</b><span class="n">${ending().length}건${icon('next')}</span>`};
+  if (t.k === 'flat') return {cls:'flat dim', html:`${icon(iconOf(t.key))}<span><b>${t.key === 'closed' ? '올해 마감' : nameOf(t.key)}</b><span class="s">${otherSub(t.key)}</span></span>`};
   if (t.k === 'sum'){
     const L = now(), ok = L.filter(x => x.v === 'ok').length;
-    return {cls:'sum' + (t.sq ? ' sq' : ''), html:`<span class="in"><span class="num">${L.length}</span><span class="txt" style="display:block">맞아 보여요 <b>${ok}건</b><br>확인 필요 <b>${L.length - ok}건</b></span></span><span class="lab">살펴볼 지원 모두</span>`};
+    return {cls:'sum' + (t.sq ? ' sq' : '') + (t.mini ? ' mini' : ''), html:`<span class="in"><span class="num">${L.length}</span><span class="txt">맞아 보여요 <b>${ok}건</b><br>확인 필요 <b>${L.length - ok}건</b></span></span><span class="lab">살펴볼 지원${t.mini ? '' : ' 모두'}</span>`};
   }
-  const e = DATA.E[0];
-  return {cls:'live', c:FIELD.culture.color, html:`<span class="in">${icon('ticket')}<span><span class="t">${e.name}</span><span class="s">무료 · 2월 14일까지</span></span></span><span class="lab"><span>문화</span><span>행사 ${DATA.E.length}개</span></span>`};
 }
 
 /* ───────── 8. 메인화면 그리기 ───────── */
@@ -1004,6 +1075,8 @@ function drawHome(){
   $('#phone').style.setProperty('--z', large() ? ($('#phone').clientWidth < 380 ? 1.05 : 1.2) : 1); // 작은 휴대폰에서는 덜 키움
   $('#tags').textContent = [...p.tags, p.staged ? STAGES[S.st] : ''].filter(Boolean).join(' · ');
   if (!S.peek) $('#say').textContent = '';
+  $('#phone').classList.toggle('listing', S.list); grid.hidden = S.list; $('#list').hidden = !S.list;
+  if (S.list) return drawList();
   const P = plan(), keep = new Set(P.T.map(t => t.key));
   if (S.open && !P.T.some(t => t.key === S.open)) S.open = null;
   grid.querySelectorAll('.panel').forEach(x => x.remove());
@@ -1012,7 +1085,10 @@ function drawHome(){
 
   P.T.forEach((t, i) => {
     let b = grid.querySelector(`[data-key="${t.key}"]`);
-    if (!b){ b = document.createElement('button'); b.type = 'button'; b.dataset.key = t.key; }
+    if (!b){ // 채팅만 다른 사이트로 가는 링크
+      b = document.createElement(t.key === 'chat' ? 'a' : 'button'); b.dataset.key = t.key;
+      if (t.key === 'chat') Object.assign(b, {href:CHAT, target:'_blank', rel:'noopener'}); else b.type = 'button';
+    }
     if (grid.children[i] !== b) (grid.moveBefore && b.parentNode ? grid.moveBefore(b, grid.children[i] || null) : grid.insertBefore(b, grid.children[i] || null));
     const f = face(t);
     b.className = 'tile ' + f.cls; b.dataset.k = t.k;
@@ -1030,10 +1106,10 @@ function drawHome(){
     cut = t.r + t.h;
     while (P.T.some(x => x.r < cut && x.r + x.h > cut)) cut++; // 옆의 큰 타일을 가르지 않는 줄까지 내려서 펼침
     const el = document.createElement('section');
-    el.className = 'panel'; el.setAttribute('aria-label', f ? f.name : '다른 분야');
-    el.style.cssText = `--c:${f ? f.color : '#4b5366'};--t:${f ? f.tint : '#e9ebf1'};--k:${large() || k.length === 2 || k.length === 4 ? 2 : 3};--nx:${(t.c - 1 + t.w / 2) * (u + g) - g / 2}px;top:${(cut - 1) * (h + g) + 2}px`;
-    el.innerHTML = `<header><h2>${f ? `${f.name} ${k.length}건` : '다른 분야'}</h2><button type="button" data-fold>접기</button></header>
-      <div class="kids">${k.map(x => `<button type="button" class="kid ${x.off ? 'off' : ''}" ${x.id ? `data-item="${x.id}"` : `data-field="${x.field}"`}>${icon(x.icon)}<b>${x.name}</b><span>${x.sub}</span></button>`).join('')}</div>`;
+    el.className = 'panel'; el.setAttribute('aria-label', f.name);
+    el.style.cssText = `--c:${f.color};--t:${f.tint};--k:${large() || k.length === 2 || k.length === 4 ? 2 : 3};--nx:${(t.c - 1 + t.w / 2) * (u + g) - g / 2}px;top:${(cut - 1) * (h + g) + 2}px`;
+    el.innerHTML = `<header><h2>${f.name} ${k.length}건</h2><button type="button" data-fold>접기</button></header>
+      <div class="kids">${k.map(x => `<button type="button" class="kid" data-item="${x.id}">${icon(x.icon)}<b>${x.name}</b><span>${x.sub}</span></button>`).join('')}</div>`;
     grid.querySelector(`[data-key="${S.open}"]`).after(el);
     extra = el.offsetHeight + g + 2;
   }
@@ -1043,7 +1119,7 @@ function drawHome(){
     s.left = (t.c - 1) * (u + g) + 'px'; s.top = y(t.r) + 'px';
     const w = t.w * (u + g) - g, ht = t.h * (h + g) - g;
     s.width = w + 'px'; s.height = ht + 'px';
-    if (t.k === 'big' || t.k === 'live'){ // 글이 길어 넘치면 아이콘이나 글을 줄임
+    if (t.k === 'big'){ // 글이 길어 넘치면 아이콘이나 글을 줄임
       const b = grid.querySelector(`[data-key="${t.key}"]`), c = b.cloneNode(true);
       c.removeAttribute('data-key'); c.style.cssText += `;transition:none;visibility:hidden;width:${w}px;height:auto`;
       grid.append(c); b.classList.toggle('tight', c.offsetHeight > ht); c.remove();
@@ -1065,10 +1141,12 @@ function peek(on){ // 큰 타일을 뒤집어 상세를 보이거나 다시 아�
 $('#home').addEventListener('click', e => { if (S.peek && !S.route.length && !e.composedPath().includes(grid.querySelector('.big'))) peek(false); }); // 다른 곳을 누르면 다시 아이콘으로 (타일 속은 다시 그려지므로 누른 순간의 경로로 확인)
 grid.addEventListener('click', e => {
   const kid = e.target.closest('.kid');
-  if (kid) return go(kid.dataset.item ? {t:'item', id:kid.dataset.item} : {t:'field', f:kid.dataset.field});
+  if (kid) return go({t:'item', id:kid.dataset.item});
   if (e.target.closest('[data-fold]')){ const k = S.open; S.open = null; drawHome(); return grid.querySelector(`[data-key="${k}"]`).focus(); }
   const b = e.target.closest('.tile'); if (!b) return;
   const {k, key} = b.dataset;
+  if (key === 'chat') return; // 링크 그대로 열림
+  if (k === 'list') return setList(true);
   if (k === 'big' && !S.peek) return peek(true);
   if (b.hasAttribute('aria-expanded')){
     S.open = S.open === key ? null : key; drawHome();
@@ -1080,6 +1158,52 @@ grid.addEventListener('click', e => {
   if (k === 'pack') return go({t:'item', id:inField(key)[0].id});
   go({t:'field', f:key});
 });
+
+/* ───────── 8-1. 리스트로 보기: 타일에 다 담지 못한 것까지 모두 보임 ─────────
+   곧 끝나는 지원 → 이사 할 일 → 큰 타일의 분야 → 나머지 분야 → 문화 → 다른 분야(타일에는 없는 것) */
+const KEEP = 4; // 분야마다 먼저 보이는 수. 하나만 남을 때는 그냥 다 보임
+function drawList(){
+  const main = mainNow(), L = now(), ok = L.filter(x => x.v === 'ok').length, F = f => FIELD[f];
+  const head = (ic, name, n, c, small) => `<h2 style="--c:${c}"><span class="ic">${icon(ic)}</span><span>${name}${small ? ` <small>${small}</small>` : ''}</span>${n ? `<span class="n">${n}</span>` : ''}</h2>`;
+  const row = (x, tag) => { const [c, t] = x.loan ? ['check', x.loan === 2 ? '집을 담보로' : '갚는 대출'] : isGot(x) ? ['ok', '받았어요'] : [x.v, VTXT[x.v]];
+    return `<li><button type="button" class="lr" data-item="${x.id}"><b>${x.name}${tag && x.who ? `<em>${x.who}</em>` : ''}</b><span class="g">${x.f === 'culture' ? x.when : x.amt || x.get}</span>${t ? `<span class="v ${c}">${t}</span>` : ''}</button></li>`; };
+  const field = f => {
+    const A = inField(f), loans = loansOf(f), n = A.length + loans.length, cut = !S.more[f] && n > KEEP + 1, td = f === main.f ? main.todo : [];
+    const who = A[0]?.who && A.every(x => x.who === A[0].who) ? A[0].who : ''; // 모두 한 분의 지원이면 제목에 한 번만
+    return `<section style="--c:${F(f).color}">${head(F(f).icon, F(f).name, f === 'culture' ? `행사 ${A.length}개` : A.length ? `${A.length}건` : '', F(f).color, who)}${td.length ? checks(td) : ''}
+      <ul${td.length ? ' style="border-top:1px solid var(--line)"' : ''}>${(cut ? A.slice(0, KEEP) : A).map(x => row(x, !who)).join('')}</ul>${!cut && loans.length ? `<h3>${loanName(loans)}</h3><ul>${loans.map(x => row(x, !who)).join('')}</ul>` : ''}${cut ? `<button type="button" class="more-b" data-more="${f}">${n - KEEP}${f === 'culture' ? '개' : '건'} 더 보기${icon('down')}</button>` : ''}</section>`;
+  };
+  const rest = FIELDS.filter(f => f !== main.f && inField(f).length + loansOf(f).length), left = others().filter(f => f === 'closed' || !loansOf(f).length); rest.sort((a, b) => inField(b).length - inField(a).length);
+  const html = `<div class="l-top"><p><b>살펴볼 지원 ${L.length}건</b><span>맞아 보여요 ${ok} · 확인 필요 ${L.length - ok}</span></p><button type="button" data-tiles>${icon('tiles')}타일로 보기</button></div>
+    ${ending().length ? `<button type="button" class="flat end" data-field="due"><span class="d">${DDAY}</span><b>12월 31일에 끝나는 지원</b><span class="n">${ending().length}건${icon('next')}</span></button>` : ''}
+    ${todos().length && !main.todo.length ? `<section style="--c:var(--blue)">${head('key', `${STAGES[st()]} 할 일`, '', 'var(--blue)')}${checks(todos())}</section>` : ''}
+    ${[main.f, ...rest, ...(main.f === 'culture' ? [] : ['culture'])].map(field).join('')}
+    ${left.length ? `<section style="--c:#5a6274">${head('tiles', '다른 분야', '', '#5a6274')}<ul>${left.map(f => `<li><button type="button" class="lr" data-field="${f}"><b>${nameOf(f)}</b><span class="v end">${otherSub(f)}</span></button></li>`).join('')}</ul></section>` : ''}`;
+  const el = $('#list'); if (el._html !== html) el.innerHTML = el._html = html; // 바뀐 것이 없으면 그대로 두어 초점과 스크롤을 지킴
+}
+function setList(on){
+  S.list = on; S.open = null; S.peek = false; drawHome(); $('#home').scrollTop = 0;
+  (on ? $('[data-tiles]') : grid.querySelector('[data-k=list]')).focus({preventScroll:true});
+}
+$('#list').addEventListener('click', e => {
+  const m = e.target.closest('[data-more]'), b = e.target.closest('[data-item],[data-field]');
+  if (e.target.closest('[data-tiles]')) return setList(false);
+  if (m){ const f = m.dataset.more, i = [...m.parentNode.querySelectorAll('.lr')].length, s = [...$('#list').children].indexOf(m.parentNode); S.more[f] = true; drawList(); return $('#list').children[s].querySelectorAll('.lr')[i].focus({preventScroll:true}); }
+  if (b) go(b.dataset.item ? {t:'item', id:b.dataset.item} : {t:'field', f:b.dataset.field});
+});
+
+/* ───────── 8-2. 마이페이지: 내 조건, 보는 방식, 타일에 보일 분야, 받은 지원 ───────── */
+function myView(){
+  const main = mainNow().f, off = others(), on = FIELDS.filter(f => f !== main && !off.includes(f)), got = all().filter(isGot);
+  const sw = f => `<li><label><span class="ic" style="--c:${off.includes(f) ? '#7a8296' : FIELD[f].color}">${icon(iconOf(f))}</span><span><b>${nameOf(f)}</b><span class="g">${f === main ? '크게 보이는 타일이라 끌 수 없어요' : off.includes(f) ? otherSub(f) : f === 'culture' ? `행사 ${DATA.E.length}개` : `${inField(f).length}건`}</span></span><input type="checkbox" role="switch" data-show="${f}" ${f === main ? 'checked disabled' : shown(f) ? 'checked' : ''}></label></li>`;
+  const way = (v, ic, t) => `<label><input type="radio" name="view" value="${v}" ${(v === 'list') === S.list ? 'checked' : ''}><span>${icon(ic)}${t}</span></label>`;
+  return `<div class="head light" style="--t:#e9ebf1">${backBtn}<h2 tabindex="-1">마이페이지</h2></div><div class="body">
+    <section><h3>내 조건</h3><div class="my-c"><span>${$('#tags').textContent}</span><button type="button" data-edit>바꾸기</button></div></section>
+    <section><h3>보는 방식</h3><fieldset class="two"><legend class="sr">보는 방식</legend>${way('tile', 'tiles', '타일')}${way('list', 'list', '리스트')}</fieldset></section>
+    <section><h3>타일에 보일 분야</h3><p class="hint">꺼도 리스트에서는 볼 수 있어요.</p><ul class="sw">${[main, ...on, ...(main === 'culture' ? [] : ['culture']), ...off].map(sw).join('')}</ul></section>
+    <section><h3>받은 지원 ${got.length ? `${got.length}건` : ''}</h3>${got.length ? rows(got) : '<p class="hint" style="margin:0">아직 없어요. 지원을 눌러 “받았어요”에 체크하면 여기에 모여요.</p>'}</section>
+    <p class="note">고른 내용은 저장하거나 보내지 않아요.</p></div>`;
+}
 
 /* ───────── 9. 안쪽 화면 ───────── */
 const backBtn = `<button type="button" class="back" data-back>${icon('back')}뒤로</button>`;
@@ -1094,8 +1218,9 @@ function fieldView(f){
   if (f === 'sum'){ const L = now(), loan = all().filter(x => x.aside);
     return `<div class="head light" style="--t:var(--blue-bg)">${backBtn}<h2 tabindex="-1">살펴볼 지원 ${L.length}건</h2><p>${$('#tags').textContent}</p></div><div class="body">${sec('조건이 맞아 보여요', L.filter(x => x.v === 'ok'))}${sec('확인이 필요해요', L.filter(x => x.v === 'check'))}${sec(loanName(loan), loan)}</div>`; }
   if (f === 'todo') return `<div class="head light" style="--t:var(--blue-bg)">${backBtn}<h2 tabindex="-1">${STAGES[st()]} 할 일</h2></div><div class="body" style="--c:var(--blue)">${checks(todos())}</div>`;
+  if (f === 'my') return myView();
   if (f === 'closed') return `<div class="head light" style="--t:#e9ebf1">${backBtn}<h2 tabindex="-1">올해 마감된 지원</h2><p>내년 신청 시기를 미리 볼 수 있어요.</p></div><div class="body">${rows(closed())}</div>`;
-  const GROUPS = ['돌봄','건강','생활비','교통','일·여가','보훈'], loans = all().filter(x => x.aside && x.f === f);
+  const GROUPS = ['돌봄','건강','생활비','교통','일·여가','보훈'], loans = loansOf(f);
   const F = FIELD[f], L = inField(f), main = mainNow().f === f, td = main ? mainNow().todo : [];
   const list = f === 'culture' ? `<section><h3>볼 수 있는 행사 ${L.length}개</h3>${rows(L)}</section>` : L.some(x => x.g) ? [...new Set(L.map(x => x.g))].sort((a, b) => GROUPS.indexOf(a) - GROUPS.indexOf(b)).map(g => `<section><h3>${g}</h3>${rows(L.filter(x => x.g === g).sort((a, b) => a.near - b.near), false, true)}</section>`).join('') + sec(loanName(loans), loans)
     : sec('조건이 맞아 보여요', L.filter(x => x.v === 'ok')) + sec('확인이 필요해요', L.filter(x => x.v === 'check')) + sec(loanName(loans), loans);
@@ -1103,7 +1228,7 @@ function fieldView(f){
   return `<div style="--c:${F.color}"><div class="head">${backBtn}<h2 tabindex="-1">${F.name}</h2><p>${main ? mainNow().why : f === 'culture' ? '쉬는 날 가 볼 곳' : L.length ? `살펴볼 지원 ${L.length}건` : '지금은 보여드릴 지원이 없어요'}</p></div>
     <div class="body">${td.length ? `<section><h3>${STAGES[st()]} 할 일</h3>${checks(td)}</section>` : ''}
     ${main && !td.length && brief().on ? '<p class="note" style="margin:0 0 20px">받은 지원은 눌러서 "받았어요"에 체크해 주세요.</p>' : ''}
-    ${L.length ? list : `<p>${none}</p><p style="margin-top:20px"><button type="button" class="go" data-edit>조건 바꾸기</button></p>`}</div></div>`;
+    ${L.length || loans.length ? list : `<p>${none}</p><p style="margin-top:20px"><button type="button" class="go" data-edit>조건 바꾸기</button></p>`}</div></div>`;
 }
 function itemView(id){
   const x = find(id), F = FIELD[x.f] || {color:'#4b5366'}, dots = a => `<ul class="dots">${a.map(t => `<li>${t}</li>`).join('')}</ul>`;
@@ -1125,7 +1250,7 @@ function drawLayers(){
   const box = $('#layers'), R = S.route;
   while (box.children.length > R.length) box.lastChild.remove();
   R.forEach((r, i) => {
-    const sig = JSON.stringify(r) + S.p + S.st + (r.t === 'field' ? JSON.stringify(S.got) : ''), old = box.children[i];
+    const sig = JSON.stringify(r) + S.p + S.st + (r.t === 'field' ? JSON.stringify([S.got, S.show, S.list]) : ''), old = box.children[i];
     if (old?.dataset.sig === sig) return;
     const w = document.createElement('div'); w.innerHTML = layerHtml(r); const el = w.firstElementChild; el.dataset.sig = sig;
     const y = old?.scrollTop; old ? old.replaceWith(el) : box.append(el); if (y && r.t === 'field') el.scrollTop = y;
@@ -1145,12 +1270,13 @@ function after(){
   if (!S.route.length) S.peek = false; // 돌아오면 큰 타일은 다시 아이콘과 한 줄
   drawLayers(); drawHome();
   const d = lastFocus?.dataset; // 펼친 칸은 다시 그려지므로 같은 아이콘을 찾아 초점을 돌려줌
-  if (d && !lastFocus.isConnected) lastFocus = grid.querySelector(d.item ? `.kid[data-item="${d.item}"]` : `.kid[data-field="${d.field}"]`);
+  if (d && !lastFocus.isConnected) lastFocus = (S.list ? $('#list') : grid).querySelector(d.item ? `[data-item="${d.item}"]` : `[data-field="${d.field}"]`);
   (S.route.length ? $('#layers').lastChild.querySelector('h2') : lastFocus?.isConnected ? lastFocus : $('#edit')).focus({preventScroll:true}); }
 addEventListener('popstate', e => { const s = e.state || {}; if (s.set){ fixing = !!s.fixing; return drawSetup(s.set, true); } if (!$('#setup').hidden) toMain(true); S.route = s.route || []; after(); });
 addEventListener('keydown', e => { if (e.key !== 'Escape' || !$('#setup').hidden) return; if (S.route.length) back(); else if (S.peek) peek(false); else if (S.open) grid.querySelector('[data-fold]').click(); });
 
-$('#ask').innerHTML = `<a href="${CHAT}" target="_blank" rel="noopener">${icon('talk')}채팅으로 물어보기<span class="sr">새 창으로 열려요</span>${icon('next')}</a>`;
+$('#ask').innerHTML = `<button type="button">${icon('me')}마이페이지</button><a href="${CHAT}" target="_blank" rel="noopener">${icon('talk')}채팅<span class="sr">새 창으로 열려요</span></a>`;
+$('#ask button').onclick = () => go({t:'field', f:'my'});
 $('#edit').innerHTML = `${icon('tune')}바꾸기`;
 const reEdit = () => { fixing = false; toSetup('sum', {from:'main'}); }; // 바꾸기: 처음부터가 아니라 고른 내용을 모아 둔 확인 화면으로
 $('#edit').onclick = reEdit;
@@ -1162,7 +1288,9 @@ $('#layers').addEventListener('click', e => {
 document.addEventListener('change', e => {
   const d = e.target.dataset;
   if (d.got){ S.got[`${S.p}-${d.got}`] = e.target.checked; drawLayers(); return drawHome(); }
-  if (d.todo){ S.done[doneKey(d.todo)] = e.target.checked; return drawHome(); }
+  if (d.todo){ S.done[doneKey(d.todo)] = e.target.checked; return e.target.closest('#list') || drawHome(); }
+  if (d.show){ S.show[d.show] = e.target.checked; return drawHome(); }
+  if (e.target.name === 'view'){ S.list = e.target.value === 'list'; S.open = null; drawHome(); $('#home').scrollTop = 0; }
 });
 
 /* ══════════ 조건 고르기 ══════════
@@ -1311,7 +1439,7 @@ function prev(){
   if (want === 'main') return toMain();
   toSetup(want, {rev:true});
 }
-function useExample(i){ A = structuredClone({...BLANK, ...EXAMPLES[i].a}); S.got = {}; S.done = {}; }
+function useExample(i){ A = structuredClone({...BLANK, ...EXAMPLES[i].a}); S.got = {}; S.done = {}; S.show = {}; S.more = {}; }
 
 $('#setup').addEventListener('click', e => {
   const t = e.target, g = t.closest('[data-gu]'), s = t.closest('[data-step]'), f = t.closest('[data-fix]'), x = t.closest('[data-ex]');
@@ -1352,15 +1480,17 @@ $('.side').addEventListener('click', e => {
   document.querySelector('#order [aria-current]')?.focus();
 });
 
-/* 주소 뒤에 #ex=0&at=gu 처럼 붙이면 예시 인물(0 지수, 1 유진, 2 현우)을 채운 뒤 그 화면부터 열림. gu, sit, st(이사 단계)로 답을 바꿀 수 있음. at=main은 메인화면,
-   메인화면에서는 open=money, view=field:home, peek=1, got=b3,b4, done=0도 쓸 수 있음 (발표·캡처용) */
+/* 주소 뒤에 #ex=0&at=gu 처럼 붙이면 예시 인물(0 지수, 1 유진, 2 현우)을 채운 뒤 그 화면부터 열림. age, gu, sit, st(이사 단계)로 답을 바꿀 수 있음. at=main은 메인화면,
+   메인화면에서는 open=money, view=field:home, peek=1, got=b3,b4, done=0, mode=list, show=family,move도 쓸 수 있음 (발표·캡처용) */
 const H = new URLSearchParams(location.hash.slice(1));
 if (H.has('ex')) useExample(Math.min(+H.get('ex') || 0, EXAMPLES.length - 1));
+if (H.has('age')) A.age = +H.get('age');
 if (H.has('gu')) A.gu = H.get('gu');
 if (H.has('sit')) A.sit = H.get('sit').split(',').filter(k => SITS[k]);
 if (H.has('st') && has('move')) A.stage = Math.min(+H.get('st') || 0, 3);
 const first = H.get('at') === 'main' && !firstLeft() ? 'main' : active().some(s => s.id === H.get('at')) && (H.get('at') !== 'sum' || !firstLeft()) ? H.get('at') : 'start';
 if (first === 'main'){
+  S.list = H.get('mode') === 'list'; (H.get('show') || '').split(',').filter(Boolean).forEach(f => S.show[f] = true);
   toMain(true); S.open = H.get('open'); S.peek = H.get('peek') === '1';
   (H.get('got') || '').split(',').filter(Boolean).forEach(id => S.got[`${S.p}-${id}`] = true); (H.get('done') || '').split(',').filter(Boolean).forEach(i => S.done[doneKey(i)] = true);
   if (H.get('view')){ const [t, v] = H.get('view').split(':'); S.route = [t === 'item' ? {t, id:v} : {t, f:v}]; }
