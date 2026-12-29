@@ -1,0 +1,150 @@
+const log = document.querySelector('#log');
+const intro = document.querySelector('#intro');
+const known = document.querySelector('#known');
+const form = document.querySelector('#form');
+const input = document.querySelector('#message');
+const send = document.querySelector('#send');
+const reset = document.querySelector('#reset');
+
+// 대화는 저장하지 않는다. 새로고침하면 사라진다.
+let state = null;
+
+function make(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text !== undefined) element.textContent = text;
+  return element;
+}
+
+function pairs(list, entries) {
+  for (const { label, value, check } of entries) {
+    const row = make('div');
+    const cell = make('dd');
+    cell.append(make('span', check ? 'check' : '', value));
+    row.append(make('dt', '', label), cell);
+    list.append(row);
+  }
+  return list;
+}
+
+function policyItem({ title, onlyFor, fields, benefit, links }) {
+  const item = make('li', 'policy');
+  item.append(make('h2', '', title));
+  if (onlyFor) item.append(make('p', 'only', `${onlyFor} 대상 정책이에요`));
+  item.append(pairs(make('dl', 'fields'), fields));
+  if (benefit) item.append(make('p', 'benefit short', benefit));
+  const row = make('p', 'links');
+  for (const { label, url } of links) {
+    if (!/^https?:\/\//.test(url)) continue;
+    const link = make('a', '', label);
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    row.append(link);
+  }
+  item.append(row);
+  return item;
+}
+
+// 지원 내용이 세 줄을 넘을 때만 펼치기 버튼을 단다.
+function addToggles(items) {
+  for (const item of items) {
+    const benefit = item.querySelector('.benefit');
+    if (!benefit || benefit.scrollHeight <= benefit.clientHeight + 1) continue;
+    const button = make('button', 'plain', '지원 내용 모두 보기');
+    button.type = 'button';
+    button.setAttribute('aria-expanded', 'false');
+    button.addEventListener('click', () => {
+      const short = benefit.classList.toggle('short');
+      button.textContent = short ? '지원 내용 모두 보기' : '지원 내용 접기';
+      button.setAttribute('aria-expanded', String(!short));
+    });
+    benefit.after(button);
+  }
+}
+
+function showPolicies(items, more) {
+  const sheet = make('ol', 'sheet');
+  const first = items.map(policyItem);
+  sheet.append(...first);
+  log.append(sheet);
+  addToggles(first);
+  if (!more.length) return;
+  const button = make('button', 'more', `${more.length}개 더 보기`);
+  button.type = 'button';
+  button.addEventListener('click', () => {
+    const rest = more.map(policyItem);
+    sheet.append(...rest);
+    button.remove();
+    addToggles(rest);
+    rest[0].querySelector('a')?.focus({ preventScroll: true });
+  });
+  sheet.after(button);
+}
+
+function showKnown() {
+  const { sido, district, age, tags } = state ?? {};
+  const entries = [
+    sido && { label: '지역', value: [sido, district].filter(Boolean).join(' ') },
+    age && { label: '나이', value: `${age}세` },
+    tags?.length && { label: '찾는 지원', value: tags.join(', ') },
+  ].filter(Boolean);
+  known.replaceChildren();
+  pairs(known, entries);
+  known.hidden = !entries.length;
+}
+
+async function submit(message) {
+  intro.hidden = true;
+  reset.hidden = false;
+  send.disabled = true;
+  const mine = make('p', 'mine', message);
+  const answer = make('p', 'answer waiting', '찾고 있어요…');
+  log.append(mine, answer);
+  mine.scrollIntoView({ block: 'start' });
+  try {
+    const response = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message, state }),
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error);
+    state = data.state;
+    answer.className = 'answer';
+    answer.textContent = data.items.length ? `${data.items.length + data.more.length}개를 찾았어요. ${data.text}` : data.text;
+    if (data.items.length) showPolicies(data.items, data.more);
+    showKnown();
+    mine.scrollIntoView({ block: 'start' });
+  } catch (error) {
+    answer.className = 'answer failed';
+    answer.textContent = error instanceof TypeError ? '서버에 연결할 수 없어요. 서버가 켜져 있는지 확인해 주세요.' : error.message;
+    // 다시 보내기 쉽게 질문을 돌려놓는다.
+    if (!input.value) input.value = message;
+  } finally {
+    send.disabled = false;
+    input.focus({ preventScroll: true });
+  }
+}
+
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const message = input.value.trim();
+  if (!message || send.disabled) return;
+  input.value = '';
+  submit(message);
+});
+
+document.querySelector('#examples').addEventListener('click', ({ target }) => {
+  if (target.matches('button') && !send.disabled) submit(target.textContent);
+});
+
+reset.addEventListener('click', () => {
+  if (send.disabled) return;
+  state = null;
+  log.replaceChildren(intro);
+  intro.hidden = false;
+  reset.hidden = true;
+  showKnown();
+  input.focus();
+});
