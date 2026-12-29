@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { newState, reply } from '../src/chat.js';
+import { cleanState, newState, reply } from '../src/chat.js';
+import { knownAgeText } from '../src/present.js';
 import { search } from '../src/search.js';
 
 const TODAY = '2026-12-29';
@@ -8,7 +9,7 @@ const policy = (id, over = {}) => ({
   id, region: ['광주'], tags: ['월세'], ageStatus: 'limited', ageMin: 19, ageMax: 39,
   incomeStatus: 'none', applyStatus: 'none', applyEnd: null, closed: false, ...over,
 });
-const none = { onTopic: true, elsewhere: false, district: null, age: null, tags: [], declined: false };
+const none = { onTopic: true, elsewhere: false, district: null, age: null, birthYear: null, tags: [], declined: false };
 const ids = (policies, conditions) => search(policies, conditions, TODAY).items.map(({ policy: p }) => p.id);
 const user = { age: 27, tags: ['월세'] };
 
@@ -27,6 +28,25 @@ test('나이가 안 맞으면 빼고, 모르면 남겨서 확인 필요로 표�
   const list = [policy('A'), policy('B', { ageStatus: 'unknown', ageMin: null, ageMax: null }), policy('C', { ageStatus: 'none', ageMin: null, ageMax: null })];
   const { items } = search(list, { ...user, age: 50 }, TODAY);
   assert.deepEqual(items.map(({ policy: p, unknown }) => [p.id, unknown]), [['C', []], ['B', ['나이']]]);
+});
+
+test('태어난 연도로 말하면 가능한 두 나이 중 하나라도 맞는 정책을 남긴다', () => {
+  const list = [policy('A', { ageMax: 26 }), policy('B', { ageMin: 27 }), policy('C', { ageMax: 25 }), policy('D', { ageMin: 28 })];
+  assert.deepEqual(ids(list, { birthYear: 1999, tags: ['월세'] }), ['A', 'B']);
+  const out = reply({ ...none, birthYear: 1999, tags: ['월세'] }, newState(), list, TODAY);
+  assert.deepEqual([out.total, out.followUp, knownAgeText(out.state, TODAY)], [2, null, '1999년생 (만 26~27세)']);
+  assert.equal(knownAgeText(out.state, '2027-01-01'), '1999년생 (만 27~28세)');
+});
+
+test('나이와 태어난 연도는 마지막에 말한 것을 쓰고, 이상한 연도는 버린다', () => {
+  const say = (found, state) => reply({ ...none, ...found }, state, [policy('A')], TODAY).state;
+  const born = say({ birthYear: 1999, age: 24, tags: ['월세'] }, newState());
+  assert.deepEqual([born.age, born.birthYear], [null, 1999]);
+  const aged = say({ age: 30 }, born);
+  assert.deepEqual([aged.age, aged.birthYear, knownAgeText(aged, TODAY)], [30, null, '30세']);
+  assert.equal(say({ birthYear: 2050 }, aged).age, 30);
+  assert.equal(cleanState({ birthYear: 1800 }, []).birthYear, null);
+  assert.equal(cleanState({ birthYear: 1999 }, []).birthYear, 1999);
 });
 
 test('마감된 정책을 빼고 오늘까지인 정책은 남긴다', () => {

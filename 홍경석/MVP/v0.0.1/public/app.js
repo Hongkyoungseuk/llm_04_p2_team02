@@ -8,6 +8,7 @@ const reset = document.querySelector('#reset');
 
 // 대화는 저장하지 않는다. 새로고침하면 사라진다.
 let state = null;
+let knownAge = null;
 const PLACEHOLDER = input.placeholder;
 
 function make(tag, className, text) {
@@ -84,10 +85,10 @@ function showPolicies(items, more) {
 }
 
 function showKnown() {
-  const { district, age, tags } = state ?? {};
+  const { district, tags } = state ?? {};
   const entries = [
     district && { label: '지역', value: `광주 ${district}` },
-    age && { label: '나이', value: `${age}세` },
+    knownAge && { label: '나이', value: knownAge },
     tags?.length && { label: '찾는 지원', value: tags.join(', ') },
   ].filter(Boolean);
   known.replaceChildren();
@@ -112,6 +113,7 @@ async function submit(message) {
     const data = await response.json();
     if (!response.ok) throw new Error(data.error);
     state = data.state;
+    knownAge = data.knownAge;
     answer.className = 'answer';
     answer.textContent = data.items.length ? `${data.items.length + data.more.length}개를 찾았어요. ${data.text}` : data.text;
     if (data.items.length) showPolicies(data.items, data.more);
@@ -146,6 +148,7 @@ document.querySelector('#examples').addEventListener('click', ({ target }) => {
 reset.addEventListener('click', () => {
   if (send.disabled) return;
   state = null;
+  knownAge = null;
   input.placeholder = PLACEHOLDER;
   log.replaceChildren(intro);
   intro.hidden = false;

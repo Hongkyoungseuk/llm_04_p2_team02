@@ -1,6 +1,6 @@
 // 챗봇1이 뽑은 조건을 모아 되묻거나 검색한다.
 import { DISTRICTS } from './extract.js';
-import { search } from './search.js';
+import { isBirthYear, search } from './search.js';
 
 export const QUESTIONS = {
   tags: '어떤 지원을 찾으세요? 예: 월세, 취업, 대출, 교통비',
@@ -20,7 +20,7 @@ export function failText({ status, daily }) {
   return 'AI 서버가 붐벼 답을 받지 못했어요. 잠시 뒤 다시 보내 주세요.';
 }
 
-export const newState = () => ({ district: null, age: null, tags: [], asked: [], lastAsked: null });
+export const newState = () => ({ district: null, age: null, birthYear: null, tags: [], asked: [], lastAsked: null });
 
 // 브라우저가 보내온 조건은 믿지 않고 쓸 수 있는 값만 남긴다.
 export function cleanState(input, tagNames) {
@@ -28,6 +28,7 @@ export function cleanState(input, tagNames) {
   return {
     district: DISTRICTS.includes(input?.district) ? input.district : null,
     age: Number.isInteger(input?.age) && input.age > 0 && input.age < 120 ? input.age : null,
+    birthYear: isBirthYear(input?.birthYear) ? input.birthYear : null,
     tags: Array.isArray(input?.tags) ? input.tags.filter((tag) => tagNames.includes(tag)) : [],
     asked: Array.isArray(input?.asked) ? input.asked.filter((slot) => slots.includes(slot)) : [],
     lastAsked: slots.includes(input?.lastAsked) ? input.lastAsked : null,
@@ -37,7 +38,7 @@ export function cleanState(input, tagNames) {
 export function reply(found, state, policies, today) {
   const next = { ...state, asked: [...state.asked], lastAsked: null };
   if (found.elsewhere) return { type: 'notice', text: OUTSIDE, state };
-  const hasNew = found.district || found.age !== null || found.tags.length > 0;
+  const hasNew = found.district || found.age !== null || found.birthYear || found.tags.length > 0;
   if (!found.onTopic && !hasNew && !found.declined) {
     return { type: 'notice', text: NOTICE, state };
   }
@@ -46,7 +47,9 @@ export function reply(found, state, policies, today) {
   if (found.declined && !hasNew && state.lastAsked === 'age') return { type: 'notice', text: NO_AGE, state: next };
 
   if (found.district) next.district = found.district;
-  if (found.age !== null && found.age > 0 && found.age < 120) next.age = found.age;
+  // 나이와 태어난 연도는 마지막에 말한 것 하나만 쓴다. 함께 있으면 AI가 계산한 나이일 수 있어 연도를 쓴다.
+  if (isBirthYear(found.birthYear, today)) Object.assign(next, { birthYear: found.birthYear, age: null });
+  else if (found.age !== null && found.age > 0 && found.age < 120) Object.assign(next, { age: found.age, birthYear: null });
   if (found.tags.length) next.tags = found.tags;
 
   if (!next.tags.length && !next.asked.includes('tags') && !found.declined) {
@@ -58,7 +61,7 @@ export function reply(found, state, policies, today) {
   const result = search(policies, next, today);
   next.asked = next.asked.filter((slot) => slot !== 'tags');
   // 나이를 몰라도 결과를 먼저 보여주고, 나이는 그 뒤에 한 번만 묻는다.
-  const askAge = result.total > 0 && next.age === null && !next.asked.includes('age') && !found.declined;
+  const askAge = result.total > 0 && next.age === null && next.birthYear === null && !next.asked.includes('age') && !found.declined;
   if (askAge) {
     next.asked.push('age');
     next.lastAsked = 'age';
