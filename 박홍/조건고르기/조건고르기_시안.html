@@ -116,19 +116,6 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:
 .minis.one i{background:none}
 .minis.one svg{width:calc(38px*var(--z));height:calc(38px*var(--z));stroke-width:1.4}
 .pack .lab{padding:0 3px 1px}
-/* 알림 타일: 분야가 아니라 요약이라 연한 색 */
-.due{background:var(--amber-bg);color:var(--amber)}
-.due .m{font-size:calc(14px*var(--z));font-weight:600;line-height:1.2}
-.due .d{font-size:50px;font-weight:300;line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
-.due.plan{background:var(--blue-bg);color:var(--blue)}
-.sum{background:var(--blue-bg);color:var(--ink)}
-.sum .in{display:flex;align-items:center;gap:14px;flex:1}
-.sum .num{font-size:calc(54px*var(--z));font-weight:300;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--blue)}
-.sum .txt{display:block;font-size:calc(14px*var(--z));line-height:1.55}
-.sum .txt b{font-weight:700}
-.sum.sq .in{display:block}
-.sum.sq .num{font-size:46px}
-.sum.sq .txt{font-size:15px;line-height:1.4;margin-top:4px}
 /* 기능 타일(리스트로 보기, 마이페이지, 채팅)과 문화: 아이콘 하나, 이름, 짧은 말 */
 a.tile{text-decoration:none}
 .fn svg{width:calc(42px*var(--z));height:calc(42px*var(--z));margin:-1px 0 auto -4px;stroke-width:1.45}
@@ -136,9 +123,49 @@ a.tile{text-decoration:none}
 .fn .s{font-size:calc(13.5px*var(--z));line-height:1.35;white-space:nowrap}
 .fn.view{background:var(--blue-bg);color:var(--blue)}
 .fn.view .lab{font-size:calc(14.5px*var(--z));white-space:normal}
+.fn.view.low{flex-direction:row;align-items:center;justify-content:flex-start;gap:9px;padding-top:4px;padding-bottom:4px}
+.fn.view.low svg{width:calc(27px*var(--z));height:calc(27px*var(--z));margin:0;flex:none;stroke-width:1.8}
+.fn.view.low .s{display:none}
+/* 가운데 크기 분야 타일: 핵심 한 줄 */
+.mid{padding:calc(11px*var(--z)) calc(13px*var(--z))}
+.mid .why{display:block;font-size:calc(13.5px*var(--z));font-weight:500;line-height:1.35;opacity:.94;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mid .do{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:calc(17.5px*var(--z));font-weight:700;line-height:1.3;letter-spacing:-.015em;margin-top:2px}
+.mid .do i{font-style:normal;white-space:nowrap;margin-right:8px}
+.mid .who{display:flex;align-items:center;gap:7px}
+.mid .who svg{width:calc(28px*var(--z));height:calc(28px*var(--z));margin-left:-3px;stroke-width:1.5}
+.mid.tight{padding-top:8px;padding-bottom:7px}
+.mid.tight .do{font-size:calc(16px*var(--z))}
+.mid.xs .do{-webkit-line-clamp:1}
+.big.xl .why{font-size:calc(16px*var(--z))}
+.big.xl .do{font-size:calc(24.5px*var(--z))}
+.big.xl .cnt{font-size:calc(16px*var(--z))}
+.big.xl .split li{font-size:calc(23px*var(--z));padding:11px 0}
+.big.xl .lab{font-size:calc(18.5px*var(--z))}
+.big.xl .lab svg.f{width:calc(104px*var(--z));height:calc(104px*var(--z));margin:0 0 -12px -14px;stroke-width:1.1}
+.big.sm{padding:13px}
+.big.sm .do{font-size:calc(18.5px*var(--z))}
+.big.sm .lab{font-size:calc(15.5px*var(--z))}
+.big.sm .who{gap:6px}
+.big.sm .lab svg.f{width:40px;height:40px;margin:0 0 -3px -4px;stroke-width:1.45}
+.big.sm .split li,.big.sm .names b{font-size:calc(17px*var(--z))}
+.big.sm .rows li{font-size:14px}
+.big.sm .rows span{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.big.sm .rows b{flex:none;max-width:70%}
+.big.sm.xs .pips{display:none}
+.big.sm.xs .do{font-size:calc(17px*var(--z))}
+.big.xs{padding:12px 14px}
+.big.xs .do{font-size:calc(18.5px*var(--z));display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.big.xs .pips{margin-top:8px}
+.big.xs .cnt{margin-top:4px}
+.big.xs .lab svg.f{width:40px;height:40px;margin:0 0 -2px -4px}
+.big.xs .split{margin-top:2px}
+.big.xs .split li{font-size:calc(17.5px*var(--z));padding:4px 0}
+.big.xs .rows li:nth-child(n+4){display:none}
+.big.xs .list li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.big.xs .names span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.big.xs .names b{margin-top:4px}
 .fn.my{background:#dfe2ea;color:#3d4558}
 .fn.chat{background:var(--ink)}
-.sum.mini .txt{display:none}
 /* 납작한 타일: 곧 끝나는 지원, 마이페이지에서 켠 다른 분야 */
 .flat{flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;padding:4px 12px}
 .flat b{font-size:calc(15px*var(--z));font-weight:600;line-height:1.3}
@@ -204,7 +231,7 @@ a.tile{text-decoration:none}
 .sw input:disabled{opacity:.45;cursor:default}
 
 /* 폭 360px쯤의 좁은 휴대폰: 작은 타일의 이름을 조금 줄임 */
-.narrow .pack .lab,.narrow .due .lab{font-size:13px;letter-spacing:-.03em}
+.narrow .pack .lab{font-size:13px;letter-spacing:-.03em}
 
 /* 펼친 칸 */
 .panel{position:absolute;left:0;right:0;border-radius:var(--r);background:var(--t);padding:12px;animation:drop .28s cubic-bezier(.2,.7,.2,1)}
@@ -284,7 +311,7 @@ blockquote{margin:0;padding:14px 16px;background:#f0f2f7;border-radius:var(--r);
   position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;background:#fafcfe;color:var(--n)}
 #setup button:focus-visible,#setup select:focus-visible{outline:3px solid var(--n);outline-offset:2px}
 .s-top{flex:none;padding:14px 24px 0}
-.s-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.s-bar{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .s-bar i{height:5px;border-radius:3px;background:var(--l);overflow:hidden}
 .s-bar i::before{content:"";display:block;height:100%;width:var(--w,0%);border-radius:3px;background:var(--b);transition:width .3s cubic-bezier(.2,.7,.2,1)}
 .s-nav{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin-top:4px;font-size:15px;color:var(--s)}
@@ -389,7 +416,70 @@ blockquote{margin:0;padding:14px 16px;background:#f0f2f7;border-radius:var(--r);
 .sel select.has{background:var(--bb);border-color:var(--b);color:var(--b2);font-weight:700;box-shadow:inset 0 0 0 1px var(--b)}
 .sel svg{position:absolute;right:12px;top:17px;width:20px;height:20px;pointer-events:none;color:var(--s)}
 
-/* 확인: 지나온 길 */
+/* 고르면 바로 아래에 이어서 묻는 칸 */
+.pks{border:0;margin:24px 0 0;padding:0;min-width:0}
+.pks ul{display:grid;gap:10px}
+.pk{border:1px solid var(--l);border-radius:14px;background:#fff;overflow:hidden;transition:border-color .15s}
+.pk>label{position:relative;display:flex;align-items:center;gap:13px;min-height:74px;padding:11px 16px;cursor:pointer}
+.pk>label input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pk>label svg.f{width:40px;height:40px;flex:none;stroke-width:1.35;color:var(--b)}
+.pk b{display:block;font-size:17px;font-weight:600;line-height:1.35}
+.pk small{display:block;font-size:14px;color:var(--s)}
+.pk .box{position:static;flex:none;margin-left:auto}
+.pk.no>label{min-height:56px}
+.pk.no b{font-size:16px;font-weight:500}
+.pk.on{border-color:var(--b);box-shadow:inset 0 0 0 1px var(--b)}
+.pk.on>label{background:var(--bb)}
+.pk.on>label b{color:var(--b2);font-weight:700}
+.pk.on .box{background:var(--b);border-color:var(--b);color:#fff}
+.pk:has(>label input:focus-visible){outline:3px solid var(--n);outline-offset:2px}
+.pk-s{padding:2px 14px 16px;animation:s-open .22s cubic-bezier(.2,.7,.2,1)}
+@keyframes s-open{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.still .pk-s{animation:none}
+.pk-s .q{margin-top:14px}
+.pk-s .q legend{font-size:15px;margin-bottom:8px}
+.pk-s .q legend small{display:inline;font-size:13.5px}
+.pk-s .ch span{min-height:48px;font-size:15.5px}
+.pk-s .ch label:last-child:nth-child(5){grid-column:span 2}
+.five .stop{min-height:62px;padding:8px 16px}
+.five .dot{top:11px}
+.five li{padding-bottom:12px}
+
+/* 추천 순서: 위는 메인화면 미리 보기, 아래는 AI가 고른 순서 */
+.pv{display:flex;align-items:center;gap:20px;margin-top:18px;padding:14px 18px;border-radius:16px;background:var(--bb)}
+.pv-g{position:relative;flex:none;transition:height .3s}
+.pv-g i{position:absolute;border-radius:2.5px;display:grid;place-items:center;color:#fff;transition:left .3s cubic-bezier(.2,.7,.2,1),top .3s cubic-bezier(.2,.7,.2,1),width .3s cubic-bezier(.2,.7,.2,1),height .3s cubic-bezier(.2,.7,.2,1)}
+.pv-g svg{width:13px;height:13px}
+.pv-g .lg svg{width:22px;height:22px;stroke-width:1.5}
+.pv-t small{display:block;font-size:14px;color:var(--s)}
+.pv-t b{display:block;font-size:20px;line-height:1.35;margin-top:4px}
+.pv-t span{font-size:15px}
+.pv-t button{display:block;min-height:44px;color:var(--b2);font-weight:600;font-size:14.5px;text-decoration:underline;text-underline-offset:3px}
+.pr{border:0;margin:14px 0 0;padding:0;min-width:0}
+.pr ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pr label{position:relative;display:flex;align-items:center;gap:11px;min-height:62px;padding:8px 12px 10px;border:1px solid var(--l);border-radius:12px;background:#fff;cursor:pointer;overflow:hidden}
+.pr input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pr label:has(input:focus-visible){outline:3px solid var(--n);outline-offset:2px}
+.pr .no{flex:none;width:14px;font-size:16px;font-weight:700;color:var(--s);text-align:center;font-variant-numeric:tabular-nums}
+.pr .ic{flex:none;width:36px;height:36px;border-radius:5px;background:var(--c);color:#fff;display:grid;place-items:center}
+.pr .ic svg{width:21px;height:21px}
+.pr .nm{flex:1;min-width:0}
+.pr .nm b{display:block;font-size:16.5px;font-weight:600;line-height:1.3}
+.pr .nm small{display:block;font-size:13.5px;line-height:1.35;color:var(--s)}
+.pr .pc{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.pr .st{flex:none;color:#a9b3c9}
+.pr .st svg{width:26px;height:26px;stroke-width:1.6}
+.pr .bar{position:absolute;left:0;bottom:0;height:4px;background:var(--c);transition:width .3s cubic-bezier(.2,.7,.2,1)}
+.pr .on{background:var(--bb);border-color:var(--b);box-shadow:inset 0 0 0 1px var(--b)}
+.pr .on .st{color:var(--b)}
+.pr .on .st svg{fill:currentColor}
+
+.s-h{font-size:16px;margin:22px 0 0}
+.done .stop.none b{color:var(--s);font-weight:400}
+.done .dot{font-style:normal;background:#fafcfe}
+.done .dot:not(.on){border:2px dashed var(--dash);font-size:17px;font-weight:500}
+.done .dot.on{background:var(--b)}
+/* 내 조건: 지나온 길 */
 .done{margin-top:20px}
 .done li{padding:0 0 8px 42px}
 .done li::before{left:12px;top:20px;bottom:-20px;width:3px}
@@ -441,8 +531,10 @@ blockquote{margin:0;padding:14px 16px;background:#f0f2f7;border-radius:var(--r);
   </div>
   <aside class="side">
     <h2>질문 순서</h2>
-    <p>누르면 그 화면으로 가요. 흐린 것은 지금 고른 답에서는 나오지 않는 질문이에요.</p>
+    <p>누르면 그 화면으로 가요. 추천 순서는 시안이라 AI 대신 점수로 계산한 것이에요.</p>
     <div class="order" id="order"></div>
+    <h3>메인화면의 “바꾸기”에서</h3>
+    <div class="order" id="order2"></div>
     <h3>예시 인물로 채우기</h3>
     <div class="exs"><button type="button" data-ex="0">지수, 27세 직장인, 혼자 이사</button><button type="button" data-ex="1">유진, 35세 사장님, 아이 1명</button><button type="button" data-ex="2">현우, 39세 구직 중, 어머니 부양</button></div>
   </aside>
@@ -780,9 +872,12 @@ return {V, judge, rows:{
 const FOF = {2:'home',3:'home',10:'money',11:'money',12:'money',19:'job',20:'job',21:'job',22:'job',26:'job',29:'job'};
 const SHORT = {2:['버팀목 전세대출','key'],3:['전월세 계약 상담','chat'],10:['재무 상담','coin'],11:['자산 상담','chart'],12:['교통비 환급','bus'],19:['소득세 감면','percent'],20:['내일배움카드','card','훈련비 지원'],21:['취업지원제도','clip','상담·수당'],22:['자격증 강의','book','1,600개'],26:['면접 정장','suit','무료 대여'],29:['광산구 정장','suit','무료 대여']};
 function youth(a){
-  const u = {age:a.age, gu:a.gu, stage:String(a.stage ?? 3), job:a.job, company:a.company || 'unknown', income:a.income || '0-99999', rent:a.rent || 'unknown', house:a.house || 'no', med:'0-999'};
-  return TEAM.S.map(s => [s, TEAM.judge(s, u)]).filter(([, r]) => r.verdict !== 'no').map(([s, r]) => {
+  const u = {age:a.age, gu:a.gu, stage:String(a.stage ?? 3), job:a.job === 'rest' ? 'seek' : a.job, company:a.company || 'unknown', income:a.income || '0-99999', rent:a.rent || 'unknown', house:a.house || 'no', med:'0-999'};
+  return TEAM.S.map(s => [s, TEAM.judge(s, a.here && s.live && !s.gu ? {...u, stage:'3'} : u)]) // 이미 광주에 살면 구를 옮겨도 광주 거주는 맞음
+    .filter(([s, r]) => r.verdict !== 'no' && !(s.id === 11 && a.gu !== '북구' && a.workGu && a.workGu !== '북구')).map(([s, r]) => { // 11번은 북구에 살거나 북구에서 일해야 함
     let {yes, ask, verdict} = r; const o = TEAM.stateOf(s, NOW), loan = s.id === 2 ? 1 : 0;
+    if (s.id === 11 && a.gu !== '북구' && a.workGu === '북구'){ yes = [...yes, '북구에서 일합니다.']; ask = ask.filter(t => t !== s.guAsk); verdict = ask.length ? 'check' : 'ok'; }
+    if (a.job === 'rest' && s.job){ yes = yes.filter(t => !t.startsWith('일자리를 찾는 사람')); ask = [...ask, '일자리를 찾고 있나요?']; verdict = 'check'; }
     if (!a.house && yes.includes('무주택자입니다.')){ yes = yes.filter(t => t !== '무주택자입니다.'); ask = [...ask, '내 이름으로 된 집이 없나요?']; verdict = 'check'; } // 묻지 않은 것은 맞다고 하지 않음
     return {id:'a' + s.id, f:FOF[s.id] || null, name:s.name, short:SHORT[s.id]?.[0] || s.name, icon:SHORT[s.id]?.[1] || 'closed', v:verdict, get:s.get, when:s.when, yes, ask, quote:s.quote || '', url:s.url, src:s.level || '', end:s.end === '2026-12-31' ? 1 : 0, open:o.open ? 1 : 0, tag:SHORT[s.id]?.[2] || '', loan, aside:loan, ...(s.id === 20 ? {fund:'5년간 300만 원'} : {})};
   });
@@ -805,13 +900,13 @@ function family(a){
     if (cash && m < 12) put('b13', `${gu} 출생축하금`, '출생축하금', 'gift', cash, `${who} ${cash}`, '출생신고 때 동 행정복지센터에서 신청', [`${gu}에서 ${who} 아이에게 줍니다.`], ['출생신고 때 신청하는 지원입니다. 아직 받지 않았다면 지금도 되는지 물어보세요.'], KIUM + 'childnewado21');
     const go = {'동구':[19, '무료', '062-670-0575', '18세까지'], '남구':[19, '무료', '062-670-0577', '18세까지'], '북구':[13, '1,000원에 이용', '062-251-4921', '12세까지'], '광산구':[13, '이용료 돌려줌', '062-942-9332', '12세까지']}[gu];
     if (go && m < go[0] * 12) put('b5', '아동 병원동행', '병원 동행', 'hospital', go[1], gu === '북구' ? '병원에 함께 가 줌. 북구 이용료 1,000원' : gu === '광산구' ? '병원에 함께 가 줌. 이용료를 나중에 돌려줌' : `병원에 함께 가 줌. ${gu}는 무료`, `전화 신청 ${go[2]}`, [`${gu}에 살고, ${go[3]}에 들어갑니다.`], [], KIUM + 'infant40', gu === '광산구' ? {end:1} : {});
-    if (a.job === 'self' && a.staff === 'none' && m < 12) put('b6', '고용보험 미적용자 출산급여', '출산급여', 'receipt', '150만 원', '출산 시 150만 원', '출산일부터 1년 안에 고용24에서 신청', ['직원이 없는 1인 사장님입니다.', ...(a.ins === 'no' ? ['고용보험에 가입하지 않았습니다.'] : [])], a.ins === 'no' ? [] : ['고용보험에 가입하지 않았나요?'], 'https://m.work24.go.kr/cm/c/f/1100/selecSystInfo.do?systClId=SC00000250&systId=SI00000533');
+    if (a.job === 'self' && a.staff !== 'some' && m < 12) put('b6', '고용보험 미적용자 출산급여', '출산급여', 'receipt', '150만 원', '출산 시 150만 원', '출산일부터 1년 안에 고용24에서 신청', [...(a.staff ? ['직원이 없는 1인 사장님입니다.'] : []), ...(a.ins === 'no' ? ['고용보험에 가입하지 않았습니다.'] : [])], [...(a.staff ? [] : ['직원이 없는 1인 사장님인가요?']), ...(a.ins === 'no' ? [] : ['고용보험에 가입하지 않았나요?'])], 'https://m.work24.go.kr/cm/c/f/1100/selecSystInfo.do?systClId=SC00000250&systId=SI00000533');
     if (gu === '북구' && m <= 24) put('b7', '아이맘 교통비 (택시 쿠폰)', '택시 쿠폰', 'taxi', '5만 원', '병원 갈 때 쓰는 택시 쿠폰 5만 원', '온라인, 방문 신청. 062-410-8028', [long ? '24개월 이하 아이가 있고, 북구에 6개월 넘게 살았습니다.' : '24개월 이하 아이가 있습니다.'], [...(long ? [] : ['부모 중 한 명이 북구에 6개월 넘게 살았나요?']), '안내가 2025년에 고친 것입니다. 지금도 하는지 전화로 확인하세요.'], KIUM + 'infant39');
     if (m >= 3 && m < 156) put('b8', '아이돌봄서비스', '아이돌봄', 'stroller', '이용료 일부', '시간당 기본 12,790원. 중위소득 250% 이하는 소득에 따라 일부 지원', '주민센터에서 소득 판정 후 구별 기관. 대표번호 1577-2514', ['생후 3개월~12세 아이가 있습니다.'], ['돌볼 사람이 없는 가정인가요?', '가구 소득이 중위소득 250% 이하인가요?'], KIUM + 'infant15');
     if (m <= 1) put('b14', '산모·신생아 건강관리', '산모·신생아 관리', 'care', '방문 10~25일', '건강관리사가 10~25일 방문. 지원금은 소득에 따라 다름', '보건소, 복지로, 정부24. 출산 후 30일 안에 신청하는 것이 안전', ['최근에 출산한 가정입니다.'], ['소득에 따라 지원금이 다릅니다.', '신청 기한이 안내마다 30일, 60일로 다릅니다. 보건소에 확인하세요.'], KIUM + 'childNewAdo10');
   }
   if (a.preg){
-    put('b15', '임신·출산 진료비', '임신·출산 진료비', 'health', '100만 원', '임신 1회 100만 원 바우처', '건강보험공단(1577-1000), 국민행복카드 카드사', ['임신 중입니다.'], [], KIUM + 'prgncyInftiy2');
+    put('b15', '임신·출산 진료비', '임신·출산 진료비', 'health', '100만 원', '임신 1회 100만 원 바우처', '건강보험공단(1577-1000), 국민행복카드 카드사', [a.sex === 'm' ? '배우자가 임신 중입니다.' : '임신 중입니다.'], [], KIUM + 'prgncyInftiy2');
     if (gu === '서구' && a.weeks !== 'lt16') put('b16', '모아모아 행복보따리', '행복보따리', 'gift', '10만 원 상당', '출산용품 10만 원 상당', '행정복지센터, 서구보건소, 정부24. 062-350-4137', ['서구에 사는 16주 이상 임신부입니다.'], [], KIUM + 'prgncyInftiy28');
     L.push(item('b17', 'family', '임신부 가사지원', '임신부 가사지원', 'closed', '최대 20만 원', '청소, 정리수납 비용 최대 20만 원', '2026년 하반기는 7/28~9/30. 내년 모집은 확인 필요', ['임신 중입니다.'], ['광주 5개 구에 3개월 넘게 살았나요?'], KIUM + 'prgncyInftiy25', {open:0}));
   }
@@ -820,13 +915,14 @@ function family(a){
 }
 function shop(a){
   if (a.job !== 'self') return [];
-  const L = [], put = (...x) => L.push(item(x[0], 'shop', ...x.slice(1))), solo = a.staff === 'none', BIZ = 'https://www.gjbizinfo.or.kr/online.do?pageId=www63';
+  const L = [], put = (...x) => L.push(item(x[0], 'shop', ...x.slice(1))), solo = a.staff === 'none', BIZ = 'https://www.gjbizinfo.or.kr/online.do?pageId=www63', far = a.workGu === '광주 밖' ? ['가게가 광주 밖에 있어도 되는지 확인하세요.'] : []; // 광주에서 하는 지원은 가게가 광주 밖이면 확인이 필요함
   if (a.sales !== 'over') put('b9', '소상공인 경영안정 바우처', '경영안정 바우처', 'card', '25만 원', '25만 원 바우처', '12월 31일 18시까지 소상공인24에서 신청', a.sales === 'under' ? ['2025년 매출이 1억 400만 원 미만입니다.'] : [], a.sales === 'under' ? [] : ['2025년 매출이 0원보다 많고 1억 400만 원 미만인가요?'], 'https://voucher.sbiz24.kr/', {end:1});
-  if (solo && a.ins !== 'no') put('b10', '1인 소상공인 사회보험료', '사회보험료', 'shield', '낸 보험료 일부', '낸 고용보험료 20%, 산재보험료 50% (최대 3년)', '12월 31일 17시까지 광주 기업지원시스템에서 신청', ['직원이 없는 1인 사장님입니다.', ...(a.ins === 'yes' ? ['고용보험이나 산재보험에 가입했습니다.'] : [])], a.ins === 'yes' ? [] : ['고용보험이나 산재보험에 가입했나요?'], BIZ, {end:1});
-  if (!solo) put('b19', '직원이 있는 소상공인 사회보험료', '사회보험료', 'shield', '사업주 부담분', '두루누리 지원을 뺀 사업주 부담분', '12월 31일 17시까지 광주 기업지원시스템에서 신청', ['직원이 있는 사장님입니다.'], ['직원이 10명보다 적나요?', '두루누리 지원을 받고 있나요?'], BIZ, {end:1});
+  if (solo && a.ins !== 'no') put('b10', '1인 소상공인 사회보험료', '사회보험료', 'shield', '낸 보험료 일부', '낸 고용보험료 20%, 산재보험료 50% (최대 3년)', '12월 31일 17시까지 광주 기업지원시스템에서 신청', ['직원이 없는 1인 사장님입니다.', ...(a.ins === 'yes' ? ['고용보험이나 산재보험에 가입했습니다.'] : [])], [...(a.ins === 'yes' ? [] : ['고용보험이나 산재보험에 가입했나요?']), ...far], BIZ, {end:1});
+  if (!a.staff) put('b19', '소상공인 사회보험료', '사회보험료', 'shield', '낸 보험료 일부', '혼자 일하면 낸 고용보험료 20%, 산재보험료 50%. 직원이 있으면 두루누리 지원을 뺀 사업주 부담분', '12월 31일 17시까지 광주 기업지원시스템에서 신청', ['소상공인입니다.'], ['직원이 있나요? 있다면 10명보다 적나요?', '고용보험이나 산재보험에 가입했나요?', ...far], BIZ, {end:1});
+  if (a.staff === 'some') put('b19', '직원이 있는 소상공인 사회보험료', '사회보험료', 'shield', '사업주 부담분', '두루누리 지원을 뺀 사업주 부담분', '12월 31일 17시까지 광주 기업지원시스템에서 신청', ['직원이 있는 사장님입니다.'], ['직원이 10명보다 적나요?', '두루누리 지원을 받고 있나요?', ...far], BIZ, {end:1});
   if (a.ins !== 'no') put('b11', '자영업자 고용보험료 지원', '고용보험료', 'receipt', '50~80% 지원', '낸 보험료의 50~80% (최대 5년)', '예산이 떨어질 때까지 소상공인24에서 신청', ['자영업자입니다.'], ['자영업자 고용보험에 가입했나요?', '예산이 남았는지 확인하세요.'], 'https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117022');
-  if (a.gu === '광산구' && a.sales !== 'over') put('b20', '광산구 카드수수료 지원', '카드수수료', 'percent', '최대 30만 원', '카드매출의 0.4%, 최대 30만 원', '12월 31일까지 광산구청 방문, 이메일', ['광산구 사장님입니다.', ...(a.sales === 'under' ? ['2025년 매출이 2억 원 이하입니다.'] : [])], ['가게가 광산구에 있고, 빌려 쓰는 가게인가요?', ...(a.sales === 'under' ? [] : ['2025년 매출이 2억 원 이하인가요?'])], 'https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128272', {end:1});
-  put('b12', '소상공인 특례보증', '특례보증', 'key', '대출 보증', '최대 5천만 원 대출 보증, 1년간 이자 3~4% 지원', '예산이 떨어질 때까지. 보증드림 앱, 광주신용보증재단', ['자영업자입니다.'], ['신용점수(NICE)가 350점 이상인가요?', '예산이 남았는지 확인하세요.'], 'https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120715', {loan:1, aside:1});
+  if ((a.workGu || a.gu) === '광산구' && a.sales !== 'over') put('b20', '광산구 카드수수료 지원', '카드수수료', 'percent', '최대 30만 원', '카드매출의 0.4%, 최대 30만 원', '12월 31일까지 광산구청 방문, 이메일', [a.workGu ? '가게가 광산구에 있습니다.' : '광산구 사장님입니다.', ...(a.sales === 'under' ? ['2025년 매출이 2억 원 이하입니다.'] : [])], [a.workGu ? '빌려 쓰는 가게인가요?' : '가게가 광산구에 있고, 빌려 쓰는 가게인가요?', ...(a.sales === 'under' ? [] : ['2025년 매출이 2억 원 이하인가요?'])], 'https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128272', {end:1});
+  put('b12', '소상공인 특례보증', '특례보증', 'key', '대출 보증', '최대 5천만 원 대출 보증, 1년간 이자 3~4% 지원', '예산이 떨어질 때까지. 보증드림 앱, 광주신용보증재단', ['자영업자입니다.'], ['신용점수(NICE)가 350점 이상인가요?', '예산이 남았는지 확인하세요.', ...far], 'https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120715', {loan:1, aside:1});
   return L;
 }
 
@@ -835,29 +931,31 @@ const OGR = {'돌봄':'돌봄','건강':'건강','돈':'생활비','교통':'교
 const OSH = {1:['기초연금','coin'],2:['휴대폰 요금 감면','mobile'],3:['건강보험료 지원','shield'],4:['난방연료 바우처','flame'],5:['긴급자금 대출','key'],6:['주택연금','home'],7:['통합돌봄','care'],8:['의료·요양 돌봄','hospital'],9:['맞춤돌봄','users'],10:['장기요양보험','shield'],11:['응급안전안심','bell'],12:['무료 급식','bowl'],13:['서구 천원국시','bowl'],14:['천원한끼','bowl','1,000원'],15:['치매 검진','clip','무료'],16:['치매 치료비','receipt'],17:['독감 접종','syringe','무료'],18:['폐렴구균 접종','syringe'],19:['대상포진 접종','syringe'],20:['무릎 수술비','health'],21:['눈 검진·수술비','eye'],22:['틀니·임플란트','tooth','건강보험'],23:['방문 건강관리','home'],24:['지하철','train','무료'],25:['버스비 환급','bus'],26:['천원택시','taxi'],27:['천원택시','taxi'],28:['천원택시','taxi'],29:['기차','train','30% 할인'],30:['노인 일자리','job'],31:['빛고을건강타운','users'],32:['효령복지타운','users'],33:['노인복지관','chat'],34:['체육센터 할인','gym'],35:['효드림수당','gift'],36:['장수효도수당','gift'],37:['장수축하금','gift'],38:['100세 선물','gift'],39:['100세 축하 물품','gift'],40:['참전 명예수당','shield'],41:['보훈 명예수당','shield']};
 const OPAY = {12:'무료',15:'무료',17:'무료',18:'무료',24:'무료',10:'건강보험',22:'건강보험'};
 const AREA = {13:'서구', 14:'광산구', 34:'광산구'}; // 그 구에 있는 시설. 다른 구에 살면 뒤로
-function old(p){ // p: age 만 나이, gu, moved 전입했는지, home alone/couple/child/three, who
-  const order = Object.values(OGR), born = 2026 - p.age;
-  return Object.keys(OSH).map(Number).map(id => {
+function old(p){ // p: age 만 나이(모르면 없음), gu, moved 전입했는지, home alone/couple/child/three, who
+  const order = Object.values(OGR), out = p.gu === '광주 밖', local = v => v.move || v.wait || v.gu || v.near;
+  return Object.keys(OSH).map(Number).filter(id => !out || !local(OLD.V[id]) && ![31, 32, 33, 34].includes(id)).map(id => {
+    const high = !p.age && OLD.V[id].min > 65, born = 2026 - (p.age || (high ? 101 : 66));
     const c = OLD.rows[id], s = OSH[id], {wait, months, loan = 0} = OLD.V[id];
     const r = OLD.judge(id, {born, gu:p.gu, movedOn:p.moved ? '1900-01-01' : null, home:p.home, pension:null, low:null, ltc:null, dementia:null, vet:null}, TODAY);
     if (r.verdict === '대상 아님') return null;
-    const yes = wait ? r.yes.filter(t => !t.includes('년 이상 살았습니다')) : r.yes, ask = wait ? [...r.ask, `${p.gu}에 ${wait}년 넘게 살았나요?`] : r.ask;
+    const yes = r.yes.filter(t => !(wait && t.includes('년 이상 살았습니다')) && !(high && t.startsWith('만 '))), ask = [...(high ? [`만 ${OLD.V[id].min}세가 넘으셨나요?`] : []), ...r.ask, ...(wait ? [`${p.gu}에 ${wait}년 넘게 살았나요?`] : [])];
     return {id:p.key + id, f:'senior', g:OGR[c[0]], near:AREA[id] && AREA[id] !== p.gu ? 1 : 0, who:p.who, name:c[1], short:s[0], icon:s[1], v:ask.length ? 'check' : 'ok', tag:s[2] || '', pay:OPAY[id] || '', get:c[2], when:c[3], yes, ask, quote:c[4], url:c[5], src:c[6], end:months && TODAY.slice(5, 7) === '12' && months[1] === 12 ? 1 : 0, open:r.closed ? 0 : 1, loan, aside:loan ? 1 : 0};
   }).filter(Boolean).sort((a, b) => a.near - b.near || order.indexOf(a.g) - order.indexOf(b.g));
 }
 
 /* 고른 답 → 지원 목록과 메인화면에 넘길 정보.
-   a: age, gu, job(work/seek/self/student), sit[이사 move, 아이 kid, 임신 preg, 부모님 parent], 그리고 고른 것만 더 물은 답 */
+   a: age, sex, gu, job(work/seek/self/student/rest), here 광주에 이미 사는지, workGu 직장이나 가게가 있는 구, sit[이사 move, 아이 kid, 임신 preg, 부모님 parent], 그리고 고른 것만 더 물은 답.
+   안 고른 답은 비워 두면 "확인 필요"로 나옴 */
 function result(a){
   const has = k => a.sit.includes(k), moving = has('move'), stage = moving ? a.stage : undefined;
-  const q = {age:a.age, gu:a.gu, job:a.job, stage, ...(a.job === 'work' ? {company:a.company, income:a.income} : {}), ...(a.job === 'self' ? {staff:a.staff, sales:a.sales, ins:a.ins} : {}),
+  const q = {age:a.age, gu:a.gu, job:a.job, stage, sex:a.sex, here:a.here, workGu:a.workGu, ...(a.job === 'work' ? {company:a.company, income:a.income} : {}), ...(a.job === 'self' ? {staff:a.staff, sales:a.sales, ins:a.ins} : {}),
     ...(moving ? {rent:a.rent, house:a.house} : {}), ...(has('kid') ? {kid:a.kid, nth:a.nth, lived:stage === 0 || stage === 1 ? 'lt6' : a.lived} : {}), ...(has('preg') ? {preg:1, weeks:a.weeks} : {})};
-  const items = [...family(q), ...shop(q), ...youth(q)], user = {age:a.age, job:a.job, ...(moving ? {stage} : {})};
+  const items = [...family(q), ...shop(q), ...youth(q)], user = {age:a.age, sex:a.sex, job:a.job, when:a.when, ...(moving ? {stage} : {})};
   if (has('kid')) user.kids = 1;
   if (has('preg')) user.pregnant = true;
   if (has('parent')){
     const who = a.who === '두 분' ? '부모님' : a.who, same = a.pHome === 'me';
-    user.parent = a.pAge; user.who = who;
+    user.parent = a.pAge || 65; user.pAge = a.pAge; user.who = who;
     items.push(...old({key:'c', age:a.pAge, gu:same ? a.gu : a.pGu, moved:same ? stage !== 0 : true, home:same ? (has('kid') ? 'three' : 'child') : a.pHome, who}));
   }
   if (a.age >= 60 && !has('parent')) items.push(...old({key:'d', age:a.age, gu:a.gu, moved:stage !== 0, home:undefined, who:''}));
@@ -874,7 +972,7 @@ const FIELD = {
   job:    {name:'일자리',    icon:'job',   hue:300, ch:.14},
   culture:{name:'문화',      icon:'ticket',hue:355, ch:.14},
   family: {name:'가족·육아', icon:'baby',  hue:42, li:.54, ch:.15},
-  shop:   {name:'자영업',    icon:'store', hue:68, li:.53, ch:.115},
+  shop:   {name:'소상공인',   icon:'store', hue:68, li:.53, ch:.115},
   move:   {name:'교통',      icon:'train',   hue:140},
   senior: {name:'노인복지',  icon:'senior',hue:20, li:.5, ch:.145},
 };
@@ -887,33 +985,46 @@ const STAGES = ['이사 전','이사 직후','첫 달','3개월 안'];
 const kin = u => u.who || '부모님', // 모시는 분을 부르는 말
   josa = (w, a, b) => w + ((w.charCodeAt(w.length - 1) - 0xAC00) % 28 ? a : b); // 받침이 있으면 a, 없으면 b
 
-/* ───────── 3-1. 큰 타일을 자동으로 정하는 규칙 ─────────
-   위에서부터 보고, 처음 맞는 줄의 분야가 큰 타일이 됩니다. 순서를 바꾸면 결과도 바뀝니다.
-   보여줄 할 일도 지원도 없는 분야는 건너뜁니다.
-   user: age 나이, stage 이사 단계(0~3, 이사와 상관없으면 없음), job work/seek/student/self, kids 아이 수, pregnant 임신, parent 모시는 부모님 나이, who 부르는 말(어머니 등) */
-const RULES = [
-  {f:'home',   if:u => u.stage === 0 || u.stage === 1, todo:true},
-  {f:'family', if:u => u.pregnant,                     why:'임신 중이라서'},
-  {f:'family', if:u => u.kids > 0,                     why:'아이를 키워서'},
-  {f:'senior', if:u => u.parent >= 65,                 why:u => `${josa(kin(u), '을', '를')} 모셔서`},
-  {f:'senior', if:u => u.age >= 65,                    why:'65세가 넘어서'},
-  {f:'job',    if:u => u.job === 'seek',               why:'일을 찾고 있어서'},
-  {f:'money',  if:u => u.stage === 2,                  todo:true},
-  {f:'job',    if:u => u.stage === 3,                  todo:true},
-  {f:'shop',   if:u => u.job === 'self',               why:'자영업을 해서'},
+/* ───────── 3-1. 추천 순서 ─────────
+   맞는지 판정하는 일은 규칙이 하고, 여기서는 무엇을 먼저 보여줄지만 정합니다.
+   시안에서는 아래 점수로 계산합니다. 실제 AI를 붙일 때는 recommend()만 바꾸면 됩니다.
+     넣는 것: 고른 답, 분야마다 건수·맞아 보이는 건수·12월 31일에 끝나는 건수
+     받는 것: [{f 분야, score 점수, why 이유 한 줄}] (점수가 큰 것부터). AI가 답하지 않으면 이 점수를 그대로 씁니다. */
+const SIT = [ // 같은 분야는 처음 맞는 줄만 씀. p가 클수록 급함
+  {f:'home',   p:u => ({m1:60, m3:58, later:44, unk:50})[u.when] || 60, if:u => u.stage === 0, why:'이사 전에 할 일이 있어서'},
+  {f:'home',   p:60, if:u => u.stage === 1, why:'막 이사해서'},
+  {f:'family', p:54, if:u => u.pregnant,    why:u => u.sex === 'm' ? '배우자가 임신 중이라서' : '임신 중이라서'},
+  {f:'family', p:54, if:u => u.kids > 0,    why:'아이를 키워서'},
+  {f:'senior', p:48, if:u => u.parent >= 65, why:u => `${josa(kin(u), '을', '를')} 모셔서`},
+  {f:'senior', p:46, if:u => u.age >= 65,   why:'65세가 넘어서'},
+  {f:'job',    p:40, if:u => u.job === 'seek', why:'일을 찾고 있어서'},
+  {f:'money',  p:36, if:u => u.stage === 2, why:'이사한 첫 달이라서'},
+  {f:'job',    p:34, if:u => u.stage === 3, why:'이사하고 3개월 안이라서'},
+  {f:'shop',   p:30, if:u => u.job === 'self', why:'가게를 해서'},
 ];
+function recommend(){
+  const u = user();
+  return [...FIELDS.filter(present), 'culture'].map(f => {
+    const L = inField(f), s = SIT.find(r => r.f === f && r.if(u)), end = L.filter(x => x.end).length, ok = L.filter(x => x.v === 'ok').length;
+    const base = s ? (typeof s.p === 'function' ? s.p(u) : s.p) : f === 'culture' ? 8 : 10;
+    return {f, score:base + (f === 'culture' ? 0 : Math.min(4, L.length * .3 + end)), sit:!!s,
+      why:s ? (typeof s.why === 'function' ? s.why(u) : s.why) : f === 'culture' ? '쉬는 날 가 볼 곳' : end ? `12월 31일에 끝나는 지원 ${end}건` : ok ? `맞아 보이는 지원 ${ok}건` : `확인해 볼 지원 ${L.length}건`};
+  }).sort((a, b) => b.score - a.score);
+}
+/* 중요하다고 고른 분야는 60점을 더해 맨 앞으로. 점수의 비율(pct)이 메인화면 타일의 크기가 됨 */
+let memo = {};
+function rank(){
+  const key = JSON.stringify([A.pri, S.st]);
+  if (memo.key === key && memo.me === ME) return memo.R;
+  const R = recommend().map((x, i) => ({...x, no:i + 1, pick:A.pri.includes(x.f)})).map(x => ({...x, w:x.score + (x.pick ? 60 : 0)})).sort((a, b) => b.w - a.w), sum = R.reduce((a, x) => a + x.w, 0);
+  R.forEach(x => x.pct = Math.floor(x.w / sum * 100));
+  [...R].sort((a, b) => (b.w / sum * 100 - b.pct) - (a.w / sum * 100 - a.pct)).slice(0, 100 - R.reduce((a, x) => a + x.pct, 0)).forEach(x => x.pct++); // 합이 100이 되게
+  memo = {key, me:ME, R};
+  return R;
+}
 // 이사 단계의 할 일. 회사원에게만 맞는 일은 다른 사람에게 빼고 보여줌
 const stageTodos = u => u.stage === undefined ? [] : DATA.todos[u.stage].filter(t => u.job === 'work' || !t.startsWith('회사에 다니면'));
-// count(분야) = 지금 살펴볼 지원 수
-function pickMain(u, count){
-  for (const r of RULES){
-    if (!r.if(u)) continue;
-    const todo = r.todo ? stageTodos(u) : [];
-    if (todo.length || count(r.f)) return {f:r.f, why:r.todo ? `지금 할 일 · ${STAGES[u.stage]}` : typeof r.why === 'function' ? r.why(u) : r.why, todo};
-  }
-  const f = Object.keys(FIELD).filter(k => k !== 'culture').sort((a, b) => count(b) - count(a))[0];
-  return count(f) ? {f, why:'살펴볼 지원이 가장 많아서', todo:[]} : {f:'culture', why:'쉬는 날 가 볼 곳', todo:[]};
-}
+const TODO_F = ['home','home','money','job']; // 단계마다 할 일을 보여줄 분야
 
 /* ───────── 4. 아이콘 ───────── */
 const I = {
@@ -947,7 +1058,7 @@ const CHAT = 'https://llm04p2team02-hong-eight.vercel.app/';
 
 /* ───────── 5. 상태 ───────── */
 const $ = q => document.querySelector(q);
-const S = {p:0, st:0, open:null, peek:false, route:[], done:{}, got:{}, list:false, more:{}, show:{}}; // list 리스트로 보는 중, more 리스트에서 더 펼친 분야, show 마이페이지에서 켜고 끈 분야, // got 받았다고 체크한 지원 // open 펼친 묶음, peek 큰 타일이 상세를 보이는 중
+const S = {p:0, st:0, open:null, peek:false, route:[], done:{}, got:{}, list:false, more:{}, show:{}}; // list 리스트로 보는 중, more 리스트에서 더 펼친 분야, show 마이페이지에서 켜고 끈 분야, // got 받았다고 체크한 지원 // open 펼친 묶음, peek 상세를 보이는 중인 큰 타일의 분야
 const person = () => ME; // 조건 고르기에서 고른 답으로 만든 결과 (아래 apply)
 const st = () => person().staged ? S.st : 0;
 const all = () => person().items;
@@ -956,56 +1067,68 @@ const byOk = (a, b) => (a.v === 'ok' ? 0 : 1) - (b.v === 'ok' ? 0 : 1);
 const inField = f => f === 'culture' ? DATA.E : now().filter(x => x.f === f).sort(byOk);
 const find = id => [...all(), ...DATA.E].find(x => x.id === id);
 const user = () => ({...person().user, ...(person().staged ? {stage:S.st} : {})});
-const mainNow = () => pickMain(user(), f => now().filter(x => x.f === f).length);
+const mainNow = () => rank()[0]; // 가장 크게 보일 분야
 const large = () => user().age >= 65;
-const todos = () => stageTodos(user());
+const todoOf = f => person().staged && TODO_F[S.st] === f ? stageTodos(user()) : [];
 const doneKey = i => `${st()}-${i}`;
 const loansOf = f => all().filter(x => x.aside && x.f === f);
 const closed = () => all().filter(x => !x.open);
 const FIELDS = ['home','money','job','family','shop','senior','move']; // 지원이 있을 수 있는 분야
-const others = () => [...FIELDS.filter(f => f !== mainNow().f && !inField(f).length), ...(closed().length ? ['closed'] : [])]; // 지금은 이 사람에게 필요 없는 것
+const present = f => inField(f).length > 0 || todoOf(f).length > 0;
+const others = () => [...FIELDS.filter(f => !present(f)), ...(closed().length ? ['closed'] : [])]; // 지금은 이 사람에게 필요 없는 것
 const otherSub = f => f === 'closed' ? `${closed().length}건` : loansOf(f).length ? `대출 ${loansOf(f).length}건` : f === 'move' ? '준비 중' : '맞는 지원 없음';
 const nameOf = f => f === 'closed' ? '올해 마감된 지원' : FIELD[f].name, iconOf = f => f === 'closed' ? 'closed' : FIELD[f].icon;
 const shown = f => S.show[f] ?? (f === 'culture' || !others().includes(f)); // 타일에 보일지: 따로 고르지 않았으면 지원이 있는 분야와 문화만
 const ending = () => now().filter(x => x.end), DDAY = `D-${31 - NOW.getDate()}`;
 const isGot = x => !!S.got[`${S.p}-${x.id}`];
 
-/* ───────── 6. 타일 배치: 이 함수가 "무엇을 크게 보일지"를 정함 ─────────
-   1) 고른 상황에서 가장 급한 분야 1개 → 큰 타일. 그 오른쪽 위는 "리스트로 보기"
-   2) 지원이 있는 나머지 분야 → 아이콘 묶음 (건수가 많은 순서)
-   3) 그 아래 한 줄은 문화 · 마이페이지 · 채팅
+/* ───────── 6. 타일 배치: 추천 순서의 비율대로 크기를 정함 ─────────
+   1) 줄 묶음(BLOCK)을 여러 가지로 쌓아 보고, 타일 넓이의 비율이 rank()의 비율과 가장 비슷한 것을 고름
+   2) 오른쪽 위는 늘 "리스트로 보기"
+   3) 그 아래 한 줄은 문화 · 마이페이지 · 채팅. 문화를 중요하다고 고르면 문화도 위로 올라가 커짐
    4) 더 아래는 납작한 타일: 곧 끝나는 지원, 마이페이지에서 켠 다른 분야
-   지원이 없는 분야와 올해 마감은 타일에 나오지 않고 리스트에서만 보임 */
-function plan(){
-  const main = mainNow().f, cols = large() || grid.clientWidth < 310 ? 4 : 6; // 글자가 큰 화면과 아주 좁은 화면은 4칸
-  const packs = [...new Set(now().map(x => x.f))].filter(f => f !== main && shown(f))
-    .sort((a, b) => inField(b).length - inField(a).length).map(f => ({k:'pack', key:f, f}));
-  const M = [todos().length && !mainNow().todo.length && {k:'todo', key:'todo'}, ...packs].filter(Boolean); // 큰 타일이 다른 분야면 이사 할 일은 따로
-  const T = [], put = (t, c, r, w, h) => T.push({...t, c, r, w, h}), list = {k:'list', key:'list'}, sum = {k:'sum', key:'sum'};
-  const line = (row, r, h) => row.forEach((m, i) => put(m, 1 + i * cols / row.length, r, cols / row.length, h)); // 한 줄을 똑같이 나눔
-  let r;
-  if (cols === 6){
-    put({k:'big', key:main, f:main}, 1, 1, 4, 4);
-    put(list, 5, 1, 2, 2); r = 5;
-    if (!M.length) put({...sum, sq:1, mini:1}, 5, 3, 2, 2);
-    else {
-      put(M.shift(), 5, 3, 2, 2);
-      const m = M.shift(); if (m) put(m, 1, r, 2, 2); put(sum, m ? 3 : 1, r, m ? 4 : 6, 2); r += 2;
+   칸 표시는 [왼쪽 칸, 위 칸, 폭, 높이]. top은 첫 묶음이고 list가 리스트 버튼 자리 */
+const BLOCK = {
+  6:{top:[{h:5, list:[5,1,2,1], s:[[1,1,4,5],[5,2,2,2],[5,4,2,2]]}, {h:4, list:[5,1,2,2], s:[[1,1,4,4],[5,3,2,2]]}, {h:4, list:[5,1,2,1], s:[[1,1,4,4],[5,2,2,3]]}, {h:3, list:[5,1,2,1], s:[[1,1,4,3],[5,2,2,2]]}, {h:3, list:[5,1,2,3], s:[[1,1,4,3]]}, {h:2, list:[5,1,2,2], s:[[1,1,4,2]]}],
+     add:[{h:3, s:[[1,1,4,3],[5,1,2,3]]}, {h:3, s:[[1,1,3,3],[4,1,3,3]]}, {h:2, s:[[1,1,4,2],[5,1,2,2]]}, {h:2, s:[[1,1,3,2],[4,1,3,2]]}, {h:2, s:[[1,1,2,2],[3,1,2,2],[5,1,2,2]]}, {h:1, s:[[1,1,6,1]]}, {h:1, s:[[1,1,3,1],[4,1,3,1]]}]},
+  4:{top:[{h:5, list:[3,4,2,2], s:[[1,1,4,3],[1,4,2,2]]}, {h:4, list:[3,3,2,2], s:[[1,1,4,2],[1,3,2,2]]}, {h:4, list:[1,4,4,1], s:[[1,1,4,3]]}],
+     add:[{h:3, s:[[1,1,4,3]]}, {h:2, s:[[1,1,4,2]]}, {h:2, s:[[1,1,2,2],[3,1,2,2]]}, {h:1, s:[[1,1,4,1]]}]}};
+const area = s => s[2] * s[3];
+const fitted = {};
+function layout(W, cols){ // W 비율(큰 것부터) → {s 칸들(W와 같은 순서), list, rows}
+  const key = cols + ':' + W.map(w => w.toFixed(3)); if (fitted[key]) return fitted[key];
+  const {top, add} = BLOCK[cols], n = W.length, sum = W.reduce((a, b) => a + b, 0); let best = {cost:Infinity};
+  const test = (t, L) => {
+    let r = t.h, flip = false; const all = t.s.map(x => x);
+    for (const b of L){ // 큰 칸이 왼쪽, 오른쪽으로 번갈아 놓이게
+      const even = b.s.every(x => area(x) === area(b.s[0])); if (!even) flip = !flip;
+      all.push(...b.s.map(([c, y, w, h]) => [!even && flip ? cols + 2 - c - w : c, y + r, w, h])); r += b.h;
     }
-    while (M.length){ const row = M.splice(0, 3), h = row.length > 1 ? 2 : 1; line(row, r, h); r += h; } // 하나만 남으면 납작하게
-  } else {
-    put({k:'big', key:main, f:main}, 1, 1, 4, 3); r = 4;
-    M.push(sum); M.splice(1, 0, list); // 첫 줄 오른쪽이 "리스트로 보기"
-    while (M.length){ const row = M.splice(0, 2), h = row.length > 1 || row[0].k === 'sum' ? 2 : 1; line(row.map(m => m.k === 'sum' && h > 1 && row.length > 1 ? {...m, sq:1} : m), r, h); r += h; }
-  }
-  line([main !== 'culture' && shown('culture') && {k:'fn', key:'culture', f:'culture'}, {k:'fn', key:'my'}, {k:'fn', key:'chat'}].filter(Boolean), r, 2); r += 2;
+    const s = all.map((x, i) => [x, i]).sort((a, b) => area(b[0]) - area(a[0]) || a[1] - b[1]).map(x => x[0]), T = s.reduce((a, x) => a + area(x), 0);
+    if (s[0] !== all[0]) return; // 가장 큰 타일은 맨 위 왼쪽
+    const cost = s.reduce((a, x, i) => a + Math.abs(area(x) / T - W[i] / sum), 0) + r * .02 + area(t.list) * .015 + s.filter(x => x[3] === 1).length * .1; // 납작한 타일은 꼭 필요할 때만
+    if (cost < best.cost - 1e-9) best = {cost, s, list:t.list, rows:r};
+  };
+  const walk = (t, L, left, from) => { if (!left) return test(t, L); for (let i = from; i < add.length; i++) if (add[i].s.length <= left) walk(t, [...L, add[i]], left - add[i].s.length, i); };
+  top.forEach(t => t.s.length <= n && walk(t, [], n - t.s.length, 0));
+  return fitted[key] = best;
+}
+function plan(cols = large() || grid.clientWidth < 310 ? 4 : 6){ // 글자가 큰 화면과 아주 좁은 화면은 4칸
+  const R = rank().filter(x => x.f === mainNow().f || shown(x.f)), up = R.filter(x => x.f !== 'culture' || x.pick || x === R[0]), T = [];
+  const L = layout(up.map(x => x.w), cols), put = (t, [c, r, w, h]) => T.push({...t, c, r, w, h});
+  const line = (row, r, h) => row.forEach((m, i) => put(m, [1 + i * cols / row.length, r, cols / row.length, h])); // 한 줄을 똑같이 나눔
+  up.forEach((x, i) => put({k:'f', key:x.f, f:x.f, pct:x.pct}, L.s[i]));
+  put({k:'list', key:'list'}, L.list);
+  T.sort((a, b) => a.r - b.r || a.c - b.c); // 화면 읽는 순서대로
+  let r = L.rows + 1;
+  line([!up.some(x => x.f === 'culture') && shown('culture') && {k:'fn', key:'culture', f:'culture'}, {k:'fn', key:'my'}, {k:'fn', key:'chat'}].filter(Boolean), r, 2); r += 2;
   if (ending().length) line([{k:'flat', key:'due'}], r++, 1);
   const X = others().filter(shown).map(f => ({k:'flat', key:f}));
   while (X.length) line(X.splice(0, 2), r++, 1);
   return {cols, T, rows:r - 1};
 }
 
-/* ───────── 6-1. 큰 타일에 보여줄 핵심 ─────────
+/* ───────── 6-1. 타일에 보여줄 핵심 ─────────
    분야마다 두 가지만 보여줌. label 작은 글, value 큰 글, split 분류별 건수, on 한 것 표시, say 몇 개 했는지
    · 할 일이 있는 분야(주거 등): 지금 할 일 + 몇 개 했는지
    · 가족·육아: 매달 받는 수당의 합(조건이 맞아 보이는 것만) + 몇 건 받았는지
@@ -1019,52 +1142,52 @@ const BRIEF = {
   senior: L => { const split = ['무료','건강보험'].map(k => [k, L.filter(x => x.pay === k)]).filter(([, a]) => a.length);
     return split.length && {label:user().parent ? `${josa(kin(user()), '을', '를')} 위해 알아볼 지원` : '알아볼 지원', split}; },
 };
-function brief(){
-  const {f, todo, why} = mainNow(), L = inField(f);
+const whyOf = f => { const x = rank().find(x => x.f === f); return x.sit || !x.pick ? x.why : '중요하다고 골라서'; };
+function brief(f){
+  const todo = todoOf(f), L = inField(f);
   if (todo.length){
     const on = todo.map((_, i) => !!S.done[doneKey(i)]), left = on.indexOf(false);
     return {label:'지금 할 일', value:left < 0 ? '이번 단계 할 일을 모두 마쳤어요' : todo[left], on, say:`${todo.length}개 중 ${on.filter(Boolean).length}개 했어요`};
   }
-  if (f === 'culture') return {label:why, value:`볼 수 있는 행사 ${L.length}개`};
-  const b = BRIEF[f]?.(L) || {label:why, value:`살펴볼 지원 ${L.length}건`};
+  if (f === 'culture') return {label:whyOf(f), value:`볼 수 있는 행사 ${L.length}개`};
+  if (L.length === 1) return {label:whyOf(f), value:L[0].name};
+  const b = BRIEF[f]?.(L) || {label:whyOf(f), value:`살펴볼 지원 ${L.length}건`};
   if (b.split) return b;
   const on = L.map(isGot).sort((a, b) => b - a);
   return {...b, on, say:`${L.length}건 중 ${on.filter(Boolean).length}건 받았어요`};
 }
 
 /* ───────── 7. 타일 속 내용 ───────── */
-const minis = list => {
-  const show = list.length > 4 ? list.slice(0, 3) : list;
-  return `<span class="minis ${list.length === 1 ? 'one' : ''}">${show.map(i => `<i>${icon(i)}</i>`).join('')}${list.length > 4 ? `<i>+${list.length - 3}</i>` : ''}</span>`;
+const minis = (list, max) => {
+  const show = list.length > max ? list.slice(0, max - 1) : list;
+  return `<span class="minis ${list.length === 1 || max > 4 && list.length < 4 ? 'one' : ''}">${show.map(i => `<i>${icon(i)}</i>`).join('')}${list.length > max ? `<i>+${list.length - max + 1}</i>` : ''}</span>`;
 };
 const kidsOf = key => inField(key).map(x => ({id:x.id, icon:x.icon, name:x.short, sub:VTXT[x.v]}));
+const opens = f => f !== 'culture' && !todoOf(f).length && inField(f).length > 1; // 그 자리에서 펼칠 묶음인지. 아니면 눌렀을 때 바로 이동
 function face(t){
-  const n = t.f ? inField(t.f).length : 0;
-  if (t.k === 'big'){
-    const f = FIELD[t.f], td = mainNow().todo, b = brief();
-    if (!S.peek) return {cls:'big', c:f.color, html:`<span><span class="why">${b.label}</span>${b.split ? `<ul class="split">${b.split.map(([k, a]) => `<li><span>${k}</span><span>${a.length}건</span></li>`).join('')}</ul>` : `<span class="do">${b.value}</span>`}${b.on ? `<span class="pips">${b.on.map(v => `<i class="${v ? 'on' : ''}"></i>`).join('')}</span><span class="cnt">${b.say}</span>` : ''}</span><span class="lab"><span class="who">${icon(f.icon, 'f')}${f.name}</span><span class="more">${icon('next')}</span></span><span class="sr">누르면 상세 내용이 보여요</span>`};
-    const [head, mid] = td.length ? [`${STAGES[st()]} 할 일`, `<ul class="list">${td.map((x, i) => `<li class="${S.done[doneKey(i)] ? 'on' : ''}">${x}</li>`).join('')}</ul>`]
-      : b.split ? [b.label, `<span class="names">${b.split.map(([k, a]) => `<b>${k} ${a.length}건</b><span>${a.map(x => `<i>${x.short}</i>`).join(', ')}</span>`).join('')}</span>`]
-      : [mainNow().why, `<ul class="rows">${inField(t.f).slice(0, large() ? 3 : 4).map(x => `<li><b>${x.short}</b><span>${isGot(x) ? '받았어요' : x.amt || x.tag || VTXT[x.v] || ''}</span></li>`).join('')}</ul>`];
-    return {cls:'big flip', c:f.color, html:`<span><span class="why">${head}</span>${mid}</span><span class="lab"><span>${f.name}</span><span class="more">${td.length ? '' : t.f === 'culture' ? `${n}개 ` : `${n}건 `}모두 보기${icon('next')}</span></span>`};
-  }
-  if (t.k === 'pack'){
-    const L = inField(t.f), one = L.length === 1;
-    if (t.h === 1) return {cls:'flat', c:FIELD[t.f].color, pack:!one, html:`${icon(one ? L[0].icon : FIELD[t.f].icon)}<b>${one ? L[0].name : FIELD[t.f].name}</b><span class="n">${one ? VTXT[L[0].v] + icon('next') : `${n}건${icon('down')}`}</span>`};
-    return {cls:'pack', c:FIELD[t.f].color, pack:!one, html:`${minis(L.map(x => x.icon))}<span class="lab"><span>${one ? L[0].short : FIELD[t.f].name}</span>${one ? '' : `<span class="n">${n}${icon('down')}</span>`}</span>`};
-  }
-  if (t.k === 'todo') return {cls:'due plan', html:`<span class="m">${STAGES[st()]}</span><span class="d">${todos().filter((_, i) => !S.done[doneKey(i)]).length}</span><span class="lab">남은 할 일</span>`};
-  if (t.k === 'list') return {cls:'fn view', html:`${icon('list')}<span class="lab">리스트로 보기</span>`};
+  if (t.k === 'list') return {cls:'fn view' + (t.h === 1 ? ' low' : ''), html:`${icon('list')}<span class="lab">${t.h === 1 && t.w < 3 ? '리스트' : '리스트로 보기'}</span><span class="s">지원 ${now().length}건</span>`};
   if (t.k === 'fn'){
     const [cls, ic, name, sub] = {culture:['', 'ticket', '문화', `행사 ${DATA.E.length}개`], my:['my', 'me', '마이페이지', '조건 · 설정'], chat:['chat', 'talk', '채팅', '물어보기']}[t.key];
     return {cls:'fn ' + cls, c:t.f && FIELD[t.f].color, html:`${icon(ic)}<span class="lab"><span>${name}</span></span><span class="s">${sub}${t.key === 'chat' ? '<span class="sr">새 창으로 열려요</span>' : ''}</span>`};
   }
   if (t.key === 'due') return {cls:'flat end', html:`<span class="d">${DDAY}</span><b>12월 31일에 끝나는 지원</b><span class="n">${ending().length}건${icon('next')}</span>`};
   if (t.k === 'flat') return {cls:'flat dim', html:`${icon(iconOf(t.key))}<span><b>${t.key === 'closed' ? '올해 마감' : nameOf(t.key)}</b><span class="s">${otherSub(t.key)}</span></span>`};
-  if (t.k === 'sum'){
-    const L = now(), ok = L.filter(x => x.v === 'ok').length;
-    return {cls:'sum' + (t.sq ? ' sq' : '') + (t.mini ? ' mini' : ''), html:`<span class="in"><span class="num">${L.length}</span><span class="txt">맞아 보여요 <b>${ok}건</b><br>확인 필요 <b>${L.length - ok}건</b></span></span><span class="lab">살펴볼 지원${t.mini ? '' : ' 모두'}</span>`};
+
+  // 분야 타일: 넓이에 따라 큰 것(두 번 눌러 이동), 가운데 것(핵심 한 줄), 작은 것(아이콘 묶음), 납작한 것
+  const f = FIELD[t.f], L = inField(t.f), n = L.length, td = todoOf(t.f), b = brief(t.f), c = f.color, pack = opens(t.f), mark = icon(pack ? 'down' : 'next');
+  const cnt = td.length ? `할 일 ${b.on.filter(x => !x).length}` : t.f === 'culture' ? `${n}개` : `${n}건`;
+  if (t.w > 2 && t.h > 2){
+    if (S.peek !== t.f) return {cls:'big' + (t.h > 4 ? ' xl' : t.w < 4 ? ' sm' : ''), c, html:`<span><span class="why">${b.label}</span>${b.split ? `<ul class="split">${b.split.map(([k, a]) => `<li><span>${k}</span><span>${a.length}건</span></li>`).join('')}</ul>` : `<span class="do">${b.value}</span>`}${b.on ? `<span class="pips">${b.on.map(v => `<i class="${v ? 'on' : ''}"></i>`).join('')}</span><span class="cnt">${b.say}</span>` : ''}</span><span class="lab"><span class="who">${icon(f.icon, 'f')}${f.name}</span><span class="more">${icon('next')}</span></span><span class="sr">누르면 상세 내용이 보여요</span>`};
+    const [head, mid] = td.length ? [`${STAGES[st()]} 할 일`, `<ul class="list">${td.map((x, i) => `<li class="${S.done[doneKey(i)] ? 'on' : ''}">${x}</li>`).join('')}</ul>`]
+      : b.split ? [b.label, `<span class="names">${b.split.map(([k, a]) => `<b>${k} ${a.length}건</b><span>${a.map(x => `<i>${x.short}</i>`).join(', ')}</span>`).join('')}</span>`]
+      : [whyOf(t.f), `<ul class="rows">${L.slice(0, large() ? 3 : 4).map(x => `<li><b>${x.short}</b><span>${isGot(x) ? '받았어요' : x.amt || x.tag || VTXT[x.v] || ''}</span></li>`).join('')}</ul>`];
+    return {cls:'big flip' + (t.w < 4 ? ' sm' : ''), c, html:`<span><span class="why">${head}</span>${mid}</span><span class="lab"><span>${f.name}</span><span class="more">${td.length ? '' : t.f === 'culture' ? `${n}개 ` : `${n}건 `}${t.w < 4 ? '' : '모두 보기'}${icon('next')}</span></span>`};
   }
+  if (t.h === 1) return {cls:'flat', c, pack, html:`${icon(f.icon)}<b>${f.name}</b><span class="n">${cnt}${mark}</span>`};
+  if (t.w > 2) return {cls:'mid', c, pack, html:`<span><span class="why">${b.label}</span><span class="do">${b.split ? b.split.map(([k, a]) => `<i>${k} ${a.length}건</i>`).join(' ') : b.value}</span></span><span class="lab"><span class="who">${icon(f.icon)}${f.name}</span><span class="n">${cnt}${mark}</span></span>`};
+  if (n === 1 && !td.length) return {cls:'pack', c, html:`${minis([L[0].icon], 4)}<span class="lab"><span>${L[0].short}</span></span>`};
+  if (!pack) return {cls:'pack', c, html:`${minis([f.icon], 4)}<span class="lab"><span>${f.name}</span><span class="n">${cnt}</span></span>`};
+  return {cls:'pack', c, pack, html:`${minis(L.map(x => x.icon), t.h > 2 ? 6 : 4)}<span class="lab"><span>${f.name}</span><span class="n">${n}${icon('down')}</span></span>`};
 }
 
 /* ───────── 8. 메인화면 그리기 ───────── */
@@ -1119,10 +1242,10 @@ function drawHome(){
     s.left = (t.c - 1) * (u + g) + 'px'; s.top = y(t.r) + 'px';
     const w = t.w * (u + g) - g, ht = t.h * (h + g) - g;
     s.width = w + 'px'; s.height = ht + 'px';
-    if (t.k === 'big'){ // 글이 길어 넘치면 아이콘이나 글을 줄임
+    if (t.k === 'f' && t.w > 2 && t.h > 1){ // 글이 길어 넘치면 아이콘이나 글을 두 단계로 줄임
       const b = grid.querySelector(`[data-key="${t.key}"]`), c = b.cloneNode(true);
-      c.removeAttribute('data-key'); c.style.cssText += `;transition:none;visibility:hidden;width:${w}px;height:auto`;
-      grid.append(c); b.classList.toggle('tight', c.offsetHeight > ht); c.remove();
+      b.classList.remove('tight', 'xs'); c.classList.remove('tight', 'xs'); c.removeAttribute('data-key'); c.style.cssText += `;transition:none;visibility:hidden;width:${w}px;height:auto`;
+      grid.append(c); for (const k of ['tight', 'xs']) if (c.offsetHeight > ht){ c.classList.add(k); b.classList.add(k); } c.remove();
     }
   });
   grid.style.height = P.rows * (h + g) - g + extra + 'px';
@@ -1130,15 +1253,15 @@ function drawHome(){
 new ResizeObserver(() => { $('#phone').classList.add('still'); drawHome(); requestAnimationFrame(() => requestAnimationFrame(() => $('#phone').classList.remove('still'))); }).observe($('#home'));
 
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-function peek(on){ // 큰 타일을 뒤집어 상세를 보이거나 다시 아이콘으로
-  if (S.peek === on) return;
-  S.peek = on; if (on) S.open = null;
+function peek(f){ // f 분야의 큰 타일을 뒤집어 상세를 보이거나, 비우면 다시 앞면으로
+  if (S.peek === f) return;
+  const was = S.peek; S.peek = f; if (f) S.open = null;
   drawHome();
-  const b = grid.querySelector('.big');
+  const on = !!f, b = grid.querySelector(`[data-key="${f || was}"]`);
   $('#say').textContent = on ? b.innerText : '';
   if (!calm()) b.animate([{transform:`perspective(900px) rotateX(${on ? -80 : 80}deg)`, opacity:.4}, {transform:'perspective(900px) rotateX(0)', opacity:1}], {duration:260, easing:'cubic-bezier(.2,.7,.2,1)'});
 }
-$('#home').addEventListener('click', e => { if (S.peek && !S.route.length && !e.composedPath().includes(grid.querySelector('.big'))) peek(false); }); // 다른 곳을 누르면 다시 아이콘으로 (타일 속은 다시 그려지므로 누른 순간의 경로로 확인)
+$('#home').addEventListener('click', e => { if (S.peek && !S.route.length && !e.composedPath().includes(grid.querySelector(`[data-key="${S.peek}"]`))) peek(false); }); // 다른 곳을 누르면 다시 아이콘으로 (타일 속은 다시 그려지므로 누른 순간의 경로로 확인)
 grid.addEventListener('click', e => {
   const kid = e.target.closest('.kid');
   if (kid) return go({t:'item', id:kid.dataset.item});
@@ -1147,7 +1270,7 @@ grid.addEventListener('click', e => {
   const {k, key} = b.dataset;
   if (key === 'chat') return; // 링크 그대로 열림
   if (k === 'list') return setList(true);
-  if (k === 'big' && !S.peek) return peek(true);
+  if (b.matches('.big') && S.peek !== key) return e.stopPropagation(), peek(key);
   if (b.hasAttribute('aria-expanded')){
     S.open = S.open === key ? null : key; drawHome();
     const el = grid.querySelector('.panel');
@@ -1155,29 +1278,28 @@ grid.addEventListener('click', e => {
       if (over > 0) box.scrollBy({top:over, behavior:calm() ? 'auto' : 'smooth'}); }
     return;
   }
-  if (k === 'pack') return go({t:'item', id:inField(key)[0].id});
+  if (k === 'f' && !b.matches('.big') && key !== 'culture' && inField(key).length === 1 && !todoOf(key).length) return go({t:'item', id:inField(key)[0].id});
   go({t:'field', f:key});
 });
 
 /* ───────── 8-1. 리스트로 보기: 타일에 다 담지 못한 것까지 모두 보임 ─────────
-   곧 끝나는 지원 → 이사 할 일 → 큰 타일의 분야 → 나머지 분야 → 문화 → 다른 분야(타일에는 없는 것) */
+   곧 끝나는 지원 → 추천 순서대로 분야 → 다른 분야(타일에는 없는 것) */
 const KEEP = 4; // 분야마다 먼저 보이는 수. 하나만 남을 때는 그냥 다 보임
 function drawList(){
-  const main = mainNow(), L = now(), ok = L.filter(x => x.v === 'ok').length, F = f => FIELD[f];
+  const L = now(), ok = L.filter(x => x.v === 'ok').length, F = f => FIELD[f];
   const head = (ic, name, n, c, small) => `<h2 style="--c:${c}"><span class="ic">${icon(ic)}</span><span>${name}${small ? ` <small>${small}</small>` : ''}</span>${n ? `<span class="n">${n}</span>` : ''}</h2>`;
   const row = (x, tag) => { const [c, t] = x.loan ? ['check', x.loan === 2 ? '집을 담보로' : '갚는 대출'] : isGot(x) ? ['ok', '받았어요'] : [x.v, VTXT[x.v]];
     return `<li><button type="button" class="lr" data-item="${x.id}"><b>${x.name}${tag && x.who ? `<em>${x.who}</em>` : ''}</b><span class="g">${x.f === 'culture' ? x.when : x.amt || x.get}</span>${t ? `<span class="v ${c}">${t}</span>` : ''}</button></li>`; };
   const field = f => {
-    const A = inField(f), loans = loansOf(f), n = A.length + loans.length, cut = !S.more[f] && n > KEEP + 1, td = f === main.f ? main.todo : [];
+    const A = inField(f), loans = loansOf(f), n = A.length + loans.length, cut = !S.more[f] && n > KEEP + 1, td = todoOf(f);
     const who = A[0]?.who && A.every(x => x.who === A[0].who) ? A[0].who : ''; // 모두 한 분의 지원이면 제목에 한 번만
     return `<section style="--c:${F(f).color}">${head(F(f).icon, F(f).name, f === 'culture' ? `행사 ${A.length}개` : A.length ? `${A.length}건` : '', F(f).color, who)}${td.length ? checks(td) : ''}
       <ul${td.length ? ' style="border-top:1px solid var(--line)"' : ''}>${(cut ? A.slice(0, KEEP) : A).map(x => row(x, !who)).join('')}</ul>${!cut && loans.length ? `<h3>${loanName(loans)}</h3><ul>${loans.map(x => row(x, !who)).join('')}</ul>` : ''}${cut ? `<button type="button" class="more-b" data-more="${f}">${n - KEEP}${f === 'culture' ? '개' : '건'} 더 보기${icon('down')}</button>` : ''}</section>`;
   };
-  const rest = FIELDS.filter(f => f !== main.f && inField(f).length + loansOf(f).length), left = others().filter(f => f === 'closed' || !loansOf(f).length); rest.sort((a, b) => inField(b).length - inField(a).length);
+  const order = rank().map(x => x.f), loan = FIELDS.filter(f => !order.includes(f) && loansOf(f).length), left = others().filter(f => f === 'closed' || !loansOf(f).length); // loan 대출만 있는 분야
   const html = `<div class="l-top"><p><b>살펴볼 지원 ${L.length}건</b><span>맞아 보여요 ${ok} · 확인 필요 ${L.length - ok}</span></p><button type="button" data-tiles>${icon('tiles')}타일로 보기</button></div>
     ${ending().length ? `<button type="button" class="flat end" data-field="due"><span class="d">${DDAY}</span><b>12월 31일에 끝나는 지원</b><span class="n">${ending().length}건${icon('next')}</span></button>` : ''}
-    ${todos().length && !main.todo.length ? `<section style="--c:var(--blue)">${head('key', `${STAGES[st()]} 할 일`, '', 'var(--blue)')}${checks(todos())}</section>` : ''}
-    ${[main.f, ...rest, ...(main.f === 'culture' ? [] : ['culture'])].map(field).join('')}
+    ${[...order, ...loan].map(field).join('')}
     ${left.length ? `<section style="--c:#5a6274">${head('tiles', '다른 분야', '', '#5a6274')}<ul>${left.map(f => `<li><button type="button" class="lr" data-field="${f}"><b>${nameOf(f)}</b><span class="v end">${otherSub(f)}</span></button></li>`).join('')}</ul></section>` : ''}`;
   const el = $('#list'); if (el._html !== html) el.innerHTML = el._html = html; // 바뀐 것이 없으면 그대로 두어 초점과 스크롤을 지킴
 }
@@ -1192,13 +1314,14 @@ $('#list').addEventListener('click', e => {
   if (b) go(b.dataset.item ? {t:'item', id:b.dataset.item} : {t:'field', f:b.dataset.field});
 });
 
-/* ───────── 8-2. 마이페이지: 내 조건, 보는 방식, 타일에 보일 분야, 받은 지원 ───────── */
+/* ───────── 8-2. 마이페이지: 내 조건, 중요한 것, 보는 방식, 타일에 보일 분야, 받은 지원 ───────── */
 function myView(){
   const main = mainNow().f, off = others(), on = FIELDS.filter(f => f !== main && !off.includes(f)), got = all().filter(isGot);
   const sw = f => `<li><label><span class="ic" style="--c:${off.includes(f) ? '#7a8296' : FIELD[f].color}">${icon(iconOf(f))}</span><span><b>${nameOf(f)}</b><span class="g">${f === main ? '크게 보이는 타일이라 끌 수 없어요' : off.includes(f) ? otherSub(f) : f === 'culture' ? `행사 ${DATA.E.length}개` : `${inField(f).length}건`}</span></span><input type="checkbox" role="switch" data-show="${f}" ${f === main ? 'checked disabled' : shown(f) ? 'checked' : ''}></label></li>`;
   const way = (v, ic, t) => `<label><input type="radio" name="view" value="${v}" ${(v === 'list') === S.list ? 'checked' : ''}><span>${icon(ic)}${t}</span></label>`;
   return `<div class="head light" style="--t:#e9ebf1">${backBtn}<h2 tabindex="-1">마이페이지</h2></div><div class="body">
     <section><h3>내 조건</h3><div class="my-c"><span>${$('#tags').textContent}</span><button type="button" data-edit>바꾸기</button></div></section>
+    <section><h3>중요한 것</h3><div class="my-c"><span>${scr('pri').val()}</span><button type="button" data-pri>바꾸기</button></div></section>
     <section><h3>보는 방식</h3><fieldset class="two"><legend class="sr">보는 방식</legend>${way('tile', 'tiles', '타일')}${way('list', 'list', '리스트')}</fieldset></section>
     <section><h3>타일에 보일 분야</h3><p class="hint">꺼도 리스트에서는 볼 수 있어요.</p><ul class="sw">${[main, ...on, ...(main === 'culture' ? [] : ['culture']), ...off].map(sw).join('')}</ul></section>
     <section><h3>받은 지원 ${got.length ? `${got.length}건` : ''}</h3>${got.length ? rows(got) : '<p class="hint" style="margin:0">아직 없어요. 지원을 눌러 “받았어요”에 체크하면 여기에 모여요.</p>'}</section>
@@ -1215,25 +1338,22 @@ const checks = td => `<ul class="todo">${td.map((t, i) => `<li><label><input typ
 function fieldView(f){
   if (f === 'due'){ const L = now().filter(x => x.end).sort(byOk);
     return `<div class="head light" style="--t:var(--amber-bg)">${backBtn}<h2 tabindex="-1">12월 31일에 끝나는 지원</h2><p>${L.length}건이에요. 내년에도 하는지는 확인이 필요해요.</p></div><div class="body">${rows(L)}</div>`; }
-  if (f === 'sum'){ const L = now(), loan = all().filter(x => x.aside);
-    return `<div class="head light" style="--t:var(--blue-bg)">${backBtn}<h2 tabindex="-1">살펴볼 지원 ${L.length}건</h2><p>${$('#tags').textContent}</p></div><div class="body">${sec('조건이 맞아 보여요', L.filter(x => x.v === 'ok'))}${sec('확인이 필요해요', L.filter(x => x.v === 'check'))}${sec(loanName(loan), loan)}</div>`; }
-  if (f === 'todo') return `<div class="head light" style="--t:var(--blue-bg)">${backBtn}<h2 tabindex="-1">${STAGES[st()]} 할 일</h2></div><div class="body" style="--c:var(--blue)">${checks(todos())}</div>`;
   if (f === 'my') return myView();
   if (f === 'closed') return `<div class="head light" style="--t:#e9ebf1">${backBtn}<h2 tabindex="-1">올해 마감된 지원</h2><p>내년 신청 시기를 미리 볼 수 있어요.</p></div><div class="body">${rows(closed())}</div>`;
   const GROUPS = ['돌봄','건강','생활비','교통','일·여가','보훈'], loans = loansOf(f);
-  const F = FIELD[f], L = inField(f), main = mainNow().f === f, td = main ? mainNow().todo : [];
+  const F = FIELD[f], L = inField(f), x = rank().find(x => x.f === f), td = todoOf(f);
   const list = f === 'culture' ? `<section><h3>볼 수 있는 행사 ${L.length}개</h3>${rows(L)}</section>` : L.some(x => x.g) ? [...new Set(L.map(x => x.g))].sort((a, b) => GROUPS.indexOf(a) - GROUPS.indexOf(b)).map(g => `<section><h3>${g}</h3>${rows(L.filter(x => x.g === g).sort((a, b) => a.near - b.near), false, true)}</section>`).join('') + sec(loanName(loans), loans)
     : sec('조건이 맞아 보여요', L.filter(x => x.v === 'ok')) + sec('확인이 필요해요', L.filter(x => x.v === 'check')) + sec(loanName(loans), loans);
   const none = f === 'move' ? '교통 분야는 아직 준비하고 있어요.' : `지금 고른 조건에 맞는 ${F.name} 지원이 없어요. 상황이 바뀌면 조건을 바꿔 다시 볼 수 있어요.`;
-  return `<div style="--c:${F.color}"><div class="head">${backBtn}<h2 tabindex="-1">${F.name}</h2><p>${main ? mainNow().why : f === 'culture' ? '쉬는 날 가 볼 곳' : L.length ? `살펴볼 지원 ${L.length}건` : '지금은 보여드릴 지원이 없어요'}</p></div>
+  return `<div style="--c:${F.color}"><div class="head">${backBtn}<h2 tabindex="-1">${F.name}</h2><p>${x?.sit ? x.why : f === 'culture' ? '쉬는 날 가 볼 곳' : L.length ? `살펴볼 지원 ${L.length}건` : '지금은 보여드릴 지원이 없어요'}</p></div>
     <div class="body">${td.length ? `<section><h3>${STAGES[st()]} 할 일</h3>${checks(td)}</section>` : ''}
-    ${main && !td.length && brief().on ? '<p class="note" style="margin:0 0 20px">받은 지원은 눌러서 "받았어요"에 체크해 주세요.</p>' : ''}
+    ${L.length && f !== 'culture' && !td.length ? '<p class="note" style="margin:0 0 20px">받은 지원은 눌러서 "받았어요"에 체크해 주세요.</p>' : ''}
     ${L.length || loans.length ? list : `<p>${none}</p><p style="margin-top:20px"><button type="button" class="go" data-edit>조건 바꾸기</button></p>`}</div></div>`;
 }
 function itemView(id){
   const x = find(id), F = FIELD[x.f] || {color:'#4b5366'}, dots = a => `<ul class="dots">${a.map(t => `<li>${t}</li>`).join('')}</ul>`;
   const ev = x.f === 'culture';
-  return `<div style="--c:${F.color}"><div class="head">${backBtn}<div>${x.v ? `<span class="chip ${x.open ? x.v : 'end'}">${x.open ? VLONG[x.v] : '올해 접수 끝'}</span>` : ''}</div><h2 tabindex="-1">${x.name}</h2>${x.who ? `<p>${user().parent}세 ${josa(x.who, '을', '를')} 위한 지원이에요.</p>` : ''}${x.loan ? `<p>${x.loan === 2 ? '지원금이 아니라 집을 담보로 받는 돈이에요.' : '지원금이 아니라 갚아야 하는 대출이에요.'}</p>` : ''}</div>
+  return `<div style="--c:${F.color}"><div class="head">${backBtn}<div>${x.v ? `<span class="chip ${x.open ? x.v : 'end'}">${x.open ? VLONG[x.v] : '올해 접수 끝'}</span>` : ''}</div><h2 tabindex="-1">${x.name}</h2>${x.who ? `<p>${user().pAge ? user().pAge + '세 ' : ''}${josa(x.who, '을', '를')} 위한 지원이에요.</p>` : ''}${x.loan ? `<p>${x.loan === 2 ? '지원금이 아니라 집을 담보로 받는 돈이에요.' : '지원금이 아니라 갚아야 하는 대출이에요.'}</p>` : ''}</div>
     <div class="body"><section><dl class="facts" style="margin:0"><dt>${ev ? '장소와 요금' : '받는 것'}</dt><dd>${x.get}</dd><dt>${ev ? '기간' : '신청'}</dt><dd>${x.when}${x.end && !x.when.includes('12월 31일') ? '. 12월 31일까지' : ''}</dd></dl></section>
     ${!ev && x.open && !x.aside ? `<section class="got"><label><input type="checkbox" data-got="${x.id}" ${isGot(x) ? 'checked' : ''}><span>이 지원을 받았어요</span></label></section>` : ''}
     ${x.ask.length ? `<section class="asks"><h3>이것만 확인하면 돼요</h3>${dots(x.ask)}</section>` : ''}
@@ -1278,11 +1398,12 @@ addEventListener('keydown', e => { if (e.key !== 'Escape' || !$('#setup').hidden
 $('#ask').innerHTML = `<button type="button">${icon('me')}마이페이지</button><a href="${CHAT}" target="_blank" rel="noopener">${icon('talk')}채팅<span class="sr">새 창으로 열려요</span></a>`;
 $('#ask button').onclick = () => go({t:'field', f:'my'});
 $('#edit').innerHTML = `${icon('tune')}바꾸기`;
-const reEdit = () => { fixing = false; toSetup('sum', {from:'main'}); }; // 바꾸기: 처음부터가 아니라 고른 내용을 모아 둔 확인 화면으로
+const reEdit = () => { fixing = false; toSetup('sum', {from:'main'}); }; // 바꾸기: 처음부터가 아니라 고른 내용을 모아 둔 내 조건 화면으로
 $('#edit').onclick = reEdit;
 $('#layers').addEventListener('click', e => {
   if (e.target.closest('[data-back]') || e.target.matches('[data-veil]')) return back();
   if (e.target.closest('[data-edit]')) return reEdit();
+  if (e.target.closest('[data-pri]')){ fixing = false; return toSetup('pri', {from:'main'}); }
   const b = e.target.closest('[data-item]'); if (b) go({t:'item', id:b.dataset.item});
 });
 document.addEventListener('change', e => {
@@ -1294,28 +1415,47 @@ document.addEventListener('change', e => {
 });
 
 /* ══════════ 조건 고르기 ══════════
-   한 화면에 질문 하나. SCREENS의 순서대로 나오고, when이 맞지 않으면 건너뜀.
-   seg 위쪽 막대 3칸 중 어디인지, need 꼭 답해야 하는 것, short 확인 화면에 쓰는 이름과 답 */
-const BLANK = {age:null, gu:null, job:null, sit:[], none:false};
+   나이·성별 → 사는 곳(광주 거주, 구) → 하는 일 → 가족 → 추천 순서 → 메인화면.
+   고르면 그 칸 바로 아래에 이어서 묻는 것이 열림. SCREENS의 순서대로 나옴.
+   seg 위쪽 막대 5칸 중 어디인지, need 꼭 답해야 하는 것, val 내 조건 화면에 쓰는 답, more 더 알려 주고 싶을 때만 여는 화면(내 조건에서) */
+const BLANK = {age:null, sex:null, live:null, gu:null, job:null, fam:[], none:false, pri:[]};
 const EXAMPLES = [
-  {label:'지수, 27세 직장인, 혼자 이사', a:{age:27, gu:'북구', job:'work', sit:['move'], company:'sme', income:'0-3600', stage:0, rent:'월세', house:'no'}},
-  {label:'유진, 35세 사장님, 아이 1명', a:{age:35, gu:'북구', job:'self', sit:['kid'], staff:'none', sales:'under', ins:'unknown', kid:'2026-03', nth:1, lived:'ge6'}},
-  {label:'현우, 39세 구직 중, 어머니 부양', a:{age:39, gu:'북구', job:'seek', sit:['parent'], who:'어머니', pAge:72, pHome:'me'}},
+  {label:'지수, 27세 직장인, 혼자 이사', a:{age:27, sex:'na', live:'no', when:'m1', gu:'북구', job:'work', workSame:'yes', none:true, company:'sme', income:'0-3600', rent:'월세', house:'no'}},
+  {label:'유진, 35세 사장님, 아이 1명', a:{age:35, sex:'na', live:'yes', gu:'북구', job:'self', shopSame:'yes', fam:['kid'], kid:'2026-03', nth:1, lived:'ge6', staff:'none', sales:'under', ins:'unknown'}},
+  {label:'현우, 39세 구직 중, 어머니 부양', a:{age:39, sex:'na', live:'yes', gu:'북구', job:'none', now:'seek', fam:['parent'], pSame:'yes', who:'어머니', pAge:72}},
 ];
-let A = structuredClone(BLANK), at = 'start', ME = null, fixing = false; // fixing 확인 화면에서 하나만 고치는 중
-const has = k => A.sit.includes(k);
-const JOBS = {work:['회사에 다녀요','job','직장인'], seek:['일을 찾고 있어요','clip','구직 중'], self:['가게를 해요','store','자영업'], student:['학생이에요','book','학생']};
-const SITS = {move:['이사해요','key','곧 하거나 최근에 했어요'], kid:['아이를 키워요','baby',''], preg:['임신 중이에요','care',''], parent:['부모님을 모셔요','senior','65세 이상']};
+let A = structuredClone(BLANK), at = 'start', ME = null, fixing = false; // fixing 내 조건 화면에서 하나만 고치는 중
+const has = k => A.fam.includes(k), OUT = '광주 밖';
+const JOBS = {work:['직장에 다녀요','job',''], self:['가게를 해요','store','소상공인 · 자영업'], none:['지금은 일하지 않아요','clip','구직 중 · 학생 · 쉬는 중']};
+const FAM = {parent:['부모님을 모셔요','senior','65세 이상'], kid:['아이를 키워요','baby',''], preg:[() => A.sex === 'm' ? '배우자가 임신 중이에요' : '임신 중이에요','care','']};
 const UNK = '모름', INCOME = [['0-3600','3,600만 원 이하'],['3600-5000','5,000만 원 이하'],['5000-7500','7,500만 원 이하'],['7500-99999','7,500만 원 넘음'],['0-99999',UNK]];
-const NAME = {company:{sme:'중소기업', big:'대기업·공공기관', unknown:'회사 종류 모름'}, staff:{none:'직원 없음', some:'직원 있음'}, rent:{월세:'월세', 전세:'전세', unknown:'계약 모름'}, pHome:{me:'함께 살아요', alone:'혼자 사세요', couple:'두 분이 사세요'}};
+const NAME = {sex:{f:'여성', m:'남성', na:''}, when:{m1:'한 달 안', m3:'3개월 안', later:'3개월 뒤', unk:'때는 아직 모름'}, since:['곧 이사','2주 안에 이사','한 달 안에 이사','3개월 안에 이사'], now:{seek:'구직 중', student:'학생', rest:'쉬는 중'},
+  company:{sme:'중소기업', big:'대기업·공공기관', unknown:'회사 종류 모름'}, staff:{none:'직원 없음', some:'직원 있음'}, rent:{월세:'월세', 전세:'전세', unknown:'계약 모름'}, pHome:{alone:'혼자 사세요', couple:'두 분이 사세요'}};
 const GU = {
   북구:['M203 1 338 48 353 150 259 173 153 103 83 50Z',247,86], 광산구:['M83 50 153 103 134 198 153 296 67 334 10 248 2 113Z',74,192], 서구:['M153 103 259 173 204 266 153 296 134 198Z',184,203],
   동구:['M259 173 353 150 359 273 278 334 204 266Z',285,247], 남구:['M204 266 278 334 215 409 105 391 67 334 153 296Z',172,352]};
+const places = not => [...Object.keys(GU).filter(g => g !== not), OUT].map(g => [g, g]);
+
+/* 고른 답을 판정에 넘길 모양으로 바꿈 */
+const stageNow = () => A.live === 'no' ? 0 : A.live === 'yes' && A.since ? +A.since : undefined; // 0 이사 전, 1 이사 직후, 2 첫 달, 3 3개월 안
+const jobNow = () => A.job === 'none' ? A.now : A.job;
+function facts(){
+  const stage = stageNow(), job = A.job, parent = has('parent');
+  return {age:A.age, sex:A.sex, gu:A.gu, job:jobNow(), here:A.live === 'yes', stage, when:A.live === 'no' ? A.when : undefined, sit:[...(stage === undefined ? [] : ['move']), ...A.fam],
+    ...(job === 'work' ? {company:A.company, income:A.income, workGu:A.workSame === 'yes' ? A.gu : A.workGu} : {}),
+    ...(job === 'self' ? {staff:A.staff, sales:A.sales, ins:A.ins, workGu:A.shopSame === 'yes' ? A.gu : A.shopGu} : {}),
+    ...(stage === undefined ? {} : {rent:A.rent, house:A.house}), kid:A.kid, nth:A.nth, lived:stage === undefined ? A.lived : 'lt6', weeks:A.weeks,
+    ...(parent ? {who:A.who || '부모님', pAge:A.pAge, pHome:A.pSame === 'yes' ? 'me' : A.pHome, pGu:A.pGu} : {})};
+}
+
+/* 화면 조각 */
 const radio = (n, v, t) => `<label><input type="radio" name="${n}" value="${v}" ${String(A[n]) === String(v) ? 'checked' : ''}><span>${t}</span></label>`;
 const chips = (n, title, list, k, small) => `<fieldset class="q" data-q="${n}"><legend>${title}${small ? `<small>${small}</small>` : ''}</legend><div class="ch" style="--k:${k}">${list.map(([v, t]) => radio(n, v, t)).join('')}</div></fieldset>`;
 const stepper = (n, label, sm) => `<div class="age ${sm ? 'sm' : ''}"><button type="button" data-step="${n},-1" aria-label="한 살 줄이기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><label>만 <input name="${n}" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" aria-label="${label}" placeholder="00" value="${A[n] ?? ''}"> 세</label><button type="button" data-step="${n},1" aria-label="한 살 늘리기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div>`;
 const tick = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.700 4.700L19 7.500"/></svg>';
-const recent = () => has('move') && A.stage < 2; // 이사 전이나 직후면 산 기간을 묻지 않아도 앎
+const when = (n, v, html) => `<div data-if="${n}=${v}">${html}</div>`; // 답이 v일 때만 보임
+const pickRow = (n, v, ic, t, s, sub, many) => `<li class="pk"><label><input type="${many ? 'checkbox' : 'radio'}" name="${n}" value="${v}" ${(many ? A.fam.includes(v) : A[n] === v) ? 'checked' : ''}>${ic ? icon(ic, 'f') : ''}<span><b>${t}</b>${s ? `<small>${s}</small>` : ''}</span><i class="box ${many ? '' : 'o'}">${tick}</i></label>${sub ? `<div class="pk-s">${sub}</div>` : ''}</li>`;
+const picks = (n, title, html) => `<fieldset class="pks" data-q="${n}"><legend class="sr">${title}</legend><ul>${html}</ul></fieldset>`;
 
 const ageTip = n => n < 19 ? ['청년 지원은 대부분 19세부터예요. 지금 되는 것을 보여드려요.'] : n < 35 ? ['청년 지원 나이에 모두 들어가요.'] : n < 39 ? ['34세까지인 지원은 빼고, 39세까지인 지원을 보여드려요.']
   : n === 39 ? ['39세도 되는지 애매한 지원이 있어요. 무엇을 물어보면 되는지 알려드려요.', 'am'] : ['청년 지원은 대부분 39세까지예요. 나이와 상관없는 지원을 보여드려요.'];
@@ -1323,96 +1463,113 @@ const agePos = n => (Math.max(15, Math.min(n, 45)) - 15) / 30 * 100;
 
 const SCREENS = [
   {id:'start', name:'시작', title:'내 상황을 고르면<br>받을 수 있는 지원을<br>모아 보여드려요', sub:'가입하지 않아도 돼요. 이름과 연락처는 묻지 않아요.', btn:() => '시작하기',
-   html:() => `<ol class="road" style="list-style:none;padding:0;margin-bottom:0">
-     <li><i class="dot on" style="font-style:normal">1</i><div class="stop"><b>나를 알려 주세요</b><span>나이 · 사는 구</span></div></li>
-     <li><i class="dot" style="font-style:normal">2</i><div class="stop"><b>해당하는 것을 골라요</b><span>일 · 이사 · 아이 · 부모님</span></div></li>
-     <li><i class="dot" style="font-style:normal">3</i><div class="stop"><b>고른 것만 조금 더</b><span>고르지 않은 것은 묻지 않아요</span></div></li>
-     <li><i class="dot">${icon('home')}</i><div class="stop arrive"><span class="tiny" aria-hidden="true">${[['1/1/5/5','#3458b8'],['1/5/3/7','#f3d48c'],['3/5/5/7',FIELD.money.color]].map(([g, c]) => `<i style="grid-area:${g};--c:${c}"></i>`).join('')}</span><div><b>내 메인화면</b><span>급한 것은 크게 보여요</span></div></div></li></ol>
+   html:() => `<ol class="road five" style="list-style:none;padding:0;margin-bottom:0">${[['나를 알려 주세요','나이 · 성별'],['사는 곳을 골라요','광주에 사는지 · 어느 구인지'],['하는 일을 골라요','직장 · 가게 위치'],['가족을 골라요','부모님 · 아이 · 임신']].map(([t, s], i) => `<li><i class="dot ${i ? '' : 'on'}" style="font-style:normal">${i + 1}</i><div class="stop"><b>${t}</b><span>${s}</span></div></li>`).join('')}
+     <li><i class="dot">${icon('home')}</i><div class="stop arrive"><span class="tiny" aria-hidden="true">${[['1/1/5/5','#3458b8'],['1/5/3/7','#f3d48c'],['3/5/5/7',FIELD.money.color]].map(([g, c]) => `<i style="grid-area:${g};--c:${c}"></i>`).join('')}</span><div><b>내 메인화면</b><span>중요한 것은 크게 보여요</span></div></div></li></ol>
      <details class="s-ex"><summary>예시 인물로 먼저 보기</summary>${EXAMPLES.map((e, i) => `<button type="button" data-ex="${i}">${e.label}</button>`).join('')}</details>`},
 
-  {id:'age', seg:0, name:'나이', title:'만 나이를<br>알려 주세요', sub:'지원마다 나이 기준이 달라요.', need:['age'], val:() => `만 ${A.age}세`,
-   html:() => `${stepper('age', '만 나이')}<div class="line" aria-hidden="true"><i class="young" style="left:${agePos(19)}%;right:${100 - agePos(39)}%"></i>${[19,34,39].map(n => `<i class="mk" style="left:${agePos(n)}%" data-t="${n}세"></i>`).join('')}<b class="me" id="meDot"></b></div><p class="tip" id="ageTip" aria-live="polite"></p>`,
+  {id:'me', seg:0, name:'나이와 성별', title:'나이와 성별을<br>알려 주세요', sub:'지원마다 나이 기준이 달라요.', need:['age','sex'], val:() => [`만 ${A.age}세`, NAME.sex[A.sex]].filter(Boolean).join(', '),
+   html:() => `<div data-q="age">${stepper('age', '만 나이')}</div><div class="line" aria-hidden="true"><i class="young" style="left:${agePos(19)}%;right:${100 - agePos(39)}%"></i>${[19,34,39].map(n => `<i class="mk" style="left:${agePos(n)}%" data-t="${n}세"></i>`).join('')}<b class="me" id="meDot"></b></div><p class="tip" id="ageTip" aria-live="polite"></p>${chips('sex', '성별', [['f','여성'],['m','남성'],['na','답 안 할래요']], 3)}`,
    sync(){ const n = A.age, d = $('#meDot'), t = $('#ageTip'), [txt, c] = n ? ageTip(n) : ['숫자를 누르면 바로 적을 수 있어요.']; d.style.opacity = n ? 1 : 0; if (n) d.style.left = agePos(n) + '%'; d.textContent = n || ''; if (t.textContent !== txt) t.textContent = txt; t.className = 'tip ' + (c || ''); }},
 
-  {id:'gu', seg:0, name:'사는 구', title:'어느 구에<br>살고 있나요?', sub:'곧 이사한다면 이사 갈 구를 골라 주세요.', need:['gu'], val:() => A.gu, btn:() => A.gu ? `${josa(A.gu, '으로', '로')} 고르기` : '다음',
-   html:() => `<fieldset class="map"><legend class="sr">사는 구</legend>${Object.keys(GU).map(g => `<label class="sr"><input class="sr-in" type="radio" name="gu" value="${g}" ${A.gu === g ? 'checked' : ''}>${g}</label>`).join('')}
+  {id:'live', seg:1, name:'광주 거주', title:'지금 광주에<br>살고 있나요?', sub:'이사하기 전에도 미리 볼 수 있어요.', need:() => ['live', ...(A.live === 'no' ? ['when'] : [])],
+   val:() => A.live === 'yes' ? `광주에 살아요${A.since ? `, ${NAME.since[A.since]}` : ''}` : `이사 예정, ${NAME.when[A.when]}`,
+   html:() => picks('live', '광주에 사는지', pickRow('live', 'yes', 'home', '광주에 살아요', '', chips('since', '최근이나 곧 이사하나요?', [['0','곧 이사해요'],['1','2주 안에 했어요'],['2','한 달 안에 했어요'],['3','3개월 안에 했어요']], 2, '아니면 그냥 넘어가요'))
+     + pickRow('live', 'no', 'key', '아직 다른 지역에 살아요', '광주로 이사할 거예요', chips('when', '언제 이사하나요?', [['m1','한 달 안'],['m3','3개월 안'],['later','3개월 뒤'],['unk','아직 몰라요']], 2)))},
+
+  {id:'gu', seg:1, name:'구', title:() => stageNow() === 0 ? '어느 구로<br>이사하나요?' : '어느 구에<br>살고 있나요?', sub:'구마다 다른 지원이 있어요.', need:['gu'], val:() => A.gu, btn:() => A.gu ? `${josa(A.gu, '으로', '로')} 고르기` : '다음',
+   html:() => `<fieldset class="map"><legend class="sr">구 고르기</legend>${Object.keys(GU).map(g => `<label class="sr"><input class="sr-in" type="radio" name="gu" value="${g}" ${A.gu === g ? 'checked' : ''}>${g}</label>`).join('')}
      <svg viewBox="0 0 362 412" aria-hidden="true">${Object.entries(GU).map(([g, [d, x, y]]) => `<g data-gu="${g}"><path d="${d}"/><text x="${x}" y="${y}">${g}</text></g>`).join('')}</svg><p>지도 모양은 간단하게 그린 것이에요.</p></fieldset>`,
    sync(){ document.querySelectorAll('[data-gu]').forEach(g => { const on = g.dataset.gu === A.gu; g.classList.toggle('on', on); g.querySelector('text').textContent = g.dataset.gu + (on ? ' ✓' : ''); }); }},
 
-  {id:'job', seg:1, name:'하는 일', title:'지금 하는 일은<br>무엇인가요?', sub:'가장 가까운 것 하나를 골라 주세요.', need:['job'], val:() => JOBS[A.job][2],
-   html:() => `<fieldset class="cards" data-q="job"><legend class="sr">지금 하는 일</legend>${Object.entries(JOBS).map(([k, [t, ic]]) => `<label><input type="radio" name="job" value="${k}" ${A.job === k ? 'checked' : ''}><span>${icon(ic, 'f')}<i class="box o">${tick}</i>${t}</span></label>`).join('')}</fieldset>`},
+  {id:'job', seg:2, name:'하는 일', title:'지금 하는 일은<br>무엇인가요?', sub:'일하는 곳에 따라 되는 지원도 있어요.', need:() => ['job', ...({work:['workSame', ...(A.workSame === 'no' ? ['workGu'] : [])], self:['shopSame', ...(A.shopSame === 'no' ? ['shopGu'] : [])], none:['now']}[A.job] || [])],
+   val:() => A.job === 'none' ? NAME.now[A.now] : A.job === 'work' ? `직장인, 직장은 ${A.workSame === 'yes' ? A.gu : A.workGu}` : `소상공인, 가게는 ${A.shopSame === 'yes' ? A.gu : A.shopGu}`,
+   html:() => { const at = (n, g, w) => chips(n, `${w}도 ${A.gu}에 있나요?`, [['yes','네'],['no','다른 곳이에요']], 2) + when(n, 'no', chips(g, `${josa(w, '은', '는')} 어디에 있나요?`, places(A.gu), 3));
+     return picks('job', '지금 하는 일', Object.entries(JOBS).map(([k, [t, ic, s]]) => pickRow('job', k, ic, t, s, {work:() => at('workSame', 'workGu', '직장'), self:() => at('shopSame', 'shopGu', '가게'), none:() => chips('now', '지금은 어떤가요?', Object.entries(NAME.now), 3)}[k]())).join('')); }},
 
-  {id:'sit', seg:1, name:'해당하는 것', title:'해당하는 것을<br>모두 골라 주세요', sub:'고른 것만 조금 더 물어볼게요.', need:['sit'], val:() => A.sit.length ? A.sit.map(k => ({move:'이사', kid:'아이', preg:'임신', parent:'부모님'})[k]).join(', ') : '없음', btn:() => A.sit.length ? `${A.sit.length}개 골랐어요. 다음` : '다음',
-   html:() => `<fieldset class="cards" data-q="sit"><legend class="sr">해당하는 것</legend>${Object.entries(SITS).map(([k, [t, ic, s]]) => `<label><input type="checkbox" name="sit" value="${k}" ${has(k) ? 'checked' : ''}><span>${icon(ic, 'f')}<i class="box">${tick}</i>${t}${s ? `<small>${s}</small>` : ''}</span></label>`).join('')}
-     <label class="wide"><input type="checkbox" name="none" ${A.none ? 'checked' : ''}><span><i class="box">${tick}</i>해당하는 것이 없어요</span></label></fieldset>`,
-   sync(){ document.querySelectorAll('[name=sit]').forEach(i => i.checked = has(i.value)); $('[name=none]').checked = A.none; }},
+  {id:'fam', seg:3, name:'가족', title:'함께 챙길<br>가족이 있나요?', sub:'해당하는 것을 모두 골라 주세요.', need:() => ['fam', ...(has('parent') ? ['pSame', ...(A.pSame === 'no' ? ['pGu'] : [])] : []), ...(has('kid') ? ['kid', 'nth', ...(stageNow() === undefined ? ['lived'] : [])] : []), ...(has('preg') && A.gu === '서구' ? ['weeks'] : [])],
+   val:() => A.fam.length ? A.fam.map(k => ({parent:() => `부모님 (${A.pSame === 'yes' ? '같은 집' : A.pGu})`, kid:() => '아이', preg:() => '임신'})[k]()).join(', ') : '없음', btn:() => A.fam.length || A.none ? '추천 순서 보기' : '다음',
+   html:() => { const [y, m] = (A.kid || A.kidRaw || '-').split('-').map(Number), now = 2026, sub = {
+       parent:chips('pSame', '부모님은 어디에 사세요?', [['yes','나와 같은 집'],['no','다른 곳']], 2) + when('pSame', 'no', chips('pGu', '부모님이 사는 곳', places(), 3)),
+       kid:`<fieldset class="q" data-q="kid"><legend>막내가 태어난 달</legend><div class="sel"><label><select name="kidY" aria-label="태어난 해"><option value="">년</option>${Array.from({length:19}, (_, i) => now - i).map(v => `<option value="${v}" ${v === y ? 'selected' : ''}>${v}년</option>`).join('')}</select>${icon('down')}</label><label><select name="kidM" aria-label="태어난 달"><option value="">월</option>${Array.from({length:12}, (_, i) => i + 1).map(v => `<option value="${v}" ${v === m ? 'selected' : ''}>${v}월</option>`).join('')}</select>${icon('down')}</label></div></fieldset>`
+         + chips('nth', '몇째 아이인가요?', [[1,'첫째'],[2,'둘째'],[3,'셋째 이상']], 3) + (stageNow() === undefined ? chips('lived', `${A.gu || '이 구'}에 산 기간`, [['lt6','6개월 안 됨'],['ge6','6개월 넘음']], 2) : ''),
+       preg:A.gu === '서구' ? chips('weeks', '임신 주수', [['lt16','16주 안 됨'],['ge16','16주 넘음']], 2, '서구는 16주부터 받는 것이 있어요') : ''};
+     return picks('fam', '가족', Object.entries(FAM).map(([k, [t, ic, s]]) => pickRow('fam', k, ic, val(t), s, sub[k], 1)).join('') + `<li class="pk no"><label><input type="checkbox" name="none" ${A.none ? 'checked' : ''}><span><b>해당하는 가족이 없어요</b></span><i class="box">${tick}</i></label></li>`); },
+   sync(){ document.querySelectorAll('[name=fam]').forEach(i => i.checked = has(i.value)); $('[name=none]').checked = A.none; document.querySelectorAll('.sel select').forEach(s => s.classList.toggle('has', !!s.value)); }},
 
-  {id:'work', seg:2, name:'회사', cond:'회사에 다니면', when:() => A.job === 'work', title:'다니는 회사를<br>알려 주세요', sub:'모르면 “모름”을 골라도 돼요.', need:['company','income'], val:() => NAME.company[A.company],
+  {id:'pri', seg:4, name:'추천 순서', title:'AI가 추천한<br>순서예요', sub:'중요한 것을 누르면 메인화면에서 더 크게 보여요.', val:() => { const p = picked(); return p.length ? `${p.map(f => FIELD[f].name).join(', ')} 크게` : 'AI 추천 그대로'; }, btn:() => '이대로 메인화면 보기',
+   html:() => `<div class="pv"><div class="pv-g" aria-hidden="true"></div><div class="pv-t" aria-live="polite"></div></div>
+     <fieldset class="pr"><legend class="sr">중요한 것 고르기</legend><ol>${recommend().map((x, i) => `<li><label style="--c:${FIELD[x.f].color}"><input type="checkbox" name="pri" value="${x.f}" ${A.pri.includes(x.f) ? 'checked' : ''}><span class="no">${i + 1}</span><span class="ic">${icon(FIELD[x.f].icon)}</span><span class="nm"><b>${FIELD[x.f].name}</b><small>${x.why}</small></span><span class="pc"></span><i class="st"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.800l2.500 5.200 5.700.8-4.100 4 1 5.700-5.100-2.700-5.100 2.700 1-5.700-4.100-4 5.700-.8z"/></svg></i><span class="bar" aria-hidden="true"></span></label></li>`).join('')}</ol></fieldset>`,
+   sync(){
+     const R = rank(), max = R[0].pct, P = plan(large() ? 4 : 6), W = 126, g = 2, u = W / P.cols, h = Math.min(large() ? 18 : 16, 168 / P.rows), box = $('.pv-g'), n = picked().length;
+     R.forEach(x => { const l = $(`[name=pri][value=${x.f}]`).parentNode; l.classList.toggle('on', x.pick); l.querySelector('.pc').textContent = x.pct + '%'; l.querySelector('.bar').style.width = x.pct / max * 100 + '%'; });
+     box.style.cssText = `width:${W}px;height:${P.rows * h}px`;
+     [...box.children].forEach(e => P.T.some(t => t.key === e.dataset.k) || e.remove());
+     P.T.forEach(t => { let e = box.querySelector(`[data-k="${t.key}"]`); if (!e){ e = document.createElement('i'); e.dataset.k = t.key; box.append(e); if (t.f) e.innerHTML = icon(FIELD[t.f].icon); }
+       e.style.cssText = `left:${(t.c - 1) * u}px;top:${(t.r - 1) * h}px;width:${t.w * u - g}px;height:${t.h * h - g}px;background:${t.f ? FIELD[t.f].color : t.key === 'chat' ? '#232a3b' : t.key === 'due' ? '#fcf0d3' : '#dfe5f2'}`; e.classList.toggle('lg', t.k === 'f' && t.w > 2 && t.h > 1); });
+     $('.pv-t').innerHTML = `<small>메인화면 미리 보기</small><b>${FIELD[R[0].f].name}</b><span>가장 크게 보여요</span>${n ? `<button type="button" data-reset>추천대로 되돌리기</button>` : ''}`;
+   }},
+
+  // 여기부터는 "내 조건"에서만 열림
+  {id:'sum', off:1, name:'내 조건', title:'내 조건', sub:'눌러서 바꿀 수 있어요.', btn:() => '메인화면 보기',
+   html:() => { const row = (s, t, empty) => `<li>${empty ? '<i class="dot">+</i>' : `<i class="dot on">${tick}</i>`}<button type="button" class="stop ${empty ? 'none' : ''}" data-fix="${s.id}"><span>${s.name}</span><b>${t}</b>${icon('next')}</button></li>`, M = SCREENS.filter(s => s.more && s.when());
+     return `<ul class="road done">${active().filter(s => s.seg !== undefined).map(s => row(s, s.val())).join('')}</ul>${M.length ? `<h3 class="s-h">더 알려 주면 정확해져요</h3><ul class="road done">${M.map(s => row(s, s.val() || '안 골라도 돼요', !s.val())).join('')}</ul>` : ''}<p class="s-note">고른 내용은 저장하거나 보내지 않아요.</p>`; }},
+
+  {id:'work', more:1, name:'회사', cond:'직장에 다니면', when:() => A.job === 'work', title:'다니는 회사를<br>알려 주세요', sub:'모르는 것은 안 골라도 돼요.', val:() => [NAME.company[A.company], (INCOME.find(x => x[0] === A.income) || [])[1]].filter(x => x && x !== UNK).join(', '),
    html:() => chips('company', '회사 종류', [['sme','중소기업'],['big','대기업<br>공공기관'],['unknown',UNK]], 3) + chips('income', '내 연소득', INCOME, 2, '세금 떼기 전')},
 
-  {id:'shop', seg:2, name:'가게', cond:'가게를 하면', when:() => A.job === 'self', title:'가게에 대해<br>알려 주세요', sub:'모르면 “모름”을 골라도 돼요.', need:['staff','sales','ins'], val:() => `${NAME.staff[A.staff]}${A.sales === 'under' ? ', 매출 1억 400만 원 미만' : ''}`,
+  {id:'shop', more:1, name:'가게', cond:'가게를 하면', when:() => A.job === 'self', title:'가게에 대해<br>알려 주세요', sub:'모르는 것은 안 골라도 돼요.', val:() => [NAME.staff[A.staff], A.sales === 'under' && '매출 1억 400만 원 미만', A.sales === 'over' && '매출 1억 400만 원 이상'].filter(Boolean).join(', '),
    html:() => chips('staff', '직원', [['none','없음'],['some','있음']], 2) + chips('sales', '2025년 매출', [['under','1억 400만 원 미만'],['over','그 이상'],['unknown',UNK]], 2) + chips('ins', '고용보험이나 산재보험', [['yes','가입함'],['no','안 함'],['unknown',UNK]], 3)},
 
-  {id:'stage', seg:2, name:'이사 때', cond:'이사하면', when:() => has('move'), title:'이사,<br>지금 어디쯤이에요?', sub:'고른 때에 할 일부터 보여드려요.', need:['stage'], val:() => STAGES[A.stage], btn:() => A.stage === undefined ? '다음' : `‘${STAGES[A.stage]}’부터 시작`,
-   html:() => `<fieldset style="border:0;margin:0;padding:0;min-width:0" data-q="stage"><legend class="sr">이사 단계</legend><div class="road"><ul>${['집 보기 · 계약서 확인','전입신고 · 방 사진 남기기','교통비 카드 · 내는 날 정리','세금 감면 · 내년 모집 확인'].map((t, i) => `<li><label><input class="sr-in" type="radio" name="stage" value="${i}" ${A.stage === i ? 'checked' : ''}><i class="dot" style="font-style:normal" aria-hidden="true">${i + 1}</i><span class="stop"><b>${STAGES[i]}</b><span>${t}</span></span></label></li>`).join('')}</ul></div></fieldset>`},
-
-  {id:'house', seg:2, name:'집', cond:'이사하면', when:() => has('move'), title:() => A.stage === 0 ? '어떤 집을<br>찾고 있나요?' : '지금 집은<br>어떤 계약인가요?', sub:'월세와 전세는 되는 지원이 달라요.', need:['rent','house'], val:() => `${NAME.rent[A.rent]}, 내 집 ${A.house === 'no' ? '없음' : '있음'}`,
+  {id:'house', more:1, name:'집', cond:'이사하면', when:() => stageNow() !== undefined, title:() => stageNow() === 0 ? '어떤 집을<br>찾고 있나요?' : '지금 집은<br>어떤 계약인가요?', sub:'월세와 전세는 되는 지원이 달라요.', val:() => [NAME.rent[A.rent], A.house && `내 집 ${A.house === 'no' ? '없음' : '있음'}`].filter(Boolean).join(', '),
    html:() => chips('rent', '집 계약', [['월세','월세'],['전세','전세'],['unknown','아직 몰라요']], 3) + chips('house', '내 이름으로 된 집', [['no','없어요'],['yes','있어요']], 2)},
 
-  {id:'kid', seg:2, name:'아이', cond:'아이를 키우면', when:() => has('kid'), title:'아이에 대해<br>알려 주세요', sub:'이름과 태어난 날은 묻지 않아요.', need:() => ['kid', 'nth', ...(recent() ? [] : ['lived'])], val:() => `${['','첫째','둘째','셋째 이상'][A.nth]}, ${A.kid.split('-').map(Number).join('년 ')}월`,
-   html:() => { const [y, m] = (A.kid || A.kidRaw || '-').split('-').map(Number), now = 2026;
-     return `<fieldset class="q" data-q="kid"><legend>막내가 태어난 달</legend><div class="sel"><label><select name="kidY" aria-label="태어난 해"><option value="">년</option>${Array.from({length:19}, (_, i) => now - i).map(v => `<option value="${v}" ${v === y ? 'selected' : ''}>${v}년</option>`).join('')}</select>${icon('down')}</label><label><select name="kidM" aria-label="태어난 달"><option value="">월</option>${Array.from({length:12}, (_, i) => i + 1).map(v => `<option value="${v}" ${v === m ? 'selected' : ''}>${v}월</option>`).join('')}</select>${icon('down')}</label></div></fieldset>`
-     + chips('nth', '몇째 아이인가요?', [[1,'첫째'],[2,'둘째'],[3,'셋째 이상']], 3) + (recent() ? '' : chips('lived', `${A.gu || '이 구'}에 산 기간`, [['lt6','6개월 안 됨'],['ge6','6개월 넘음']], 2)); },
-   sync(){ document.querySelectorAll('.sel select').forEach(s => s.classList.toggle('has', !!s.value)); }},
-
-  {id:'preg', seg:2, name:'임신', cond:'서구에 살고 임신 중이면', when:() => has('preg') && A.gu === '서구', title:'임신한 지<br>몇 주인가요?', sub:'서구에는 16주부터 받는 지원이 있어요.', need:['weeks'], val:() => A.weeks === 'lt16' ? '16주 안 됨' : '16주 넘음',
-   html:() => chips('weeks', '임신 주수', [['lt16','16주 안 됨'],['ge16','16주 넘음']], 2)},
-
-  {id:'parent', seg:2, name:'부모님', cond:'부모님을 모시면', when:() => has('parent'), title:'부모님에 대해<br>알려 주세요', sub:'부모님이 받을 지원도 함께 찾아요.', need:() => ['who', 'pAge', 'pHome', ...(A.pHome && A.pHome !== 'me' ? ['pGu'] : [])], val:() => `${A.who} ${A.pAge}세, ${NAME.pHome[A.pHome]}`,
-   html:() => chips('who', '누구를 모시나요?', [['어머니','어머니'],['아버지','아버지'],['두 분','두 분']], 3)
-     + `<fieldset class="q" data-q="pAge"><legend>나이<small>두 분이면 나이가 많은 분</small></legend>${stepper('pAge', '부모님 나이', 1)}</fieldset>` + chips('pHome', '어떻게 사세요?', [['me','나와 함께'],['alone','혼자'],['couple','두 분이<br>함께']], 3)
-     + `<div id="pGuBox">${chips('pGu', '부모님이 사는 구', Object.keys(GU).map(g => [g, g]), 5)}</div>`,
-   sync(){ const two = A.who === '두 분', one = $('[name=pHome][value=alone]'); one.parentNode.hidden = two; one.closest('.ch').style.setProperty('--k', two ? 2 : 3); // 두 분을 고르면 '혼자'는 없음
-     if (two && A.pHome === 'alone'){ A.pHome = null; one.checked = false; } $('#pGuBox').hidden = !A.pHome || A.pHome === 'me'; }},
-
-  {id:'sum', name:'확인', title:() => `살펴볼 지원<br><b>${countNow()}건</b>을 찾았어요`, sub:'고른 내용을 눌러서 바꿀 수 있어요.', btn:() => '내 메인화면 보기',
-   html:() => `<ul class="road done">${active().filter(s => s.seg !== undefined).map((s, i) => `<li><i class="dot on">${tick}</i><button type="button" class="stop" data-fix="${s.id}"><span>${s.name}</span><b>${s.val()}</b>${icon('next')}</button></li>`).join('')}</ul><p class="s-note">고른 내용은 저장하거나 보내지 않아요.</p>`},
+  {id:'parent', more:1, name:'부모님', cond:'부모님을 모시면', when:() => has('parent'), title:'부모님에 대해<br>더 알려 주세요', sub:'나이를 알면 되는 지원이 분명해져요.', val:() => [A.who, A.pAge && `${A.pAge}세`, A.pSame === 'no' && NAME.pHome[A.pHome]].filter(Boolean).join(', '),
+   html:() => chips('who', '누구를 모시나요?', [['어머니','어머니'],['아버지','아버지'],['두 분','두 분']], 3) + `<fieldset class="q" data-q="pAge"><legend>나이<small>두 분이면 나이가 많은 분</small></legend>${stepper('pAge', '부모님 나이', 1)}</fieldset>`
+     + (A.pSame === 'no' ? chips('pHome', '어떻게 사세요?', [['alone','혼자'],['couple','두 분이 함께']], 2) : ''),
+   sync(){ const one = $('[name=pHome][value=alone]'); if (!one) return; const two = A.who === '두 분'; one.parentNode.hidden = two; one.closest('.ch').style.setProperty('--k', two ? 1 : 2); if (two && A.pHome === 'alone'){ A.pHome = null; one.checked = false; } }},
 ];
-const LABEL = {age:'나이', gu:'사는 구', job:'하는 일', sit:'해당하는 것', company:'회사 종류', income:'내 연소득', staff:'직원', sales:'2025년 매출', ins:'고용보험이나 산재보험', stage:'이사 단계', rent:'집 계약', house:'내 이름으로 된 집', kid:'막내가 태어난 달', nth:'몇째 아이인지', lived:'산 기간', weeks:'임신 주수', who:'누구를 모시는지', pAge:'부모님 나이', pHome:'어떻게 사시는지', pGu:'부모님이 사는 구'};
+const LABEL = {age:'나이', sex:'성별', live:'광주에 사는지', when:'이사하는 때', gu:'구', job:'하는 일', now:'지금 상황', workSame:'직장 위치', workGu:'직장이 있는 곳', shopSame:'가게 위치', shopGu:'가게가 있는 곳', fam:'가족', pSame:'부모님이 사는 곳', pGu:'부모님이 사는 곳', kid:'막내가 태어난 달', nth:'몇째 아이인지', lived:'산 기간', weeks:'임신 주수'};
 const val = v => typeof v === 'function' ? v() : v;
 const scr = id => SCREENS.find(s => s.id === id);
-const active = () => SCREENS.filter(s => !s.when || s.when());
-const answered = k => k === 'sit' ? A.sit.length > 0 || A.none : k === 'age' ? A.age >= 15 : k === 'pAge' ? A.pAge >= 60 : A[k] !== undefined && A[k] !== null && A[k] !== '';
+const active = () => SCREENS.filter(s => !s.more && !s.off); // 차례로 나오는 화면
+const answered = k => k === 'fam' ? A.fam.length > 0 || A.none : k === 'age' ? A.age >= 15 : A[k] !== undefined && A[k] !== null && A[k] !== '';
 const missing = s => (val(s.need) || []).filter(k => !answered(k));
 const firstLeft = () => active().find(s => missing(s).length); // 아직 답하지 않은 첫 화면
-const countNow = () => result(A).items.filter(x => x.open && !x.aside).length;
+const picked = () => rank().filter(x => x.pick).map(x => x.f);
+const SEG = ['나','사는 곳','하는 일','가족','추천 순서'];
 
 function drawSetup(id, rev){
-  at = id; const s = scr(id), list = active(), el = $('#setup'), i = list.indexOf(s);
+  at = id; const s = scr(id), list = active(), el = $('#setup');
   if (id === 'sum') fixing = false;
+  if (id === 'pri') apply(); // 추천 순서는 지금까지 고른 답의 결과로 정함
   el.hidden = false;
   $('#home').inert = $('#ask').inert = $('#layers').inert = true;
-  // 위쪽 막대: 3칸(나 / 내 상황 / 조금 더). 질문 수가 달라져도 뒤로 가지 않게 칸마다 채움
-  const seg = [0, 1, 2].map(g => { const L = list.filter(x => x.seg === g); return id === 'start' ? 0 : id === 'sum' || s.seg > g ? 100 : s.seg < g ? 0 : (L.indexOf(s) + 1) / L.length * 100; });
-  const back = id === 'start' ? '' : history.state?.from === 'main' ? '메인화면' : fixing ? '확인으로' : '이전', part = list.filter(x => x.seg === s.seg);
-  $('.s-top').hidden = id === 'start';
-  $('.s-bar').innerHTML ||= '<i></i><i></i><i></i>';
+  const part = list.filter(x => x.seg === s.seg), seg = SEG.map((_, g) => s.seg === undefined ? 0 : s.seg > g ? 100 : s.seg < g ? 0 : (part.indexOf(s) + 1) / part.length * 100);
+  const back = id === 'start' ? '' : history.state?.from === 'main' || id === 'sum' ? '메인화면' : fixing ? '내 조건' : '이전';
+  $('.s-top').hidden = id === 'start'; $('.s-bar').hidden = s.seg === undefined || fixing;
+  $('.s-bar').innerHTML ||= SEG.map(() => '<i></i>').join('');
   [...$('.s-bar').children].forEach((b, g) => b.style.setProperty('--w', seg[g] + '%'));
-  $('.s-nav').innerHTML = `<button type="button" data-prev>${icon('back')}${back}</button><span>${s.seg === undefined ? '다 골랐어요' : `${['나에 대해','내 상황','조금 더'][s.seg]} ${part.indexOf(s) + 1} / ${part.length}`}</span>`;
-  $('.s-body').innerHTML = `<div class="s-in ${rev ? 'rev' : ''}"${id === 'start' ? ' style="padding-top:34px"' : ''}><h2 tabindex="-1">${val(s.title)}</h2><p class="s-sub">${val(s.sub)}</p>${s.html()}</div>`;
+  $('.s-nav').innerHTML = `<button type="button" data-prev>${icon('back')}${back}</button><span>${s.seg === undefined || fixing ? '' : `${SEG[s.seg]} ${s.seg + 1} / ${SEG.length}`}</span>`;
+  $('.s-body').innerHTML = `<div class="s-in ${rev ? 'rev' : ''}"${id === 'start' ? ' style="padding-top:26px"' : ''}><h2 tabindex="-1">${val(s.title)}</h2><p class="s-sub">${val(s.sub)}</p>${s.html()}</div>`;
   $('.s-body').scrollTop = 0;
   err(''); syncSetup(); drawSide();
 }
-function syncSetup(){ const s = scr(at); s.sync?.(); $('.s-go').textContent = fixing ? '이렇게 바꾸기' : s.btn ? s.btn() : '다음'; }
+function syncSetup(){
+  const s = scr(at);
+  s.sync?.();
+  document.querySelectorAll('#setup .pk').forEach(p => { const on = p.querySelector('input').checked; p.classList.toggle('on', on); const b = p.querySelector('.pk-s'); if (b) b.hidden = !on; });
+  document.querySelectorAll('#setup [data-if]').forEach(e => { const [k, v] = e.dataset.if.split('='); e.hidden = String(A[k]) !== v; });
+  $('.s-go').textContent = fixing ? '이렇게 바꾸기' : s.btn ? s.btn() : '다음';
+}
 function err(t){ $('.s-err').textContent = t; $('.s-err').hidden = !t; }
 function toSetup(id, o = {}){ // o.rev 뒤로 가는 느낌, o.from 어디서 왔는지
   try { history.pushState({set:id, from:o.from || at, fixing}, ''); } catch {}
   drawSetup(id, o.rev); $('.s-in h2').focus({preventScroll:true});
 }
 function apply(){ // 고른 답 → 메인화면
-  const r = result(A);
-  ME = {...r, tags:[`${A.age}세`, A.gu, JOBS[A.job][2], has('kid') && '아이', has('preg') && '임신', has('parent') && `${A.pAge}세 ${r.user.who}`].filter(Boolean)};
-  S.st = r.staged ? A.stage : 0; S.open = null; S.peek = false; S.route = [];
+  const r = result(facts()), who = r.user.who;
+  ME = {...r, tags:[`${A.age}세`, A.gu, A.job === 'none' ? NAME.now[A.now] : A.job === 'work' ? '직장인' : '소상공인', has('kid') && '아이', has('preg') && '임신', has('parent') && [A.pAge && `${A.pAge}세`, who].filter(Boolean).join(' ')].filter(Boolean)};
+  S.st = r.staged ? stageNow() : 0; S.open = null; S.peek = false; S.route = [];
 }
 function toMain(quiet){
   apply(); $('#setup').hidden = true; at = 'main';
@@ -1431,10 +1588,11 @@ function next(){
     return box.querySelector('input,select')?.focus({preventScroll:true});
   }
   if (fixing) return toSetup((firstLeft() || scr('sum')).id); // 하나만 고치고 돌아감. 새로 물을 것이 생기면 그 화면부터
+  if (at === 'pri') return toMain();
   const L = active(); toSetup(L[L.indexOf(s) + 1].id);
 }
 function prev(){
-  const L = active(), from = history.state?.from, want = fixing ? 'sum' : from === 'main' ? 'main' : L[L.indexOf(scr(at)) - 1].id;
+  const L = active(), from = history.state?.from, want = at === 'sum' || from === 'main' ? 'main' : fixing ? 'sum' : L[L.indexOf(scr(at)) - 1].id;
   if (history.state?.set && from === want) return history.back();
   if (want === 'main') return toMain();
   toSetup(want, {rev:true});
@@ -1445,11 +1603,14 @@ $('#setup').addEventListener('click', e => {
   const t = e.target, g = t.closest('[data-gu]'), s = t.closest('[data-step]'), f = t.closest('[data-fix]'), x = t.closest('[data-ex]');
   if (t.closest('[data-prev]')) return prev();
   if (t.closest('.s-go')) return next();
+  if (t.closest('[data-reset]')){ A.pri = []; document.querySelectorAll('[name=pri]').forEach(i => i.checked = false); syncSetup(); return $('[name=pri]').focus({preventScroll:true}); }
   if (g) return $(`[name=gu][value="${g.dataset.gu}"]`).click();
   if (f){ fixing = true; return toSetup(f.dataset.fix); }
-  if (x){ useExample(+x.dataset.ex); return toSetup('sum'); }
+  if (x){ useExample(+x.dataset.ex); return toSetup('pri'); }
+  if (t.name === 'since' && t.dataset.was){ t.checked = false; A.since = null; syncSetup(); } // 안 골라도 되는 질문은 다시 누르면 풀림
   if (s){ const [n, d] = s.dataset.step.split(','), [lo, hi, first] = n === 'age' ? [15, 99, 27] : [60, 99, 70]; A[n] = A[n] ? Math.max(lo, Math.min(hi, A[n] + +d)) : first; $(`#setup [name=${n}]`).value = A[n]; err(''); syncSetup(); }
 });
+$('#setup').addEventListener('pointerdown', e => { const i = e.target.closest('label')?.querySelector('[name=since]'); document.querySelectorAll('[name=since]').forEach(x => x.dataset.was = x === i && x.checked ? '1' : ''); });
 $('#setup').addEventListener('input', e => {
   const i = e.target; if (i.name !== 'age' && i.name !== 'pAge') return;
   i.value = i.value.replace(/\D/g, ''); const n = +i.value; A[i.name] = i.value.length === 2 && n >= (i.name === 'age' ? 15 : 60) ? n : null; err(''); syncSetup();
@@ -1457,46 +1618,52 @@ $('#setup').addEventListener('input', e => {
 $('#setup').addEventListener('change', e => {
   const {name:n, value:v, checked} = e.target;
   if (n === 'age' || n === 'pAge'){ if (v && !A[n]) err(n === 'age' ? '만 나이를 15~99 사이로 적어 주세요' : '부모님 나이를 60~99 사이로 적어 주세요'); return; }
-  if (n === 'sit'){ A.sit = Object.keys(SITS).filter(k => k === v ? checked : has(k)); if (A.sit.length) A.none = false; }
-  else if (n === 'none'){ A.none = checked; if (checked) A.sit = []; }
+  if (n === 'fam'){ A.fam = Object.keys(FAM).filter(k => k === v ? checked : has(k)); if (A.fam.length) A.none = false; }
+  else if (n === 'none'){ A.none = checked; if (checked) A.fam = []; }
+  else if (n === 'pri') A.pri = checked ? [...A.pri, v] : A.pri.filter(f => f !== v);
   else if (n === 'kidY' || n === 'kidM'){ const y = $('[name=kidY]').value, m = $('[name=kidM]').value; A.kidRaw = `${y}-${m}`; A.kid = y && m ? `${y}-${m.padStart(2, '0')}` : null; }
-  else A[n] = n === 'stage' || n === 'nth' ? +v : v;
-  if (n === 'pHome' && v !== 'me') { A.pGu ??= A.gu; const r = $(`[name=pGu][value="${A.pGu}"]`); if (r) r.checked = true; }
+  else A[n] = n === 'nth' ? +v : v;
+  if (n === 'gu') for (const k of ['workGu','shopGu']) if (A[k] === v) A[k] = null; // 같은 구가 되면 다시 고르게
   err(''); syncSetup(); drawSide();
+  const p = checked && e.target.closest('.pk > label')?.nextElementSibling || checked && e.target.closest('.q')?.nextElementSibling; // 새로 열린 질문이 보이게
+  if (p && !p.hidden && p.matches('.pk-s,[data-if]')) p.scrollIntoView({block:'nearest', behavior:calm() ? 'auto' : 'smooth'});
 });
 $('#setup').addEventListener('focusin', e => { document.querySelectorAll('[data-gu]').forEach(g => g.classList.toggle('foc', e.target.name === 'gu' && e.target.matches(':focus-visible') && e.target.value === g.dataset.gu)); });
 $('#setup').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input')){ e.preventDefault(); next(); } });
 
 /* 넓은 화면에서만 보이는 오른쪽 판: 질문 순서와 예시 인물 */
 function drawSide(){
-  const on = active();
-  $('#order').innerHTML = SCREENS.map((s, i) => `<button type="button" data-to="${s.id}" ${on.includes(s) && (s.id !== 'sum' || !firstLeft()) ? '' : 'disabled'} ${s.id === at ? 'aria-current="step"' : ''}>${s.name}${s.cond ? `<small>${s.cond}</small>` : ''}</button>`).join('') + `<button type="button" data-to="main" ${firstLeft() ? 'disabled' : ''} ${at === 'main' ? 'aria-current="step"' : ''}>메인화면</button>`;
+  const left = firstLeft(), b = (s, off) => `<button type="button" data-to="${s.id}" ${off ? 'disabled' : ''} ${s.id === at ? 'aria-current="step"' : ''}>${s.name}${s.cond ? `<small>${s.cond}</small>` : ''}</button>`;
+  $('#order').innerHTML = active().map(s => b(s, s.id === 'pri' && left)).join('') + b({id:'main', name:'메인화면'}, left);
+  $('#order2').innerHTML = b(scr('sum'), left) + SCREENS.filter(s => s.more).map(s => b(s, !s.when() || left)).join('');
 }
 $('.side').addEventListener('click', e => {
   const x = e.target.closest('[data-ex]'), t = e.target.closest('[data-to]');
-  if (x){ useExample(+x.dataset.ex); fixing = false; return toSetup('sum'); }
+  if (x){ useExample(+x.dataset.ex); fixing = false; return toSetup('pri'); }
   if (!t) return;
-  fixing = false; t.dataset.to === 'main' ? toMain() : toSetup(t.dataset.to);
-  document.querySelector('#order [aria-current]')?.focus();
+  fixing = !!scr(t.dataset.to)?.more; t.dataset.to === 'main' ? toMain() : toSetup(t.dataset.to);
+  document.querySelector('.order [aria-current]')?.focus();
 });
 
-/* 주소 뒤에 #ex=0&at=gu 처럼 붙이면 예시 인물(0 지수, 1 유진, 2 현우)을 채운 뒤 그 화면부터 열림. age, gu, sit, st(이사 단계)로 답을 바꿀 수 있음. at=main은 메인화면,
-   메인화면에서는 open=money, view=field:home, peek=1, got=b3,b4, done=0, mode=list, show=family,move도 쓸 수 있음 (발표·캡처용) */
-const H = new URLSearchParams(location.hash.slice(1));
+/* 주소 뒤에 #ex=0&at=gu 처럼 붙이면 예시 인물(0 지수, 1 유진, 2 현우)을 채운 뒤 그 화면부터 열림. age, gu, fam, st(이사 단계 0~3), pri(중요한 것)로 답을 바꿀 수 있고 set=job:self,shopSame:no 처럼 아무 답이나 넣을 수 있음. at=main은 메인화면,
+   메인화면에서는 open=money, view=field:home, peek=home, got=b3,b4, done=0, mode=list, show=family,move도 쓸 수 있음 (발표·캡처용) */
+const H = new URLSearchParams(location.hash.slice(1)), many = k => (H.get(k) || '').split(',').filter(Boolean);
 if (H.has('ex')) useExample(Math.min(+H.get('ex') || 0, EXAMPLES.length - 1));
 if (H.has('age')) A.age = +H.get('age');
 if (H.has('gu')) A.gu = H.get('gu');
-if (H.has('sit')) A.sit = H.get('sit').split(',').filter(k => SITS[k]);
-if (H.has('st') && has('move')) A.stage = Math.min(+H.get('st') || 0, 3);
-const first = H.get('at') === 'main' && !firstLeft() ? 'main' : active().some(s => s.id === H.get('at')) && (H.get('at') !== 'sum' || !firstLeft()) ? H.get('at') : 'start';
+if (H.has('fam')){ A.fam = many('fam').filter(k => FAM[k]); A.none = !A.fam.length; }
+if (H.has('st')) +H.get('st') ? (A.live = 'yes', A.since = H.get('st')) : (A.live = 'no', A.when ||= 'm1');
+many('set').forEach(x => { const [k, v] = x.split(':'); A[k] = v; });
+A.pri = many('pri').filter(f => FIELD[f]);
+const want = H.get('at'), first = want === 'main' && !firstLeft() ? 'main' : scr(want) && (!['pri','sum'].includes(want) || !firstLeft()) ? want : 'start';
 if (first === 'main'){
-  S.list = H.get('mode') === 'list'; (H.get('show') || '').split(',').filter(Boolean).forEach(f => S.show[f] = true);
-  toMain(true); S.open = H.get('open'); S.peek = H.get('peek') === '1';
-  (H.get('got') || '').split(',').filter(Boolean).forEach(id => S.got[`${S.p}-${id}`] = true); (H.get('done') || '').split(',').filter(Boolean).forEach(i => S.done[doneKey(i)] = true);
+  S.list = H.get('mode') === 'list'; many('show').forEach(f => S.show[f] = true);
+  toMain(true); S.open = H.get('open'); S.peek = H.get('peek') || false;
+  many('got').forEach(id => S.got[`${S.p}-${id}`] = true); many('done').forEach(i => S.done[doneKey(i)] = true);
   if (H.get('view')){ const [t, v] = H.get('view').split(':'); S.route = [t === 'item' ? {t, id:v} : {t, f:v}]; }
   try { history.replaceState({route:[]}, ''); if (S.route.length) history.pushState({route:S.route}, ''); } catch {}
   drawHome(); drawLayers();
-} else { try { history.replaceState({set:first}, ''); } catch {} drawSetup(first); }
+} else { try { history.replaceState({set:first}, ''); } catch {} fixing = !!scr(first).more; if (first === 'sum' || fixing) apply(); drawSetup(first); }
 </script>
 </body>
 </html>
