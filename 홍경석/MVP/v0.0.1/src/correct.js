@@ -4,5 +4,7 @@ export function applyCorrection(policy, correction) {
   const original = { ...rest, ...corrected?.before };
   if (!correction) return original;
   const before = Object.fromEntries(Object.keys(correction.set).map((key) => [key, original[key]]));
-  return { ...original, ...correction.set, corrected: { reason: correction.reason, before } };
+  const fieldSource = { ...original.fieldSource, ...correction.set.fieldSource };
+  const record = { reason: correction.reason, before, ...(correction.basis && { basis: correction.basis }) };
+  return { ...original, ...correction.set, fieldSource, corrected: record };
 }

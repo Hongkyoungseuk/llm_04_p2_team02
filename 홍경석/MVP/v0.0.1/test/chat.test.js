@@ -8,12 +8,12 @@ const policy = (id, over = {}) => ({
   id, region: ['광주'], tags: ['월세'], ageStatus: 'limited', ageMin: 19, ageMax: 39,
   incomeStatus: 'none', applyStatus: 'none', applyEnd: null, closed: false, ...over,
 });
-const none = { onTopic: true, sido: null, district: null, age: null, tags: [], declined: false };
+const none = { onTopic: true, elsewhere: false, district: null, age: null, tags: [], declined: false };
 const ids = (policies, conditions) => search(policies, conditions, TODAY).items.map(({ policy: p }) => p.id);
-const user = { sido: '광주', age: 27, tags: ['월세'] };
+const user = { age: 27, tags: ['월세'] };
 
-test('사는 지역과 전국만 남기고 다른 지역은 뺀다', () => {
-  const list = [policy('A'), policy('B', { region: ['전국'] }), policy('C', { region: ['부산'] }), policy('D', { region: ['전남 강진군'] }), policy('E', { region: ['광주', '전남'] })];
+test('광주와 전국만 남기고 다른 지역은 뺀다', () => {
+  const list = [policy('A'), policy('B', { region: ['전국'] }), policy('C', { region: ['부산'] }), policy('D', { region: ['전남 강진군'] }), policy('F', { region: ['경기 광주시'] }), policy('E', { region: ['광주', '전남'] })];
   assert.deepEqual(ids(list, user), ['A', 'E', 'B']);
 });
 
@@ -39,25 +39,48 @@ test('태그가 많이 맞는 순서로 최대 5개', () => {
   assert.deepEqual(ids(list, { ...user, tags: ['월세', '대출'] }), ['Z', 'A', 'B', 'C', 'D']);
 });
 
-test('광주, 지역, 태그, 나이 순서로 한 번에 하나씩 묻는다', () => {
-  const ask = (message, found, state = newState()) => reply(message, { ...none, ...found }, state, [policy('A')], TODAY);
-  const first = ask('광주에서 살려고 해', { sido: '광주', tags: ['월세'] });
-  assert.deepEqual([first.slot, first.state.sido], ['gwangju', null]);
-  const second = ask('광주광역시요', { sido: '광주' }, first.state);
-  assert.deepEqual([second.slot, second.state.tags], ['age', ['월세']]);
-  const third = ask('27', { age: 27 }, second.state);
-  assert.deepEqual([third.type, third.total], ['results', 1]);
-  assert.equal(ask('월세 지원', { tags: ['월세'] }).slot, 'region');
-  assert.equal(ask('광주 북구 살아', { sido: '광주', district: '북구' }).slot, 'tags');
+test('지원을 먼저 묻고, 나이는 결과를 보여준 뒤에 묻는다', () => {
+  const ask = (found, state = newState()) => reply({ ...none, ...found }, state, [policy('A')], TODAY);
+  const first = ask({ district: '북구' });
+  assert.deepEqual([first.slot, first.state.district], ['tags', '북구']);
+  const second = ask({ tags: ['월세'] }, first.state);
+  assert.deepEqual([second.type, second.total, second.state.district], ['results', 1, '북구']);
+  assert.ok(second.followUp.includes('몇 살') && second.state.lastAsked === 'age');
+  const third = ask({ age: 27 }, second.state);
+  assert.deepEqual([third.type, third.total, third.followUp], ['results', 1, null]);
+  assert.equal(ask({ age: 50 }, second.state).total, 0);
 });
 
-test('답하지 않으려 하면 있는 조건만으로 찾는다', () => {
-  const state = { ...newState(), sido: '광주', tags: ['월세'], asked: ['age'], lastAsked: 'age' };
-  assert.equal(reply('말하기 싫어', { ...none, declined: true }, state, [policy('A')], TODAY).type, 'results');
+test('나이를 말하지 않고 다른 것을 물으면 나이를 다시 묻지 않는다', () => {
+  const list = [policy('A'), policy('B', { tags: ['취업'] })];
+  const first = reply({ ...none, tags: ['월세'] }, newState(), list, TODAY);
+  const second = reply({ ...none, tags: ['취업'] }, first.state, list, TODAY);
+  assert.deepEqual([Boolean(first.followUp), second.total, second.followUp], [true, 1, null]);
+});
+
+test('결과가 없으면 나이를 묻지 않는다', () => {
+  assert.equal(reply({ ...none, tags: ['문화'] }, newState(), [policy('A')], TODAY).followUp, null);
+});
+
+test('광주 밖에 살면 안내하고 이전 조건을 유지한다', () => {
+  const state = { ...newState(), age: 27 };
+  const out = reply({ ...none, elsewhere: true, tags: ['월세'] }, state, [policy('A')], TODAY);
+  assert.deepEqual([out.type, out.state], ['notice', state]);
+});
+
+test('나이를 말하지 않겠다고 하면 같은 목록을 다시 보여주지 않는다', () => {
+  const state = { ...newState(), tags: ['월세'], asked: ['age'], lastAsked: 'age' };
+  const out = reply({ ...none, declined: true }, state, [policy('A')], TODAY);
+  assert.deepEqual([out.type, out.state.lastAsked, out.state.asked], ['notice', null, ['age']]);
+});
+
+test('찾는 지원을 답하지 않으려 하면 있는 조건만으로 찾는다', () => {
+  const state = { ...newState(), district: '북구', asked: ['tags'], lastAsked: 'tags' };
+  assert.equal(reply({ ...none, declined: true }, state, [policy('A')], TODAY).type, 'results');
 });
 
 test('관계없는 말에는 안내하고 이전 조건을 유지한다', () => {
-  const state = { ...newState(), sido: '광주', age: 27 };
-  const out = reply('오늘 날씨 어때?', { ...none, onTopic: false }, state, [], TODAY);
+  const state = { ...newState(), district: '북구', age: 27 };
+  const out = reply({ ...none, onTopic: false }, state, [], TODAY);
   assert.deepEqual([out.type, out.state], ['notice', state]);
 });

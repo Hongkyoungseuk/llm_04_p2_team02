@@ -3,12 +3,11 @@ export const MAX_RESULTS = 5;
 
 export const todayInKorea = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' });
 
-function regionMatches(policy, { sido, district }) {
-  if (!sido) return true;
+// 광주에 사는 사람이 받을 수 있는 정책만 남긴다. 구를 말했으면 다른 구 전용 정책은 뺀다.
+function regionMatches(policy, district) {
   return policy.region.some((region) => {
-    if (region === '전국' || region === sido) return true;
-    if (!region.startsWith(`${sido} `)) return false;
-    return !district || region === `${sido} ${district}`;
+    if (region === '전국' || region === '광주') return true;
+    return district ? region === `광주 ${district}` : region.startsWith('광주 ');
   });
 }
 
@@ -27,9 +26,9 @@ function unknownFields(policy) {
   ].filter(Boolean);
 }
 
-export function search(policies, { sido = null, district = null, age = null, tags = [] }, today = todayInKorea()) {
+export function search(policies, { district = null, age = null, tags = [] }, today = todayInKorea()) {
   const found = policies
-    .filter((policy) => regionMatches(policy, { sido, district }))
+    .filter((policy) => regionMatches(policy, district))
     .filter((policy) => ageMatches(policy, age))
     .filter((policy) => isOpen(policy, today))
     .map((policy) => ({

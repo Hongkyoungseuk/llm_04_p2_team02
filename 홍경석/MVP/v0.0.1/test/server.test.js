@@ -5,9 +5,9 @@ import { toItem } from '../src/present.js';
 
 test('브라우저가 보낸 잘못된 조건은 버린다', () => {
   assert.deepEqual(cleanState(undefined, ['월세']), newState());
-  const bad = { sido: '없는곳', district: 1, age: '27', tags: ['월세', '아무거나'], asked: ['age', 'x'], lastAsked: 'toString' };
+  const bad = { district: '없는곳', age: '27', tags: ['월세', '아무거나'], asked: ['age', 'x'], lastAsked: 'toString' };
   assert.deepEqual(cleanState(bad, ['월세']), { ...newState(), tags: ['월세'], asked: ['age'] });
-  const good = { ...newState(), sido: '광주', district: '북구', age: 27, lastAsked: 'age' };
+  const good = { ...newState(), district: '북구', age: 27, lastAsked: 'age' };
   assert.deepEqual(cleanState(good, ['월세']), good);
 });
 

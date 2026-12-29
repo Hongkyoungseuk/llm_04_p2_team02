@@ -84,6 +84,7 @@ button { cursor: pointer; }
 }
 
 .answer { margin: 0 0 0.75rem; max-width: 36rem; }
+.follow { margin-top: 1.25rem; font-weight: 600; }
 .waiting { color: var(--soft); }
 .failed { padding-left: 0.75rem; border-left: 3px solid #b3261e; }
 

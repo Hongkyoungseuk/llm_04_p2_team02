@@ -27,8 +27,8 @@ app.post('/api/chat', async (req, res) => {
     return res.status(400).json({ error: `질문을 1~${MAX_LENGTH}자로 적어 주세요.` });
   }
   try {
-    const { type, text, items = [], more = [], state } = await ask(message, cleanState(req.body.state, tagNames), apiKey);
-    res.json({ type, text, items: items.map(toItem), more: more.map(toItem), state });
+    const { type, text, items = [], more = [], followUp = null, state } = await ask(message, cleanState(req.body.state, tagNames), apiKey);
+    res.json({ type, text, items: items.map(toItem), more: more.map(toItem), followUp, state });
   } catch (error) {
     // 질문 내용은 기록하지 않는다.
     console.error('답변 실패:', error.message);

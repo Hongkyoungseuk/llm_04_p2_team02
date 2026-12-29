@@ -8,6 +8,7 @@ const reset = document.querySelector('#reset');
 
 // 대화는 저장하지 않는다. 새로고침하면 사라진다.
 let state = null;
+const PLACEHOLDER = input.placeholder;
 
 function make(tag, className, text) {
   const element = document.createElement(tag);
@@ -83,9 +84,9 @@ function showPolicies(items, more) {
 }
 
 function showKnown() {
-  const { sido, district, age, tags } = state ?? {};
+  const { district, age, tags } = state ?? {};
   const entries = [
-    sido && { label: '지역', value: [sido, district].filter(Boolean).join(' ') },
+    district && { label: '지역', value: `광주 ${district}` },
     age && { label: '나이', value: `${age}세` },
     tags?.length && { label: '찾는 지원', value: tags.join(', ') },
   ].filter(Boolean);
@@ -114,6 +115,9 @@ async function submit(message) {
     answer.className = 'answer';
     answer.textContent = data.items.length ? `${data.items.length + data.more.length}개를 찾았어요. ${data.text}` : data.text;
     if (data.items.length) showPolicies(data.items, data.more);
+    if (data.followUp) log.append(make('p', 'answer follow', data.followUp));
+    // 목록이 길어 질문이 화면 밖에 있어도 보이도록 입력창에도 적는다.
+    input.placeholder = data.followUp ? '나이를 알려주세요. 예: 27살' : PLACEHOLDER;
     showKnown();
     mine.scrollIntoView({ block: 'start' });
   } catch (error) {
@@ -142,6 +146,7 @@ document.querySelector('#examples').addEventListener('click', ({ target }) => {
 reset.addEventListener('click', () => {
   if (send.disabled) return;
   state = null;
+  input.placeholder = PLACEHOLDER;
   log.replaceChildren(intro);
   intro.hidden = false;
   reset.hidden = true;
