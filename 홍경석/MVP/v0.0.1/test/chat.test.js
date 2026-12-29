@@ -39,14 +39,27 @@ test('태그가 많이 맞는 순서로 최대 5개', () => {
   assert.deepEqual(ids(list, { ...user, tags: ['월세', '대출'] }), ['Z', 'A', 'B', 'C', 'D']);
 });
 
-test('지역은 묻지 않고 태그, 나이 순서로 하나씩 묻는다', () => {
+test('지원을 먼저 묻고, 나이는 결과를 보여준 뒤에 묻는다', () => {
   const ask = (found, state = newState()) => reply({ ...none, ...found }, state, [policy('A')], TODAY);
   const first = ask({ district: '북구' });
   assert.deepEqual([first.slot, first.state.district], ['tags', '북구']);
   const second = ask({ tags: ['월세'] }, first.state);
-  assert.deepEqual([second.slot, second.state.district], ['age', '북구']);
+  assert.deepEqual([second.type, second.total, second.state.district], ['results', 1, '북구']);
+  assert.ok(second.followUp.includes('몇 살') && second.state.lastAsked === 'age');
   const third = ask({ age: 27 }, second.state);
-  assert.deepEqual([third.type, third.total], ['results', 1]);
+  assert.deepEqual([third.type, third.total, third.followUp], ['results', 1, null]);
+  assert.equal(ask({ age: 50 }, second.state).total, 0);
+});
+
+test('나이를 말하지 않고 다른 것을 물으면 나이를 다시 묻지 않는다', () => {
+  const list = [policy('A'), policy('B', { tags: ['취업'] })];
+  const first = reply({ ...none, tags: ['월세'] }, newState(), list, TODAY);
+  const second = reply({ ...none, tags: ['취업'] }, first.state, list, TODAY);
+  assert.deepEqual([Boolean(first.followUp), second.total, second.followUp], [true, 1, null]);
+});
+
+test('결과가 없으면 나이를 묻지 않는다', () => {
+  assert.equal(reply({ ...none, tags: ['문화'] }, newState(), [policy('A')], TODAY).followUp, null);
 });
 
 test('광주 밖에 살면 안내하고 이전 조건을 유지한다', () => {
@@ -55,8 +68,14 @@ test('광주 밖에 살면 안내하고 이전 조건을 유지한다', () => {
   assert.deepEqual([out.type, out.state], ['notice', state]);
 });
 
-test('답하지 않으려 하면 있는 조건만으로 찾는다', () => {
+test('나이를 말하지 않겠다고 하면 같은 목록을 다시 보여주지 않는다', () => {
   const state = { ...newState(), tags: ['월세'], asked: ['age'], lastAsked: 'age' };
+  const out = reply({ ...none, declined: true }, state, [policy('A')], TODAY);
+  assert.deepEqual([out.type, out.state.lastAsked, out.state.asked], ['notice', null, ['age']]);
+});
+
+test('찾는 지원을 답하지 않으려 하면 있는 조건만으로 찾는다', () => {
+  const state = { ...newState(), district: '북구', asked: ['tags'], lastAsked: 'tags' };
   assert.equal(reply({ ...none, declined: true }, state, [policy('A')], TODAY).type, 'results');
 });
 

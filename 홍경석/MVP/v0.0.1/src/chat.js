@@ -4,12 +4,13 @@ import { search } from './search.js';
 
 export const QUESTIONS = {
   tags: '어떤 지원을 찾으세요? 예: 월세, 취업, 대출, 교통비',
-  age: '나이를 알려주시면 더 정확하게 찾을 수 있어요. 만 나이로 몇 살인가요?',
+  age: '나이를 알려주시면 맞는 정책만 다시 골라드릴게요. 만 나이로 몇 살인가요?',
 };
 
 const NOTICE = '저는 광주광역시 청년 정책을 찾아 주는 챗봇이에요. 나이와 필요한 지원을 알려주세요. 예: "북구 사는 27살인데 월세 지원 있어?"';
 const OUTSIDE = '지금은 광주광역시에 살거나 광주로 이사 올 분이 받을 수 있는 정책만 찾아드려요. 다른 지역 정책은 온통청년(youthcenter.go.kr)에서 찾아보세요.';
 const CHECK = '조건이 맞을 수 있는 정책이에요. 실제로 받을 수 있는지는 공식 페이지에서 꼭 확인하세요.';
+const NO_AGE = '괜찮아요. 위 목록에서 나이 조건을 직접 확인해 주세요. 다른 지원이 궁금하면 이어서 물어보세요.';
 const NOTHING = '조건에 맞는 정책을 찾지 못했어요. 찾는 지원을 바꿔서 물어봐 주세요.';
 
 export const newState = () => ({ district: null, age: null, tags: [], asked: [], lastAsked: null });
@@ -34,21 +35,32 @@ export function reply(found, state, policies, today) {
     return { type: 'notice', text: NOTICE, state };
   }
 
+  // 결과를 이미 보여준 뒤라서, 나이를 말하지 않겠다고 하면 같은 목록을 다시 보여주지 않는다.
+  if (found.declined && !hasNew && state.lastAsked === 'age') return { type: 'notice', text: NO_AGE, state: next };
+
   if (found.district) next.district = found.district;
   if (found.age !== null && found.age > 0 && found.age < 120) next.age = found.age;
   if (found.tags.length) next.tags = found.tags;
 
-  const missing = [
-    !next.tags.length && 'tags',
-    next.age === null && 'age',
-  ].find((slot) => slot && !next.asked.includes(slot));
-  if (missing && !found.declined) {
-    next.asked.push(missing);
-    next.lastAsked = missing;
-    return { type: 'ask', slot: missing, text: QUESTIONS[missing], state: next };
+  if (!next.tags.length && !next.asked.includes('tags') && !found.declined) {
+    next.asked.push('tags');
+    next.lastAsked = 'tags';
+    return { type: 'ask', slot: 'tags', text: QUESTIONS.tags, state: next };
   }
 
   const result = search(policies, next, today);
-  next.asked = [];
-  return { type: 'results', text: result.total ? CHECK : NOTHING, ...result, state: next };
+  next.asked = next.asked.filter((slot) => slot !== 'tags');
+  // 나이를 몰라도 결과를 먼저 보여주고, 나이는 그 뒤에 한 번만 묻는다.
+  const askAge = result.total > 0 && next.age === null && !next.asked.includes('age') && !found.declined;
+  if (askAge) {
+    next.asked.push('age');
+    next.lastAsked = 'age';
+  }
+  return {
+    type: 'results',
+    text: result.total ? CHECK : NOTHING,
+    ...result,
+    followUp: askAge ? QUESTIONS.age : null,
+    state: next,
+  };
 }

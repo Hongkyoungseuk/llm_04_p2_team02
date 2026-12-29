@@ -24,6 +24,7 @@ for (;;) {
       console.log(`  지역 ${policy.region.join(', ')} | 나이 ${ageText(policy)} | 소득 ${incomeText(policy)} | 신청 ${periodText(policy)}`);
       console.log(`  ${policy.url}`);
     }
+    if (answer.followUp) console.log(`\n챗봇: ${answer.followUp}`);
   } catch (error) {
     console.log(`챗봇: 지금은 답할 수 없어요. 잠시 뒤 다시 물어봐 주세요. (${error.message.slice(0, 80)})`);
   }
