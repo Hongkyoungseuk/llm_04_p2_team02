@@ -1,11 +1,10 @@
 // 터미널에서 챗봇을 써 본다: npm run ask
 import { createInterface } from 'node:readline/promises';
 import { ask } from '../src/ask.js';
-import { newState } from '../src/chat.js';
+import { failText, newState } from '../src/chat.js';
 import { ageText, incomeText, periodText } from '../src/present.js';
 
-const apiKey = process.env.GEMINI_API_KEY;
-if (!apiKey) {
+if (!process.env.GEMINI_API_KEY) {
   console.error('.env에 GEMINI_API_KEY가 없습니다.');
   process.exit(1);
 }
@@ -16,7 +15,7 @@ for (;;) {
   const message = (await input.question('\n나: ')).trim();
   if (!message) break;
   try {
-    const answer = await ask(message, state, apiKey);
+    const answer = await ask(message, state);
     state = answer.state;
     console.log(`챗봇: ${answer.text}`);
     for (const { policy, onlyFor } of answer.items ?? []) {
@@ -26,7 +25,7 @@ for (;;) {
     }
     if (answer.followUp) console.log(`\n챗봇: ${answer.followUp}`);
   } catch (error) {
-    console.log(`챗봇: 지금은 답할 수 없어요. 잠시 뒤 다시 물어봐 주세요. (${error.message.slice(0, 80)})`);
+    console.log(`챗봇: ${failText(error)}`);
   }
 }
 input.close();

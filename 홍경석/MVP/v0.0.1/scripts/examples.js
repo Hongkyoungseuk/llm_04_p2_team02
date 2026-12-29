@@ -25,7 +25,6 @@ const CASES = [
   { turns: ['서울 사는데 광주로 이사 가려고 해. 30살이야'], check: (a) => found(a) && a.state.age === 30 },
 ];
 
-const apiKey = process.env.GEMINI_API_KEY;
 // 무료 한도가 1분에 15번이라 일부만 돌릴 수 있게 한다: npm run examples -- 1 2 3
 const only = process.argv.slice(2).map(Number);
 const picked = CASES.map((item, index) => ({ ...item, index })).filter(({ index }) => !only.length || only.includes(index + 1));
@@ -36,7 +35,7 @@ const results = await Promise.all(picked.map(async ({ turns, check, index }) => 
   try {
     for (const message of turns) {
       const start = Date.now();
-      answer = await ask(message, state, apiKey);
+      answer = await ask(message, state);
       state = answer.state;
       const { district, elsewhere, age, tags } = answer.found;
       lines.push(`나: ${message}`, `  [챗봇1] 구 ${district ?? '-'}${elsewhere ? ' (광주 밖)' : ''} | 나이 ${age ?? '-'} | 태그 ${tags.join(', ') || '-'} (${Date.now() - start}ms)`, `  챗봇: ${answer.text}`);

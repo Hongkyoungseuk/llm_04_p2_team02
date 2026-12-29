@@ -13,6 +13,13 @@ const CHECK = '조건이 맞을 수 있는 정책이에요. 실제로 받을 수
 const NO_AGE = '괜찮아요. 위 목록에서 나이 조건을 직접 확인해 주세요. 다른 지원이 궁금하면 이어서 물어보세요.';
 const NOTHING = '조건에 맞는 정책을 찾지 못했어요. 찾는 지원을 바꿔서 물어봐 주세요.';
 
+// AI를 부르지 못했을 때 이유에 맞게 안내한다.
+export function failText({ status, daily }) {
+  if (status === 429 && daily) return '오늘 무료로 쓸 수 있는 질문 수를 모두 썼어요. 한국 시간 오후 5시쯤 다시 쓸 수 있어요. 첫 화면의 예시 질문은 지금도 볼 수 있어요.';
+  if (status === 429) return '짧은 시간에 질문이 많이 들어왔어요. 1분 뒤에 다시 보내 주세요.';
+  return 'AI 서버가 붐벼 답을 받지 못했어요. 잠시 뒤 다시 보내 주세요.';
+}
+
 export const newState = () => ({ district: null, age: null, tags: [], asked: [], lastAsked: null });
 
 // 브라우저가 보내온 조건은 믿지 않고 쓸 수 있는 값만 남긴다.
