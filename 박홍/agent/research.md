@@ -43,9 +43,9 @@
 
 | 지원 | 지역 | 기다리는 기간 | 받는 것 |
 | --- | --- | --- | --- |
-| 북구 100세 축하 선물 (노38) | 북구 | **1년 뒤** | 50만 원 이하 물품 1회 |
+| 북구 100세 축하 선물 (노38) | 북구 | **1년 뒤** | 50만 원 상당 물품 1회 |
 | 서구 효드림수당 (노35) | 서구 | **2년 뒤** | 효도하는 사람에게 두 달마다 5만 원 |
-| 광산구 100세 축하 물품 (노39) | 광산구 | **3년 뒤** | 50만 원 이내 물품 1회 (2024년 기사) |
+| 광산구 100세 축하 물품 (노39) | 광산구 | **3년 뒤** | 50만 원 안에서 물품 1개 (안마기, 온수매트 중 고르기) |
 | 남구 장수효도수당 (노36) | 남구 | **5년 뒤** | 반년마다 10만 원 (6월, 12월) |
 | 남구 장수축하금 (100세, 110세) (노37) | 남구 | **5년 뒤** | 100세 100만 원, 110세 500만 원 |
 
@@ -98,7 +98,7 @@
 | 노24 | [어르신교통카드 (지하철 무료)](https://www.grtc.co.kr/subway/contents/seniorCard) | 5개 구 | 만 65세 이상. 소득 무관 | 광주 지하철 무료. 버스비 환급까지 한 장으로 가능 | **전입신고 뒤** | 하나은행에 본인이 직접 가야 함. 주민등록증 주소가 전에 살던 곳이면 주민등록등본도 가져가기 | 교통공사 062-604-8086 | 상시 운영 |
 | 노25 | [버스비 환급 (광주 G-패스)](https://www.gwangju.go.kr/traffic/contentsView.do?pageId=traffic61) | 5개 구 | 만 65세 이상. 한 달 15번 이상 대중교통 이용 | 다음 달에 이용금액 50% 환급 (광주 5개 구 거주자. 옛 전남은 30%) | **전입신고 뒤** | 모두의카드 누리집이나 앱에서 카드 등록과 거주지 인증을 해야 환급됨 | 062-120 | 상시 운영 |
 | 노26 | [서구 천원택시 (병원 갈 때)](https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?bnefType=tot&svcSeq=2173718) | 서구 | 나이 제한 안내 없음. 장기요양 1\~4등급, 퇴원환자 등 움직이기 어려운 사람 | 택시 이용권 월 2\~4장. 본인 부담 1,000원 | **전입신고 뒤** | 주민센터에 신청. 구에서 돌봄 계획을 세운 사람만 되는 경우가 있어 먼저 전화 | 062-350-4953 | 상시 운영 |
-| 노27 | [남구 천원택시 (병원 갈 때)](https://www.jnilbo.com/news/articleView.html?idxno=90000053821) | 남구 | 나이 제한 확인 못 함. 장기요양 등급이 있는 사람. 2026년 3월부터 소득 무관 | 병원 갈 때 택시비 지원. 횟수는 확인 필요 | **전입신고 뒤** | 주민센터에 신청 방법 묻기 | 남구청 (번호 확인 필요) | 확인 필요 |
+| 노27 | [남구 천원택시 (병원 갈 때)](https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoReldBztpCd=02&wlfareInfoId=WLF00006639) | 남구 | 65세 이상. 움직이기 불편한 사람 중 장기요양 1\~5등급·인지지원등급, 또는 치매 검사 대상자 | 병원 갈 때 택시비. 한 달 2번(편도), 한 번에 광주 2만 원·화순전남대병원 3만 원까지. 본인 부담 1,000원 | **전입신고 뒤** | 남구에 전입신고한 뒤 주민센터에 신청 | 남구 통합돌봄과 062-607-4061 | 상시 운영 |
 | 노28 | [광산구 천원택시 (농촌 마을)](https://www.bigtanews.co.kr/article/view/big202601120013) | 광산구 | 65세 이상. 임곡·삼도·본량·평동·동곡동의 36개 마을 주민. 장애인도 해당 | 월 2장. 본인 부담 1,000원 | **전입신고 뒤** | 이 다섯 동으로 이사했을 때만 해당 | 광산구청 | 확인 필요 |
 | 노29 | [기차 경로 할인](https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?bnefType=tot&svcSeq=2000946) | 전국 | 만 65세 이상. 소득 무관 | KTX·새마을·무궁화 30% 할인. KTX와 새마을은 토·일·공휴일 제외 | **주소 상관없음** | 전국 공통. 자녀를 만나러 갈 때도 사용 | 1588-7788 | 상시 운영 |
 
@@ -119,8 +119,8 @@
 | 노35 | [서구 효드림수당](https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?bnefType=tot&svcSeq=1001568) | 서구 | 80세 이상을 모시는 집. 조부모, 부모, 자녀 3대가 같은 주소에 함께 삶 | 효도하는 사람에게 두 달마다 5만 원 | **2년 뒤** | 3대가 같은 주소에 2년을 함께 살아야 함. 함께 이사했다면 날짜를 적어 두기 | 062-360-7951 | 상시 운영 |
 | 노36 | [남구 장수효도수당](https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?bnefType=tot&svcSeq=1006214) | 남구 | 만 80세 이상을 모시는 집. 3세대가 함께 삶 | 반년마다 10만 원 (6월, 12월) | **5년 뒤** | 남구에 5년 이상 계속 살아야 함 | 062-607-3462 | 올해 마감 |
 | 노37 | [남구 장수축하금 (100세, 110세)](https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?bnefType=tot&svcSeq=1005003) | 남구 | 100세, 110세. 소득 무관 | 100세 100만 원, 110세 500만 원 | **5년 뒤** | 남구에 5년 이상 계속 살아야 함 | 062-607-3462 | 상시 운영 |
-| 노38 | [북구 100세 축하 선물](https://www.wikitree.co.kr/articles/1109692) | 북구 | 100세 (2026년은 1926년생). 소득 무관 | 50만 원 이하 물품 1회 | **1년 뒤** | 북구에 1년 이상 살아야 함 | 주민센터 | 확인 필요 |
-| 노39 | [광산구 100세 축하 물품](https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?bnefType=tot&svcSeq=2187418) | 광산구 | 100세. 소득 무관 | 50만 원 이내 물품 1회 (2024년 기사) | **3년 뒤** | 3년 조건은 2024년 기사 기준. 정부24에는 기간이 적혀 있지 않아 전화로 확인 | 062-960-4161 | 상시 운영 |
+| 노38 | [북구 100세 축하 선물](https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoReldBztpCd=02&wlfareInfoId=WLF00005927) | 북구 | 만 100세. 소득 조건 안내 없음 | 50만 원 상당 물품 1회 | **1년 뒤** | 북구에 1년 이상 살아야 함 | 북구 노인복지과 062-410-8401 | 상시 운영 |
+| 노39 | [광산구 100세 축하 물품](https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoReldBztpCd=02&wlfareInfoId=WLF00005560) | 광산구 | 100세 이상. 소득 조건 안내 없음 | 50만 원 안에서 물품 1개 (안마기, 온수매트 중 고르기) | **3년 뒤** | 광산구에 3년 이상 계속 살아야 함 | 광산구 고령사회정책과 062-960-4153 | 상시 운영 |
 | 노40 | [참전유공자 명예수당](https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?bnefType=tot&svcSeq=1001451) | 5개 구 | 65세 이상. 6·25전쟁, 월남전 참전유공자 등 | 65\~79세 월 13만 원, 80세 이상 월 18만 원. 전상·공상군경 등은 월 8만 원 | **전입신고 뒤** | 전에 살던 곳의 수당은 끊길 수 있으니 새 주민센터에 신청 | 시 민주보훈과 062-613-2072 | 상시 운영 |
 | 노41 | [보훈 명예수당](https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?bnefType=tot&svcSeq=1001709) | 5개 구 | 65세 이상. 독립유공자·전몰군경·순직군경 유족 등 국가보훈대상자 | 월 8만 원 | **전입신고 뒤** | 전에 살던 곳의 수당은 끊길 수 있으니 새 주민센터에 신청 | 시 민주보훈과 062-613-2072 | 상시 운영 |
 
@@ -150,7 +150,7 @@
 | 대상포진 접종 | 2026년 10월에 바뀐 [시 조례](https://www.law.go.kr/LSW/ordinInfoR.do?ordinSeq=2174331)는 거주기간 조건이 없음. [동구](https://www.donggu.kr/menu.es?mid=a70402020000), [서구](https://www.seogu.gwangju.kr/menu.es?mid=b30407030200), [북구](https://bukgu.gwangju.kr/menu.es?mid=a60210020100) 누리집은 1년 이상 거주 | "확인 필요"로 표시하고 보건소 번호 보여주기 |
 | 치매 치료비 소득 기준 | [나라 권고](https://www.gov.kr/portal/rcvfvrSvc/dtlEx/135200000125)는 중위소득 140% 이하, 동구는 120% 이하 | 구마다 다르다고 알려주기 |
 | 버스비 환급 신청 | [정부24](https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?bnefType=tot&svcSeq=2152924)는 "신청 없이 자동", [시 누리집](https://www.gwangju.go.kr/traffic/contentsView.do?pageId=traffic61)은 카드 등록 뒤 사용 | 카드 등록이 필요하다고 안내하기 |
-| 광산구 100세 물품 | 정부24에는 기간이 없고, [2024년 기사](https://newsseoul.co.kr/news/view/1065584432818955)는 3년 이상 거주 | 구청에 확인하기 |
+| 광산구 100세 물품 | [정부24](https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?bnefType=tot&svcSeq=2187418)에는 기간이 없고, [복지로](https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoReldBztpCd=02&wlfareInfoId=WLF00005560)는 3년 이상 거주 | 3년으로 안내하고 구청 번호 보여주기 |
 
 **"광주시"라고 적힌 자료는 경기도 광주시일 수 있습니다.** 전화번호가 031이면 넣지 않습니다. 061이면 옛 전남 지역 지원일 수 있어 따로 표시했습니다.
 
@@ -197,9 +197,9 @@
 
 | 확인 수준 | 개수 | 뜻 |
 | --- | --- | --- |
-| 원문 | 38 | 공식 페이지에서 조건 문장을 직접 대조함 |
+| 원문 | 40 | 공식 페이지에서 조건 문장을 직접 대조함 |
 | 공식 | 2 | 공식 페이지를 열어 봤지만 문장을 한 번 더 대조하지 못함 |
-| 기사 | 3 | 기사로만 확인. 구청에 다시 물어야 함 |
+| 기사 | 1 | 기사로만 확인. 구청에 다시 물어야 함 |
 
 - 정부24에서 광주 5개 구 지원 64건과, 65세 이상으로 표시된 전남광주 지원 108건을 살펴보고 골랐습니다. **광주의 모든 노인 지원은 아닙니다.**
 - 이사하면 서비스가 이어지는지는 공식 안내가 적었습니다. 장기요양, 맞춤돌봄, 응급안전, 치매 치료비는 **전화로 확인해야 합니다.**
