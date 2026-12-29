@@ -11,9 +11,23 @@ function regionMatches(policy, district) {
   });
 }
 
-function ageMatches(policy, age) {
-  if (age === null || policy.ageStatus !== 'limited') return true;
-  return age >= (policy.ageMin ?? 0) && age <= (policy.ageMax ?? Infinity);
+// 태어난 연도만 알면 올해 생일이 지났는지 몰라 만 나이가 둘 중 하나다. [적은 나이, 많은 나이]로 돌려준다.
+export function agesOf({ age = null, birthYear = null }, today = todayInKorea()) {
+  if (birthYear === null) return age === null ? null : [age, age];
+  const older = Number(today.slice(0, 4)) - birthYear;
+  return [Math.max(older - 1, 0), older];
+}
+
+export function isBirthYear(year, today = todayInKorea()) {
+  const older = Number(today.slice(0, 4)) - year;
+  return Number.isInteger(year) && older >= 0 && older < 120;
+}
+
+// 가능한 나이 중 하나라도 맞으면 남긴다.
+function ageMatches(policy, ages) {
+  if (ages === null || policy.ageStatus !== 'limited') return true;
+  const [younger, older] = ages;
+  return older >= (policy.ageMin ?? 0) && younger <= (policy.ageMax ?? Infinity);
 }
 
 const isOpen = (policy, today) => !policy.closed && !(policy.applyEnd && policy.applyEnd < today);
@@ -26,10 +40,11 @@ function unknownFields(policy) {
   ].filter(Boolean);
 }
 
-export function search(policies, { district = null, age = null, tags = [] }, today = todayInKorea()) {
+export function search(policies, { district = null, age = null, birthYear = null, tags = [] }, today = todayInKorea()) {
+  const ages = agesOf({ age, birthYear }, today);
   const found = policies
     .filter((policy) => regionMatches(policy, district))
-    .filter((policy) => ageMatches(policy, age))
+    .filter((policy) => ageMatches(policy, ages))
     .filter((policy) => isOpen(policy, today))
     .map((policy) => ({
       policy,

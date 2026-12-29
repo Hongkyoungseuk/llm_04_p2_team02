@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { ask, needsAi, tagNames } from './src/ask.js';
 import { cleanState, failText } from './src/chat.js';
 import { PER_MINUTE, createLimiter } from './src/limit.js';
-import { toItem } from './src/present.js';
+import { knownAgeText, toItem } from './src/present.js';
 
 const PORT = Number(process.env.PORT) || 3000;
 const MAX_LENGTH = 300;
@@ -33,7 +33,7 @@ app.post('/api/chat', async (req, res) => {
   }
   try {
     const { type, text, items = [], more = [], followUp = null, state } = await ask(message, before);
-    res.json({ type, text, items: items.map(toItem), more: more.map(toItem), followUp, state });
+    res.json({ type, text, items: items.map(toItem), more: more.map(toItem), followUp, knownAge: knownAgeText(state), state });
   } catch (error) {
     // 질문 내용은 기록하지 않는다.
     console.error('답변 실패:', error.status ?? error.message, error.daily ? '(하루 한도)' : '');

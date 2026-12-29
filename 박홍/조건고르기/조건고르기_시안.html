@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>광주 생활 도우미 · 조건 고르기 시안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  color-scheme:light;
+  --ink:#232a3b; --sub:#5a6274; --line:#dfe2ea; --paper:#fbfbf9; --desk:#eceff4; --frame:#4a5164;
+  --blue:#3458b8; --blue-bg:#e6ecfb; --amber:#7a5200; --amber-bg:#fcf0d3;
+  --gap:6px; --r:5px; --z:1;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+html,body{height:100%}
+body{margin:0;background:var(--desk);color:var(--ink);line-height:1.45;word-break:keep-all;overflow-wrap:anywhere;
+  font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}
+button{touch-action:manipulation;font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+h1,h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+
+/* ── 바깥: 넓은 화면에서는 휴대폰 틀 옆에 고르기 판 ── */
+.desk{min-height:100%;display:flex;justify-content:center;align-items:center;gap:56px;padding:24px 32px}
+.phone{position:relative;width:410px;height:min(864px,calc(100vh - 48px));flex:none;border:10px solid var(--frame);border-radius:46px;overflow:hidden;background:var(--paper)}
+.side{width:300px}
+.side h2{font-size:22px;line-height:1.35;letter-spacing:-.01em}
+.side>p{color:var(--sub);margin:8px 0 24px}
+@media(max-width:819px){
+  body{background:var(--paper)}
+  .desk{display:block;padding:0;height:100%}
+  .phone{width:100%;height:100dvh;border:0;border-radius:0}
+  .side{display:none}
+}
+.scroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+
+/* ── 채팅앱으로 가는 버튼: 메인화면 맨 아래에 고정 ── */
+#home{bottom:72px}
+.ask{position:absolute;left:0;right:0;bottom:0;height:72px;padding:9px 16px 13px;background:var(--paper);border-top:1px solid var(--line)}
+.ask a{display:flex;align-items:center;gap:10px;height:100%;padding:0 14px 0 16px;border-radius:8px;background:var(--ink);color:#fff;font-weight:700;font-size:16px;text-decoration:none;touch-action:manipulation}
+.ask a:active{transform:scale(.98)}
+.ask svg{width:24px;height:24px;flex:none}
+.ask svg:last-of-type{width:20px;height:20px;margin-left:auto;stroke-width:2.2}
+
+/* ── 메인화면 ── */
+.main{padding:18px 16px 28px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.top h1{font-size:calc(17px*var(--z));letter-spacing:-.01em}
+.top p{color:var(--sub);font-size:calc(14px*var(--z));margin-top:1px}
+.edit{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 4px;color:var(--blue);font-weight:600;font-size:calc(15px*var(--z));white-space:nowrap}
+.edit svg{width:18px;height:18px}
+.foot{color:var(--sub);font-size:13px;margin-top:16px}
+
+/* ── 타일 ── */
+.grid{position:relative;transition:height .28s cubic-bezier(.2,.7,.2,1)}
+.tile{position:absolute;overflow:hidden;border-radius:var(--r);color:#fff;background:var(--c);padding:calc(10px*var(--z)) calc(11px*var(--z));
+  display:flex;flex-direction:column;justify-content:space-between;
+  transition:left .28s cubic-bezier(.2,.7,.2,1),top .28s cubic-bezier(.2,.7,.2,1),width .28s cubic-bezier(.2,.7,.2,1),height .28s cubic-bezier(.2,.7,.2,1),transform .12s,opacity .2s}
+.tile:active{transform:scale(.97)}
+.grid.opened .tile:not([aria-expanded=true]){opacity:.55}
+.still .tile,.still .grid{transition:none}
+.lab{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:calc(14px*var(--z));font-weight:600;line-height:1.25;white-space:nowrap}
+.lab .n{display:flex;align-items:center;gap:2px;font-weight:500;font-variant-numeric:tabular-nums}
+.lab .n svg{width:14px;height:14px;stroke-width:2.2;transition:transform .2s}
+[aria-expanded=true] .n svg{transform:rotate(180deg)}
+
+/* 큰 타일: 평소에는 아이콘과 핵심 두 가지, 한 번 누르면 뒷면(상세), 한 번 더 누르면 그 분야로 이동 */
+.big{padding:16px}
+.big .why{display:block;font-size:calc(14.5px*var(--z));font-weight:500;opacity:.94}
+.big .do{display:block;font-size:calc(21px*var(--z));font-weight:700;line-height:1.32;letter-spacing:-.015em;margin-top:4px;text-wrap:pretty}
+.big .pips{display:flex;gap:4px;margin-top:12px}
+.big .pips i{height:4px;flex:1;border-radius:2px;background:rgb(255 255 255/.32)}
+.big .pips i.on{background:#fff}
+.big .cnt{display:block;font-size:calc(14.5px*var(--z));margin-top:7px}
+.big .split{margin-top:8px}
+.big .split li{display:flex;justify-content:space-between;align-items:baseline;padding:calc(7px*var(--z)) 0;font-size:calc(20px*var(--z));font-weight:700;letter-spacing:-.015em;white-space:nowrap}
+.big .split li+li{border-top:1px solid rgb(255 255 255/.3)}
+.big .lab{font-size:calc(17px*var(--z));align-items:center}
+.big .lab .who{display:flex;align-items:center;gap:10px}
+.big .lab svg.f{width:calc(76px*var(--z));height:calc(76px*var(--z));margin:0 0 -8px -10px;stroke-width:1.2}
+.big.tight .lab svg.f{width:52px;height:52px;margin:0 0 -5px -6px;stroke-width:1.4}
+/* 뒷면 */
+.big .rows{margin-top:6px}
+.big .rows li{display:flex;justify-content:space-between;gap:8px;padding:calc(5px*var(--z)) 0;font-size:calc(15px*var(--z));white-space:nowrap}
+.big .rows b{font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.big .rows span{flex:none}
+.big .list{margin-top:6px}
+.big .list li{position:relative;padding:3px 0 3px 15px;font-size:14.5px;line-height:1.35}
+.big .list li::before{content:"";position:absolute;left:1px;top:10px;width:6px;height:6px;border-radius:50%;background:#fff}
+.big .list li.on{opacity:.75;text-decoration:line-through}
+.big .names b{display:block;font-size:calc(16px*var(--z));font-weight:700;margin-top:8px}
+.big .names span{display:block;font-size:calc(14.5px*var(--z));line-height:1.4}
+.big .names i{font-style:normal;white-space:nowrap}
+.big.flip .lab{font-size:calc(15px*var(--z))}
+.big.flip.tight .list{margin-top:0}
+.big.flip.tight .list li{padding:2px 0 2px 14px;font-size:14px;line-height:1.3}
+.big.flip.tight .list li::before{top:8px}
+.big.flip.tight .why,.big.flip.tight .rows li:last-child{display:none}
+.big .more{display:flex;align-items:center;gap:2px}
+.big .more svg{width:18px;height:18px;stroke-width:2.2}
+.big:not(.flip) .more svg{width:calc(24px*var(--z));height:calc(24px*var(--z));margin-right:-5px;stroke-width:2} /* 묶음의 ∨(밑에 펼침)처럼, 상세를 보고 넘어가는 타일이라는 표시 */
+
+/* 아이콘 묶음 */
+.pack{padding:8px}
+.minis{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:4px;margin-bottom:6px}
+.minis i{display:grid;place-items:center;border-radius:3px;background:rgb(255 255 255/.17);font-style:normal;font-size:calc(14px*var(--z));font-weight:600;min-height:0}
+.minis svg{width:calc(22px*var(--z));height:calc(22px*var(--z))}
+.minis.four{grid-template-columns:repeat(4,1fr)}
+.minis.one{grid-template-columns:1fr}
+.minis.one i{background:none}
+.minis.one svg{width:calc(38px*var(--z));height:calc(38px*var(--z));stroke-width:1.4}
+.pack .lab{padding:0 3px 1px}
+.dim{background:#dfe2ea;color:#4b5366}
+.dim .minis i{background:rgb(255 255 255/.55)}
+
+/* 알림 타일: 분야가 아니라 요약이라 연한 색 */
+.due{background:var(--amber-bg);color:var(--amber)}
+.due .m{font-size:calc(14px*var(--z));font-weight:600;line-height:1.2}
+.due .d{font-size:50px;font-weight:300;line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.due.plan{background:var(--blue-bg);color:var(--blue)}
+.sum{background:var(--blue-bg);color:var(--ink)}
+.sum .in{display:flex;align-items:center;gap:14px;flex:1}
+.sum .num{font-size:calc(54px*var(--z));font-weight:300;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--blue)}
+.sum .txt{font-size:calc(14px*var(--z));line-height:1.55}
+.sum .txt b{font-weight:700}
+.sum.sq .in{display:block}
+.sum.sq .num{font-size:46px}
+.sum.sq .txt{font-size:15px;line-height:1.4;margin-top:4px}
+/* 문화: 왼쪽 큰 아이콘, 오른쪽 글, 아래 이름 (옆의 '살펴볼 지원' 타일과 같은 짜임) */
+.live .in{display:flex;align-items:center;gap:9px;flex:1;min-height:0}
+.live .in svg{width:64px;height:64px;flex:none;margin-left:-7px;stroke-width:1.3}
+.live .t{display:block;font-size:16px;font-weight:700;line-height:1.28;letter-spacing:-.015em;text-wrap:pretty}
+.live .s{display:block;font-size:14px;line-height:1.4;margin-top:3px}
+.live .lab{font-size:14px}
+.live.tight .in{gap:7px}
+.live.tight .in svg{width:50px;height:50px;margin-left:-5px;stroke-width:1.45}
+.live.tight .t{font-size:15px} .live.tight .s{font-size:13.5px}
+
+/* 폭 360px쯤의 좁은 휴대폰: 작은 타일의 이름을 조금 줄임 */
+.narrow .pack .lab,.narrow .due .lab{font-size:13px;letter-spacing:-.03em}
+
+/* 펼친 칸 */
+.panel{position:absolute;left:0;right:0;border-radius:var(--r);background:var(--t);padding:12px;animation:drop .28s cubic-bezier(.2,.7,.2,1)}
+.panel::before{content:"";position:absolute;top:-7px;left:var(--nx);width:16px;height:8px;margin-left:-8px;background:var(--t);clip-path:polygon(50% 0,100% 100%,0 100%)}
+@keyframes drop{from{opacity:0;clip-path:inset(0 0 70% 0)}to{opacity:1;clip-path:inset(-8px 0 0 0)}}
+.panel header{display:flex;align-items:center;justify-content:space-between;margin:-6px 0 4px 2px;color:var(--ink)}
+.panel h2{font-size:calc(16px*var(--z))}
+.panel header button{min-height:44px;padding:0 6px;font-size:calc(14px*var(--z));font-weight:600;color:var(--sub)}
+.kids{display:grid;grid-template-columns:repeat(var(--k),1fr);gap:var(--gap)}
+.kid{display:flex;flex-direction:column;border-radius:4px;background:var(--c);color:#fff;padding:9px 10px;min-height:calc(108px*var(--z))}
+.kid svg{width:calc(26px*var(--z));height:calc(26px*var(--z));margin-bottom:8px}
+.kid b{font-size:calc(14.5px*var(--z));font-weight:600;line-height:1.3}
+.kid span{font-size:calc(13px*var(--z));margin-top:auto;padding-top:4px;opacity:.95}
+.kid:active{transform:scale(.97)}
+.kid.off{background:#fff;color:#4b5366}
+
+/* ── 안쪽 화면 ── */
+.layer{position:absolute;inset:0;background:var(--paper);overflow-y:auto;scrollbar-width:none;animation:slide .24s cubic-bezier(.2,.7,.2,1)}
+.layer::-webkit-scrollbar{display:none}
+.still .layer,.still .panel{animation:none}
+@keyframes slide{from{transform:translateX(28px);opacity:0}to{transform:none;opacity:1}}
+.head{background:var(--c);color:#fff;padding:8px 20px 20px}
+.head.light{background:var(--t);color:var(--ink)}
+.back{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin-left:-6px;padding:0 10px 0 2px;font-weight:600;font-size:calc(15px*var(--z))}
+.back svg{width:20px;height:20px}
+.head h2{font-size:calc(24px*var(--z));line-height:1.3;letter-spacing:-.015em;text-wrap:balance;outline:none}
+.head p{margin-top:4px;font-size:calc(15px*var(--z));opacity:.94}
+.body{padding:20px}
+.body h3{font-size:calc(16px*var(--z));margin:0 0 8px}
+.body section+section{margin-top:28px}
+.todo li+li{border-top:1px solid var(--line)}
+.todo label{display:flex;gap:12px;align-items:flex-start;padding:12px 0;cursor:pointer;font-size:calc(16px*var(--z))}
+.todo input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--c)}
+.todo input:checked+span{color:var(--sub);text-decoration:line-through}
+.got{border:1px solid var(--line);border-radius:8px;background:#fff}
+.got label{display:flex;gap:12px;align-items:center;min-height:52px;padding:0 16px;cursor:pointer;font-weight:600;font-size:calc(16px*var(--z))}
+.got input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--c)}
+.rowbtn{display:grid;grid-template-columns:calc(40px*var(--z)) 1fr;gap:2px 12px;width:100%;padding:13px 0;border-top:1px solid var(--line);align-items:start}
+li:first-child>.rowbtn{border-top:0}
+.rowbtn .ic{grid-row:span 4;width:calc(40px*var(--z));height:calc(40px*var(--z));border-radius:4px;background:var(--c);color:#fff;display:grid;place-items:center}
+.rowbtn .ic svg{width:calc(23px*var(--z));height:calc(23px*var(--z))}
+.rowbtn b{font-size:calc(16px*var(--z));font-weight:600;line-height:1.4}
+.rowbtn em{font-style:normal;font-size:12.5px;font-weight:600;color:var(--c);border:1px solid currentColor;border-radius:4px;padding:1px 5px;margin-left:6px;white-space:nowrap}
+.rowbtn .g{text-wrap:pretty;font-size:calc(14.5px*var(--z));color:var(--sub)}
+.v{font-size:calc(13.5px*var(--z));font-weight:600}
+.v.ok{color:var(--blue)} .v.check{color:var(--amber)} .v.end{color:var(--sub)}
+.chip{display:inline-block;border-radius:4px;padding:4px 10px;font-size:calc(14px*var(--z));font-weight:700;margin-bottom:8px}
+.chip.ok{background:#fff;color:var(--blue)} .chip.check{background:var(--amber-bg);color:var(--amber)} .chip.end{background:#fff;color:var(--sub)}
+.facts dt{color:var(--sub);font-size:calc(14px*var(--z))}
+.facts dd{margin:2px 0 14px;font-size:calc(16.5px*var(--z))}
+.dots li{position:relative;padding:4px 0 4px 18px;font-size:calc(16px*var(--z))}
+.dots li::before{content:"";position:absolute;left:3px;top:calc(13px*var(--z));width:6px;height:6px;border-radius:50%;background:var(--c)}
+.asks{background:var(--amber-bg);border-radius:var(--r);padding:14px 16px}
+.asks h3{color:var(--amber)}
+.asks .dots li::before{background:var(--amber)}
+blockquote{margin:0;padding:14px 16px;background:#f0f2f7;border-radius:var(--r);font-size:calc(15px*var(--z))}
+.go{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:8px;background:var(--blue);color:#fff;font-weight:700;font-size:calc(16px*var(--z));text-decoration:none;width:100%;text-align:center}
+.note{color:var(--sub);font-size:calc(14px*var(--z));margin-top:14px}
+
+/* ── 조건 바꾸기 ── */
+.veil{position:absolute;inset:0;background:rgb(35 42 59/.5);display:flex;align-items:flex-end}
+.pop{background:var(--paper);width:100%;border-radius:16px 16px 0 0;padding:20px 20px 24px;max-height:90%;overflow:auto}
+.pop h2{font-size:19px} .pop>p{color:var(--sub);font-size:14.5px;margin:4px 0 16px}
+.pick fieldset{border:0;margin:0 0 20px;padding:0;min-width:0}
+.pick legend{font-weight:700;font-size:15px;padding:0;margin-bottom:8px}
+.pick .opt{display:grid;gap:8px}
+.pick .opt.two{grid-template-columns:1fr 1fr}
+.pick label{position:relative;display:block}
+.pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick label span{display:block;border:1px solid #cdd2de;border-radius:8px;background:#fff;padding:11px 14px;font-size:15px;min-height:46px}
+.pick .two label span{text-align:center;padding:11px 6px}
+.pick input:checked+span{border-color:var(--blue);background:var(--blue-bg);color:var(--blue);font-weight:700;box-shadow:inset 0 0 0 1px var(--blue)}
+.pick input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
+
+/* ══════════ 조건 고르기 ══════════
+   색과 길 모양은 첫 번째 그림, 버튼과 고르기 칸은 두 번째·세 번째 그림을 따름 */
+#setup{--b:#3b6ed8;--b2:#2f5cbb;--bb:#e9f0fe;--n:#1b2138;--s:#5b6680;--l:#dfe5f0;--dash:#9db5e8;--map:#dde8fb;--am:#8a5a00;
+  position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;background:#fafcfe;color:var(--n)}
+#setup button:focus-visible,#setup select:focus-visible{outline:3px solid var(--n);outline-offset:2px}
+.s-top{flex:none;padding:14px 24px 0}
+.s-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.s-bar i{height:5px;border-radius:3px;background:var(--l);overflow:hidden}
+.s-bar i::before{content:"";display:block;height:100%;width:var(--w,0%);border-radius:3px;background:var(--b);transition:width .3s cubic-bezier(.2,.7,.2,1)}
+.s-nav{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin-top:4px;font-size:15px;color:var(--s)}
+.s-nav button{display:flex;align-items:center;gap:2px;min-height:44px;margin-left:-6px;padding:0 10px 0 0;color:var(--n);font-weight:500}
+.s-nav svg{width:20px;height:20px}
+.s-body{flex:1;min-height:0;overflow-y:auto;padding:6px 24px 20px;scrollbar-width:none;display:flex;flex-direction:column}
+.s-body::-webkit-scrollbar{display:none}
+.s-in{flex:1;display:flex;flex-direction:column;animation:s-in .26s cubic-bezier(.2,.7,.2,1)}
+.s-in.rev{--x:-24px}
+@keyframes s-in{from{transform:translateX(var(--x,24px));opacity:0}to{transform:none;opacity:1}}
+.still .s-in{animation:none}
+.s-in h2{font-size:27px;line-height:1.38;letter-spacing:-.02em;font-weight:700;outline:none}
+.s-in h2 b{color:var(--b);font-weight:700}
+.s-sub{color:var(--s);font-size:15.5px;margin-top:8px}
+.s-foot{flex:none;padding:10px 24px 22px}
+.s-err{color:var(--am);font-size:15px;font-weight:600;text-align:center;margin-bottom:9px}
+.s-go{display:block;width:100%;min-height:56px;border-radius:11px;background:var(--b);color:#fff;font-size:17.5px;font-weight:700;text-align:center;transition:transform .12s}
+.s-go:active{transform:scale(.985);background:var(--b2)}
+
+/* 길: 점선 위의 동그라미와 칸 */
+.road{margin-top:26px}
+.road li{position:relative;padding:0 0 14px 54px}
+.road li::before{content:"";position:absolute;left:18px;top:26px;bottom:-26px;width:4px;background:repeating-linear-gradient(var(--dash) 0 8px,transparent 8px 13px)}
+.road li:last-child{padding-bottom:0}
+.road li:last-child::before{display:none}
+.road .dot{position:absolute;z-index:1;left:0;top:17px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#fafcfe;border:3px solid var(--b);color:var(--b);font-weight:700;font-size:16px}
+.road .dot svg{width:20px;height:20px;stroke-width:2.6}
+.road .on{background:var(--b);color:#fff}
+.stop{display:block;position:relative;width:100%;border:1px solid var(--l);border-radius:14px;background:#fff;padding:13px 18px;min-height:74px}
+.stop b{display:block;font-size:17px;font-weight:700;line-height:1.4}
+.stop span{display:block;color:var(--s);font-size:14.5px}
+.road input:checked~.dot{background:var(--b);color:#fff}
+.road input:checked~.stop{background:var(--bb);border-color:var(--b);box-shadow:inset 0 0 0 1px var(--b)}
+.road input:focus-visible~.stop{outline:3px solid var(--n);outline-offset:2px}
+.road label{display:block;cursor:pointer}
+.sr-in{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+/* 시작 화면의 도착점: 메인화면 타일 */
+.arrive{display:flex;align-items:center;gap:14px}
+.stop .tiny{display:grid;grid-template-columns:repeat(6,8px);grid-auto-rows:8px;gap:2px;flex:none}
+.tiny i{border-radius:1.5px;background:var(--c)}
+
+/* 고르기 칸 */
+.q{border:0;margin:22px 0 0;padding:0;min-width:0}
+.q legend{padding:0;font-size:16px;font-weight:700;margin-bottom:9px}
+.q legend small{font-size:14px;font-weight:400;color:var(--s);margin-left:4px}
+.ch{display:grid;gap:8px;grid-template-columns:repeat(var(--k,3),1fr)}
+.ch label:last-child:nth-child(odd):nth-child(n+5){grid-column:1/-1}
+.ch[style*="--k:5"] label:last-child{grid-column:auto}
+[data-q=sales] label:first-child{grid-column:1/-1}
+.ch label,.cards label{position:relative;display:block}
+.ch input,.cards input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.ch span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:6px 8px;border:1px solid var(--l);border-radius:11px;background:#fff;font-size:16px;line-height:1.3}
+.ch input:checked+span,.cards input:checked+span{background:var(--bb);border-color:var(--b);color:var(--b2);font-weight:700;box-shadow:inset 0 0 0 1px var(--b)}
+.ch input:focus-visible+span,.cards input:focus-visible+span{outline:3px solid var(--n);outline-offset:2px}
+.cards{border:0;padding:0;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:26px 0 0}
+.cards label>span{display:flex;flex-direction:column;height:100%;min-height:146px;padding:15px;border:1px solid var(--l);border-radius:14px;background:#fff;font-size:17px;font-weight:600;line-height:1.35}
+.cards svg.f{width:46px;height:46px;stroke-width:1.35;margin:0 0 auto -4px;color:var(--b)}
+.cards small{display:block;font-size:14px;font-weight:400;color:var(--s);margin-top:2px}
+.cards .wide{grid-column:1/-1}
+.cards .wide>span{min-height:54px;flex-direction:row;align-items:center;gap:10px;font-size:16px}
+.box{position:absolute;top:14px;right:14px;width:24px;height:24px;border:2px solid #a9b3c9;border-radius:6px;display:grid;place-items:center;color:transparent;font-style:normal}
+.box svg{width:16px;height:16px;stroke-width:3.2}
+.box.o{border-radius:50%}
+.wide .box{position:static;flex:none}
+.cards input:checked+span .box{background:var(--b);border-color:var(--b);color:#fff}
+
+/* 나이 */
+.age{display:flex;align-items:center;justify-content:space-between;margin-top:34px}
+.age button{width:60px;height:60px;border-radius:50%;border:1px solid var(--l);background:#fff;display:grid;place-items:center;color:var(--b)}
+.age button:active{background:var(--bb)}
+.age button svg{width:26px;height:26px;stroke-width:2.2}
+.age label{display:flex;align-items:baseline;gap:6px;font-size:22px;font-weight:600}
+.age input{width:2.1ch;border:0;border-bottom:3px solid var(--b);border-radius:0;background:none;color:var(--n);font:inherit;font-size:76px;font-weight:700;line-height:1;letter-spacing:-.03em;text-align:center;padding:0;font-variant-numeric:tabular-nums;box-sizing:content-box}
+.age input::placeholder{color:#c6cede}
+.age input:focus{outline:0;background:var(--bb)}
+.age.sm{margin-top:0;justify-content:flex-start;gap:16px}
+.age.sm button{width:52px;height:52px}
+.age.sm input{font-size:36px;border-bottom-width:2px}
+.age.sm label{font-size:17px}
+/* 나이 길: 19세, 34세, 39세에서 달라짐 */
+.line{position:relative;height:96px;margin:44px 8px 0}
+.line::before{content:"";position:absolute;left:0;right:0;top:18px;height:4px;background:repeating-linear-gradient(90deg,var(--dash) 0 8px,transparent 8px 13px)}
+.line .young{position:absolute;top:18px;height:4px;background:var(--b);border-radius:2px}
+.line .mk{font-style:normal;position:absolute;top:12px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#fafcfe;border:3px solid var(--b)}
+.line .mk::after{content:attr(data-t);position:absolute;top:24px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:14px;color:var(--s)}
+.line .me{position:absolute;top:2px;width:36px;height:36px;margin-left:-18px;border-radius:50%;background:var(--b);border:4px solid #fafcfe;box-shadow:0 0 0 2px var(--b);transition:left .28s cubic-bezier(.2,.7,.2,1),opacity .2s;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+.tip{border-radius:12px;background:var(--bb);padding:14px 16px;font-size:16px}
+.tip.am{background:#fdf2d8;color:#6f4800}
+
+/* 지도 */
+.map{border:0;padding:0;margin:auto 0;min-width:0}
+.map svg{width:100%;height:auto;max-height:430px;overflow:visible;stroke:none}
+.map path{fill:var(--map);stroke:#fafcfe;stroke-width:7;stroke-linejoin:round;cursor:pointer;transition:fill .18s}
+.map text{font-size:18.5px;font-weight:600;fill:var(--n);text-anchor:middle;pointer-events:none}
+.map .on path{fill:var(--b)} .map .on text{fill:#fff}
+.map .foc path{stroke:var(--n);stroke-width:4}
+.map p{color:var(--s);font-size:14.5px;text-align:center;margin-top:14px}
+
+.sel{display:grid;grid-template-columns:1.25fr 1fr;gap:8px}
+.sel label{position:relative;display:block}
+.sel select{appearance:none;width:100%;min-height:54px;border:1px solid var(--l);border-radius:11px;background:#fff;padding:0 36px 0 16px;font:inherit;font-size:17px;color:var(--s)}
+.sel select.has{background:var(--bb);border-color:var(--b);color:var(--b2);font-weight:700;box-shadow:inset 0 0 0 1px var(--b)}
+.sel svg{position:absolute;right:12px;top:17px;width:20px;height:20px;pointer-events:none;color:var(--s)}
+
+/* 확인: 지나온 길 */
+.done{margin-top:20px}
+.done li{padding:0 0 8px 42px}
+.done li::before{left:12px;top:20px;bottom:-20px;width:3px}
+.done .dot{left:0;top:15px;width:27px;height:27px;border:0}
+.done .dot svg{width:15px;height:15px;stroke-width:3.2}
+.done .stop{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 10px 8px 15px;text-align:left;border-radius:11px}
+.done .stop span{flex:none;width:74px;font-size:14px}
+.done .stop b{flex:1;font-size:16px;font-weight:600;line-height:1.35}
+.done .stop svg{width:18px;height:18px;flex:none;color:#8d98b0}
+.done .stop:active{background:var(--bb)}
+.s-note{color:var(--s);font-size:14px;margin-top:16px}
+.s-ex{margin-top:auto;padding-top:18px}
+.s-ex summary{min-height:44px;display:flex;align-items:center;font-size:15px;color:var(--b2);font-weight:600;cursor:pointer;list-style:none}
+.s-ex summary::-webkit-details-marker{display:none}
+.s-ex button{display:block;width:100%;min-height:48px;border-top:1px solid var(--l);font-size:15.5px}
+
+/* 키가 작은 휴대폰 */
+@media(max-height:740px){.s-in h2{font-size:24px}.road{margin-top:18px}.road li{padding-bottom:9px}.stop{min-height:66px;padding:9px 16px}.road .dot{top:13px}.done li{padding-bottom:6px}.done .stop{min-height:50px}.done .dot{top:11px}.q{margin-top:16px}.cards{margin-top:18px}.cards label>span{min-height:114px}.cards .wide>span{min-height:50px}.age{margin-top:22px}.line{margin-top:30px}.s-foot{padding-bottom:16px}}
+
+/* 바깥: 첫 번째 그림의 흰 틀과 연한 배경 */
+.desk{background:#edf1f8}
+.phone{border-color:#fff;box-shadow:0 22px 60px rgb(46 72 132/.15)}
+.order{margin:0 0 24px;border-left:3px solid #cfdaf0}
+.order button{display:flex;gap:10px;align-items:baseline;width:100%;padding:6px 0 6px 14px;font-size:15px;border-radius:0 6px 6px 0}
+.order button small{font-size:13.5px;color:var(--sub);margin-left:auto}
+.order button:disabled{color:#8a93a8;cursor:default}
+.order button[aria-current]{color:#2f5cbb;font-weight:700;background:#e0e9fb;box-shadow:-3px 0 0 #3b6ed8}
+.side h3{font-size:15px;margin:0 0 8px}
+.side .exs button{display:block;width:100%;border:1px solid #cdd6e8;border-radius:9px;background:#fff;padding:10px 14px;font-size:15px;margin-bottom:8px}
+@media(max-width:819px){.desk{background:none}.phone{box-shadow:none}}
+
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="desk">
+  <div class="phone" id="phone">
+    <main class="scroll" id="home"><div class="main">
+      <div class="top"><div><h1>광주 생활 도우미</h1><p id="tags"></p></div>
+        <button class="edit" type="button" id="edit"></button></div>
+      <div class="grid" id="grid"></div>
+      <p class="sr" id="say" aria-live="polite"></p>
+      <p class="foot">2026년 12월 29일 기준이에요. 최종 자격은 담당 기관이 정합니다.</p>
+    </div></main>
+    <div class="ask" id="ask"></div>
+    <div id="layers"></div>
+    <section id="setup" aria-label="조건 고르기"><div class="s-top"><div class="s-bar" aria-hidden="true"></div><div class="s-nav"></div></div><div class="s-body"></div><div class="s-foot"><p class="s-err" role="alert" hidden></p><button type="button" class="s-go"></button></div></section>
+  </div>
+  <aside class="side">
+    <h2>질문 순서</h2>
+    <p>누르면 그 화면으로 가요. 흐린 것은 지금 고른 답에서는 나오지 않는 질문이에요.</p>
+    <div class="order" id="order"></div>
+    <h3>예시 인물로 채우기</h3>
+    <div class="exs"><button type="button" data-ex="0">지수, 27세 직장인, 혼자 이사</button><button type="button" data-ex="1">유진, 35세 사장님, 아이 1명</button><button type="button" data-ex="2">현우, 39세 구직 중, 어머니 부양</button></div>
+  </aside>
+</div>
+
+<script>
+/* ───────── 판정: 팀 규칙 (AI가 아니라 정해진 규칙) ─────────
+   TEAM   청년·정착 30건: 홍경석 시연 화면(v0.1)의 자료와 규칙을 그대로 옮김
+   OLD    노인복지: 박홍 규칙과 43건 표
+   아래   가족·육아(홍경석 조사), 자영업(리서치3)을 고른 답에 맞춰 판정 */
+const TODAY = '2026-12-29', NOW = new Date(2026, 11, 29);
+const TEAM = (() => {
+/* ───────── 1. 선택지 ───────── */
+const CHECKED_AT = '2026-12-28';
+const STAGES = ['이사 전', '이사 직후', '첫 달', '3개월 안'];
+const OPTIONS = {
+  gu: ['동구','서구','남구','북구','광산구'].map(g => [g, g]),
+  stage: STAGES.map((s, i) => [String(i), s]),
+  job: [['work','회사에 다녀요'],['seek','일자리를 찾고 있어요'],['student','학생이에요'],['self','자영업·프리랜서예요']],
+  company: [['sme','중소기업'],['big','대기업·공공기관 등'],['unknown','잘 모르겠어요']],
+  income: [['0-3600','3,600만 원 이하'],['3600-5000','3,600만~5,000만 원'],['5000-7500','5,000만~7,500만 원'],['7500-99999','7,500만 원 초과'],['0-99999','잘 모르겠어요']],
+  rent: [['월세','월세'],['전세','전세'],['unknown','아직 몰라요']],
+  house: [['no','없어요'],['yes','있어요']],
+};
+const MED = [['0-999','잘 모르겠어요'],['0-50','50% 이하'],['50-60','50% 초과 ~ 60%'],['60-120','60% 초과 ~ 120%'],['120-150','120% 초과 ~ 150%'],['150-200','150% 초과 ~ 200%'],['200-999','200% 초과']];
+const DEFAULTS = {company:'unknown', income:'0-99999', house:'no', med:'0-999'};
+const EXAMPLES = [
+  {age:27, gu:'북구', stage:'0', job:'work', company:'sme', income:'0-3600', rent:'월세', house:'no', med:'0-999'},
+  {age:24, gu:'광산구', stage:'2', job:'seek', company:'unknown', income:'0-99999', rent:'월세', house:'no', med:'60-120'},
+  {age:36, gu:'남구', stage:'1', job:'work', company:'big', income:'3600-5000', rent:'전세', house:'no', med:'120-150'},
+];
+
+/* ───────── 2. 시기별 할 일 (초안, 팀 확인 전) ───────── */
+const TODOS = [
+  ['저녁에 한 번 더 가서 소리를 들어 보기','창문 주변과 벽 모서리에 곰팡이 흔적이 있는지 보기','밤에 집까지 걸어 보고 현관 잠금 확인하기','계약서에서 수리 책임과 특약 확인하기'],
+  ['전입신고 하고 확정일자 받기','짐을 넣기 전에 방 사진 찍어 두기','고장 난 곳은 집주인에게 문자로 남기기'],
+  ['교통비 환급을 받을 카드 등록하기','관리비와 월세 내는 날 정리하기'],
+  ['회사에 다니면 소득세 감면을 신청했는지 확인하기','올해 마감된 지원은 다음 모집 시기를 달력에 적기'],
+];
+
+/* ───────── 3. 지원 30건 ─────────
+   원본: 이서림/광주_정착지원_30건.md (번호가 같습니다)
+   age [최소,최대] / age39 만 39세 포함 여부 미확인 / military 군 복무 기간만큼 나이가 늘 수 있음
+   gu 사는 구 제한 / live 광주 거주 조건 / job 되는 상황, jobAsk 확인이 필요한 상황
+   income 본인 연소득 상한(만 원) / med 중위소득 상한(%) / noHouse 무주택 / ask 입력만으로 알 수 없는 조건
+   state open 접수 중, always 상시, ask 확인 필요, closed 올해 마감 / end 사업이 끝나는 날 */
+const Y = 'https://youth.jeonnam-gwangju.go.kr/www/50?policyId=';
+const S = [
+{id:1,st:0,name:'청년맞춤형 주택임차보증금 이자 지원',by:'시',age:[19,39],live:1,income:5000,noHouse:1,
+ ask:['보증금이 2억 5천만 원 이하인가요?'],askJob:{seek:'부모 소득이 연 7천만 원 이하인가요?',student:'학생에게 적용되는 소득 기준을 확인하세요.'},
+ get:'최대 1억 원 대출의 이자 2% 지원, 2년(1회 연장, 최장 4년)',when:'상·하반기 모집. 2026년 신규 모집은 모두 끝남',state:'closed',url:Y+1241,
+ quote:'본인(4천5백만원->5천만원) 및 부부합산 소득기준(6천만원->8천만원) 변경'},
+{id:2,st:0,name:'청년전용 버팀목 전세대출',by:'정부',age:[19,34],income:5000,noHouse:1,rentAsk:{'월세':'전세 대출입니다. 월세 계약도 되는지 확인하세요.',unknown:'전세 계약을 할 예정인가요?'},
+ ask:['세대주이거나 세대주가 될 예정인가요?','순자산이 3억 4,500만 원 이하인가요?','보증금이 3억 원 이하인가요?'],
+ get:'최대 1억 5천만 원 대출(보증금의 80% 이내), 연 2.2~3.3%. 만 25세 미만 단독세대주는 1억 2천만 원',when:'상시. 잔금일과 전입일 중 빠른 날부터 3개월 안',state:'always',url:'https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020301.jsp',
+ quote:'부부합산 연소득 5천만원 이하, 순자산가액 3.45억원 이하 무주택 세대주(예비세대주 포함)'},
+{id:3,st:0,name:'전월세 안심거래 상담소',by:'구',gu:'북구',beforeAsk:'북구로 이사 올 예정인 사람도 되는지 전화로 확인하세요. (062-410-6253)',
+ get:'공인중개사의 계약·전세사기 예방 상담(대면, 전화)',when:'매주 수요일 14~17시, 예약 필요',state:'open',end:'2026-12-31',url:Y+1128,
+ quote:'주거예정지 및 부동산거래 관련 법률 상담'},
+{id:4,st:0,name:'광산 청년온가',by:'구',gu:'광산구',age:[19,39],age39:1,job:['seek'],jobAsk:['student'],
+ ask:['3개월 이내 미취업 조건에 맞나요?','공식 공고를 아직 찾지 못했습니다. 광산구청에 확인하세요.'],
+ get:'보증금 50만 원, 월세 없이 최대 2년 거주',when:'2026년 2월 추가 모집은 2/22 마감(남성 4명). 4월 모집은 공고 확인 필요',state:'closed',level:'기사',url:'https://www.newspim.com/news/view/20260213001103'},
+
+{id:5,st:1,name:'청년월세 지원',by:'정부',age:[19,34],med:60,noHouse:1,rentNo:{'전세':'월세로 사는 사람을 위한 지원입니다.'},rentAsk:{unknown:'월세로 계약할 예정인가요?'},
+ ask:['부모와 따로 살고 있나요?','부모를 포함한 원가구 소득이 중위소득 100% 이하인가요? (30세 이상이나 기혼 등은 안 볼 수 있어 구청에 문의)','재산이 기준 이하인가요? (청년가구 1억 2,200만 원, 원가구 4억 7,000만 원)'],
+ get:'월 최대 20만 원, 최장 24개월 (생애 1회)',when:'매년 3~5월 (2026년은 3/30~5/29)',state:'closed',url:Y+1261,
+ quote:'(청년독립가구) 중위소득 60% 이하 및 (청년 원가구) 기준 중위소득 100% 이하 (둘다 충족)'},
+{id:6,st:1,name:'전세보증금반환보증 보증료 지원',by:'정부',income:5000,noHouse:1,
+ ask:['전세보증금반환보증에 가입했나요?','보증금이 3억 원 이하인가요?','광주의 나이 기준과 남은 예산을 확인하세요.'],
+ get:'낸 보증료 최대 40만 원 환급 (2025-03-31 전 가입자는 30만 원)',when:'예산이 떨어질 때까지',state:'ask',level:'안내 글',url:'https://www.guri.go.kr/youth/contents.do?key=5716'},
+{id:7,st:1,name:'동구 청년 웰컴박스',by:'구',gu:'동구',age:[19,39],never:'2026-03-21까지 동구로 전입한 사람만 대상이고, 물품도 다 떨어졌습니다.',
+ get:'생활용품과 생활 정보',when:'2026-03-21부터 100명, 마감',state:'closed',url:'https://gjdgit.kr/program/detail/60',
+ quote:'아래 기간 내 광주광역시 동구 전입 신고한 만 19세 – 만 39세 이하 청년 100명 (2024. 1. 1. ~ 2026. 3. 21.)'},
+{id:8,st:1,name:'서구 전입 청년 웰컴박스',by:'구',gu:'서구',age:[19,39],
+ ask:['1인 가구이고, 이 지원을 받은 적이 없나요?','전입 후 신청 기한과 접수 여부를 서구청에 확인하세요. (062-360-4797)'],
+ get:'생활용품과 청년정책 책자',when:'예산이 떨어질 때까지',state:'ask',url:'https://www.seogu.gwangju.kr/api/eminwon/gosiXmlView.es?method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&mid=a10807010000&not_ancmt_mgt_no=53962',
+ quote:'전입 청년 웰컴 박스 지원은 최초 1번만 가능'},
+{id:9,st:1,name:'청년 1인 가구 주거 안심물품',by:'구',gu:'남구',age:[19,39],age39:1,
+ ask:['1인 가구이고 집에 무선인터넷이 있나요?','확정일자를 받은 전월세 계약서나 등기부등본이 있나요?'],
+ get:'현관 CCTV, 24시간 출동, 화재·도난 보험',when:'2026년은 12/20 마감',state:'closed',url:Y+1489,quote:'전·월세임대차계약서(확정일자 必) 또는 등기부등본 사본'},
+
+{id:10,st:2,name:'청년드림은행(재무상담소)',by:'시',age:[19,39],age39:1,live:1,
+ get:'1대1 재무 상담 2회. 심사 뒤 연체예방지원금 100만 원(2번에 나눠 지급)',when:'상시',state:'open',end:'2026-12-31',url:Y+1237,
+ quote:'재무관리 상담자 중 심사를 통한 연체예방지원금 지원(1인당 100만원/ 2회 분할)'},
+{id:11,st:2,name:'자산관리 주치의제',by:'구',gu:'북구',guAsk:'직장이나 학교가 북구에 있으면 가능합니다. 해당하나요?',age:[19,39],age39:1,
+ get:'전문가 1대1 자산·부채 상담',when:'상시',state:'open',end:'2026-12-31',url:Y+1293,quote:'주민등록상 북구 거주 청년 또는 북구 관내 직장, 학교 등 생활 청년'},
+{id:12,st:2,name:'교통비 환급(G-패스, 모두의 카드)',by:'시',age:[19,39],live:1,
+ get:'청년 환급률 30%. K-패스 카드 등록 후 월 15회 이상 이용',when:'상시',state:'always',url:'https://www.gwangju.go.kr/traffic/contentsView.do?pageId=traffic61',quote:'(성인) K-패스 가입 및 등록 후 월 15회 이상 사용'},
+{id:13,st:2,name:'청년13(일+삶)통장',by:'시',age:[19,39],age19:1,live:1,job:['work'],
+ ask:['3개월 이상 계속 일하고 있나요?','월급이 920,556원에서 3,077,086원 사이인가요?','일용직이나 공무원이 아닌가요?','다른 자산형성 지원을 받은 적이 없나요?'],
+ get:'10개월 저축 100만 원에 시가 100만 원 추가',when:'2026년은 1/8~1/18. 내년 공고도 1월 초에 먼저 확인',state:'closed',conflict:18,url:Y+1032,quote:'최소 3개월 이전 (25년 10월 2일)부터 계속 근로하고 있는 자'},
+{id:14,st:2,name:'청년내일저축계좌',by:'정부',age:[15,39],age39:1,job:['work','self'],med:50,
+ ask:['근로·사업소득이 월 10만 원 이상인가요?'],
+ get:'매달 저축하면 정부가 월 30만 원 추가',when:'2026년은 5/4~5/20',state:'closed',url:Y+1362,quote:'신청 당시 가구 소득인정액이 기준 중위소득 50% 이하'},
+{id:15,st:2,name:'청년미래적금',by:'정부',age:[19,34],military:1,job:['work','self'],income:7500,med:200,
+ ask:['최근 3년 안에 금융소득 종합과세 대상이 아니었나요?'],askJob:{self:'연매출 3억 원 이하 소상공인인가요?'},
+ get:'월 최대 50만 원, 3년 저축. 정부 기여금 6% 또는 12% (총급여 6천만 원 초과는 세금 혜택만)',when:'2026년은 6/22~7/3, 10/7~10/16. 3차 모집 날짜는 미정',state:'closed',url:'https://fsc.go.kr/no010101/87820',quote:'가구 중위소득 200% 이하'},
+{id:16,st:2,name:'학자금 대출이자 지원',by:'시',
+ ask:['한국장학재단 학자금 대출이 있나요?','본인이나 부모·조부모가 1년 이상 거주했나요?','지역 대학에 재학·휴학 중이거나 졸업한 지 5년 이내인가요?','다른 이자 지원을 받고 있지 않나요?'],
+ get:'한국장학재단 대출의 상반기 이자',when:'2026년 하반기 접수는 8/18~9/30',state:'closed',url:Y+1425,
+ quote:'전남광주통합특별시 소재 대학교 및 대학원에 재학 또는 휴학 중이거나 졸업후 5년 이내의 졸업생'},
+{id:17,st:2,name:'마음건강상담소',by:'시',age:[19,39],age39:1,live:1,ask:['올해 이 상담에 참여한 적이 없나요?'],
+ get:'1대1 전문 심리상담 6~8회',when:'2차 모집 마감. 다음 모집은 전화 확인 (062-372-5991)',state:'closed',url:Y+1383,quote:'동일 연도 참여자 신청 불가'},
+
+{id:18,st:3,name:'광주형 청년일자리 공제',by:'시',age:[19,39],live:1,job:['work'],sme:1,med:150,
+ ask:['5인 이상 광주 중소기업의 정규직인가요?'],
+ get:'2년간 본인 500만 + 기업 200만 + 시 300만 = 1,000만 원',when:'2026년 본모집은 2월 조기 마감, 추가모집은 4/17~6/25 선착순 30명',state:'closed',conflict:13,url:Y+819,
+ quote:'중복참여 불가 사업: 청년내일채움공제, 청년재직자내일채움공제, 청년13통장 등'},
+{id:19,st:3,name:'중소기업 취업자 소득세 감면',by:'정부',age:[15,34],military:1,job:['work'],sme:1,
+ ask:['회사가 감면 대상 업종인가요? 회사에 물어보세요.','근로계약일에 나이 조건에 맞았나요?'],
+ get:'소득세 90% 감면, 연 200만 원 한도',when:'취업한 달의 다음 달 말일까지 회사에 신청',state:'always',url:'https://law.go.kr/LSW/lsRvsDocListP.do?lsId=001584&lsRvsGubun=all',
+ quote:'제30조제1항 전단 중 "2026년 12월 31일"을 "2029년 12월 31일"로'},
+{id:20,st:3,name:'국민내일배움카드',by:'정부',age:[15,74],
+ askCompany:{big:'공무원이거나 월 300만 원 이상 받는 45세 미만 대기업 근로자면 제외됩니다.',unknown:'공무원이거나 월 300만 원 이상 받는 45세 미만 대기업 근로자면 제외됩니다.'},
+ askJob:{student:'졸업까지 2년 넘게 남은 대학생은 제외됩니다.',self:'자영업자·프리랜서의 제외 기준을 확인하세요.'},
+ get:'직업훈련비 5년간 300만 원, 조건에 맞으면 총 500만 원. 일부 본인 부담',when:'상시',state:'always',url:'https://www.work24.go.kr/hr/h/a/1100/selectIssuGudn.do',quote:'75세 이상인 사람 (지원 제외 대상)'},
+{id:21,st:3,name:'국민취업지원제도',by:'정부',age:[15,69],job:['seek'],jobAsk:['student'],
+ askOver:[34,'중위소득 60%, 재산 4억 원 이하 등 유형별 조건을 확인하세요.'],
+ get:'취업 지원. Ⅰ유형은 월 60만 원씩 6개월 (소득·재산 조건 있음)',when:'상시',state:'always',conflict:24,url:'https://www.work24.go.kr/ua/z/z/1300/selectEmssRqutIntro.do?intro=1',
+ quote:'구직촉진수당(60만원x6개월) 및 취업지원서비스 제공'},
+{id:22,st:3,name:'온라인 자격증 수강권(잡업 프로젝트)',by:'시',age:[19,34],live:1,job:['seek'],jobAsk:['student'],
+ get:'자격증·어학 등 강의 약 1,600개',when:'2027-07-31까지 선착순 1,100명. 조기 마감 가능',state:'open',end:'2027-07-31',url:Y+1394,quote:'신청일 기준 전남광주통합특별시 거주 미취업 청년'},
+{id:23,st:3,name:'자격증·어학 응시료(광주청년센터)',by:'시',age:[19,39],age19:1,live:1,job:['seek'],jobAsk:['student'],
+ ask:['올해 실제로 응시한 시험이 있나요?','응시일부터 신청일까지 광주에 살았나요?'],
+ get:'시험 응시료 (금액은 공고문 확인)',when:'2026년은 11월 접수가 마지막',state:'closed',url:Y+1488,quote:'만19세 이상 ~ 만39세 이하'},
+{id:24,st:3,name:'광주청년 구직활동수당',by:'시',age:[19,39],live:1,job:['seek'],med:150,
+ ask:['최종학력을 졸업하거나 중퇴했나요?','이 수당을 받은 적이 없나요?','국민취업지원제도에 참여 중이거나 끝난 지 6개월이 안 되지 않았나요?'],
+ get:'월 50만 원씩 6개월',when:'2026년 2차는 2/24~3/3',state:'closed',conflict:21,url:Y+1276,quote:'재학생 참여 불가'},
+{id:25,st:3,name:'광주청년 일경험드림',by:'시',age:[19,39],live:1,job:['seek'],jobAsk:['student'],ask:['예전에 참여한 적이 없나요?'],
+ get:'3개월 또는 5개월 근무, 시급 13,303원',when:'2026년은 1/26~2/13, 6/29~7/15',state:'closed',url:Y+1252,quote:'전남광주통합특별시에 주민등록이 되어있는 19세 이상 39세 이하 미취업 청년'},
+{id:26,st:3,name:'토닥토닥 상무점 면접 정장 대여',by:'시',age:[19,39],age39:1,live:1,beforeAsk:'이사 전이면 광주 소재 학교 재학생이거나 광주 기업 면접일 때 가능합니다.',job:['seek'],jobAsk:['student'],
+ get:'면접 정장 3박 4일, 연 5회 무료',when:'상시. 내년 운영은 전화 확인 (062-372-5993)',state:'open',end:'2026-12-31',url:Y+1290,quote:'주민등록상 광주광역시 거주 청년 구직자'},
+{id:27,st:3,name:'청년 구직자 취업장려금',by:'구',gu:'남구',age:[19,39],job:['work'],med:150,
+ ask:['2026-02-01부터 남구에 살고 있나요?','6개월 이상, 주 40시간 이상 일했나요?'],
+ get:'50만 원 1회',when:'2026년은 2/2부터 접수, 마감',state:'closed',url:'https://www.namgu.gwangju.kr/board.es?mid=a10604010000&bid=0001&act=view&list_no=8850',quote:'기준일(2026.2.1.)로부터 광주광역시 남구에 주민등록을 둔 거주자'},
+{id:28,st:3,name:'남구 면접 정장 대여',by:'구',gu:'남구',age:[19,39],job:['seek'],jobAsk:['student'],ask:['면접을 증명할 자료가 있나요?'],
+ get:'3박 4일, 연 3회 무료',when:'2026년은 1/19부터. 예산이 다 떨어져 마감',state:'closed',url:'https://www.namgu.gwangju.kr/board.es?mid=a10604010000&bid=0001&act=view&list_no=8628',quote:'광주광역시 남구에 주소를 둔 구직 청년(19세~39세)'},
+{id:29,st:3,name:'광산구 면접 정장 대여(활력옷장)',by:'구',gu:'광산구',guAsk:'광산구에 있는 대학의 재학생·졸업생이면 가능합니다. 해당하나요?',age:[19,39],age18:1,job:['seek'],jobAsk:['student'],
+ get:'4박 5일, 연 10회 무료',when:'상시',state:'always',url:'https://www.gwangsan.go.kr/contentsView.do?pageId=www267',quote:'광산구 거주자 및 관내 대학 재학(졸업)생 (만 19세 ~ 39세)'},
+{id:30,st:3,name:'청년 노동자 주거비 지원',by:'구',gu:'광산구',age:[15,39],job:['work'],med:150,noHouse:1,
+ ask:['회사가 선정된 기업 20곳에 들어 있나요? 개인이 아니라 회사가 신청합니다.','부모와 따로 살고, 주 28시간 이상 일하나요?'],
+ get:'월 최대 50만 원, 2~8년',when:'2026년은 8/18~9/3 기업 신청, 선정 완료',state:'closed',url:'https://www.gwangsan.go.kr/boardView.do?boardId=NEWS_NEW&pageId=www3&searchSn=13424',quote:'부모님과 따로 거주하는 무주택자'},
+];
+
+/* ───────── 4. 판정 규칙 (AI가 아니라 정해진 규칙) ───────── */
+const JOB_TEXT = {work:'회사에 다니는 사람', seek:'일자리를 찾는 사람', student:'학생', self:'자영업자·프리랜서'};
+const VERDICT = {ok:'대상일 수 있음', check:'확인 필요', no:'대상 아님'};
+
+function judge(s, u){
+  const yes = [], ask = [], no = [];
+  const moved = u.stage !== '0';
+  // 범위로 받은 값(예: 60~120%)이 상한 안인지 비교
+  const under = (range, max, okText, askText, noText) => {
+    const [lo, hi] = range.split('-').map(Number);
+    if (hi <= max) yes.push(okText); else if (lo >= max) no.push(noText); else ask.push(askText);
+  };
+
+  if (s.never) no.push(s.never);
+
+  if (s.age){
+    const [a, b] = s.age, r = `${a}~${b}세`;
+    if (u.age >= a && u.age <= b){
+      if (s.age39 && u.age === 39) ask.push('만 39세도 되는지 공고에서 확인하세요.');
+      else if (s.age19 && u.age === 19) ask.push('공고에 적힌 출생일 범위에 들어가는지 확인하세요.');
+      else yes.push(`나이가 ${r}에 들어갑니다.`);
+    }
+    else if (s.military && u.age > b && u.age <= b + 6) ask.push(`${r} 대상이지만 군 복무 기간(최대 6년)을 빼 줍니다. 해당하나요?`);
+    else if (s.age18 && u.age === 18) ask.push('18세는 고교 졸업생이면 가능합니다. 해당하나요?');
+    else no.push(`나이가 ${r}에 들어가지 않습니다.`);
+  }
+
+  const place = s.gu || (s.live && '광주');
+  if (s.gu && s.gu !== u.gu){
+    if (s.guAsk) ask.push(s.guAsk); else no.push(`${s.gu}에 사는 사람만 받을 수 있습니다.`);
+  } else if (place){
+    if (moved) yes.push(`${place}에 살고 있습니다.`);
+    else ask.push(s.beforeAsk || `${place}로 이사하고 전입신고를 한 뒤 신청할 수 있는지 확인하세요.`);
+  }
+
+  if (s.job){
+    const who = s.job.map(j => JOB_TEXT[j]).join(', ');
+    if (s.job.includes(u.job)) yes.push(`${JOB_TEXT[u.job]}이 받을 수 있습니다.`);
+    else if ((s.jobAsk || []).includes(u.job)) ask.push('학생도 받을 수 있는지 공고에서 확인하세요.');
+    else no.push(`${who}만 받을 수 있습니다.`);
+  }
+  if (s.sme && u.job === 'work'){
+    if (u.company === 'sme') yes.push('중소기업에 다닙니다.');
+    else if (u.company === 'big') no.push('중소기업에 다니는 사람만 받을 수 있습니다.');
+    else ask.push('회사가 중소기업인가요?');
+  }
+  if (s.askCompany && u.job === 'work' && s.askCompany[u.company]) ask.push(s.askCompany[u.company]);
+  if (s.askJob && s.askJob[u.job]) ask.push(s.askJob[u.job]);
+  if (s.askOver && u.age > s.askOver[0]) ask.push(s.askOver[1]);
+
+  // 소득이 없는 구직자·학생은 본인 소득 상한을 따지지 않음
+  if (s.income && (u.job === 'work' || u.job === 'self')){
+    const m = s.income.toLocaleString() + '만 원';
+    under(u.income, s.income, `연소득이 ${m} 이하입니다.`, `연소득이 ${m} 이하인가요?`, `연소득이 ${m}을 넘습니다.`);
+  }
+  if (s.med) under(u.med, s.med, `가구 소득이 중위소득 ${s.med}% 이하입니다.`, `가구 소득이 중위소득 ${s.med}% 이하인가요?`, `가구 소득이 중위소득 ${s.med}%를 넘습니다.`);
+  if (s.noHouse) u.house === 'no' ? yes.push('무주택자입니다.') : no.push('집이 없는 사람만 받을 수 있습니다.');
+  if (s.rentNo && s.rentNo[u.rent]) no.push(s.rentNo[u.rent]);
+  if (s.rentAsk && s.rentAsk[u.rent]) ask.push(s.rentAsk[u.rent]);
+  ask.push(...(s.ask || []));
+
+  return {s, yes, ask, no, verdict: no.length ? 'no' : ask.length ? 'check' : 'ok'};
+}
+
+// 사업이 끝나는 날이 지나면 자동으로 "확인 필요"로 바꿈
+function stateOf(s, today = new Date()){
+  const d = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+  if (s.end && d > s.end) return {open:false, text:'기간 끝남, 새 모집 확인 필요'};
+  if (s.state === 'open') return {open:true, text: s.end === '2026-12-31' ? '접수 중 (12/31 종료 예정)' : '접수 중'};
+  if (s.state === 'always') return {open:true, text:'상시'};
+  if (s.state === 'ask') return {open:false, text:'접수 여부 확인 필요'};
+  return {open:false, text:'2026년 마감'};
+}
+return {S, TODOS, judge, stateOf};
+})();
+const OLD = (() => {
+// 노인복지 판정 규칙 시험용. V = [번호, {값}]
+// min 나이, minBy 구별 나이, ageSoft 나이가 안 맞아도 예외가 있음, bornBy 이 해까지 태어난 사람, gu 사는 구 제한, near 그 구에 있는 시설(주소 무관)
+// move 전입신고가 필요함, wait 살아야 하는 해, need 꼭 필요한 답, soft 있으면 맞고 없어도 예외가 있는 답, bar 있으면 안 되는 답, ask 늘 물어볼 것, closed 지금 모집이 끝남
+const V = {
+1:{min:65,have:"pension",ask:["소득인정액이 단독 월 247만 원, 부부 월 395만 2천 원 이하인가요? (2026년 기준)"]},
+2:{min:65,need:["pension"]},
+3:{min:65,move:1,ask:["건강보험 지역가입자이고 보험료가 월 1만 원 미만인가요?"]},
+4:{move:1,soft:["low"],ask:["집에서 연탄이나 등유를 쓰나요?"]},
+5:{min:60,ask:["국민연금을 받고 있나요?"],loan:1},
+6:{min:55,ageSoft:"부부 중 한 명이 만 55세 이상이면 됩니다. 배우자 나이를 확인하세요.",ask:["집의 공시가격이 12억 원 이하인가요?"]},
+7:{move:1,ask:["혼자 생활하기 어렵고, 돌볼 가족과 다른 돌봄이 없나요?"]},
+8:{min:65,ageSoft:"심한 장애가 있으면 65세가 안 돼도 됩니다.",move:1,ask:["일상생활을 혼자 하기 어려운가요?"]},
+9:{min:65,move:1,any:["pension","low"],bar:["ltc"],ask:["안부 확인이나 집안일 도움이 필요한 상태인가요?"]},
+10:{min:65,ageSoft:"치매 같은 노인성 질병이 있으면 65세가 안 돼도 됩니다.",have:"ltc",ask:["혼자 생활하기 어려운가요? 등급은 공단이 심사해 정합니다."]},
+11:{min:65,home:{alone:1,couple:"노인 두 분만 사는 집도 해당합니다. 두 분 모두 65세 이상인지 확인하세요."}},
+12:{min:60,minBy:{"동구":65,"북구":65},move:1,soft:["low"],ask:["식사를 거를 걱정이 있나요?"]},
+13:{near:"서구",ask:["지점마다 되는 나이가 다릅니다. 가까운 지점에 확인하세요."]},
+14:{near:"광산구",min:65,ageSoft:"장애인 등 돌봄이 필요한 사람도 1,000원입니다."},
+15:{min:60},
+16:{min:60,ageSoft:"더 젊은 치매 환자는 예외가 있습니다.",move:1,need:["dementia"],ask:["가구 소득이 구에서 정한 기준 안인가요? 구마다 다릅니다."]},
+17:{bornBy:1961},
+18:{bornBy:1961,ask:["65세가 된 뒤 이 백신을 맞은 적이 없나요?"]},
+19:{min:65,move:1,soft:["low"],ask:["1년 이상 살아야 하는지 안내가 서로 다릅니다. 보건소에 전화로 확인하세요."]},
+20:{min:60,soft:["low"],ask:["수술 전인가요? 수술받기 전에 신청해야 합니다."]},
+21:{min:60,ask:["수술비는 기초생활수급자, 차상위, 한부모가족만 됩니다. 해당하나요?"]},
+22:{min:65},
+23:{move:1,ask:["움직이기 불편하거나 건강 관리가 어려운가요?"]},
+24:{min:65,move:1},
+25:{min:65,move:1,ask:["한 달에 15번 이상 버스나 지하철을 타나요?"]},
+26:{gu:"서구",move:1,ask:["장기요양 1~4등급이거나 최근에 퇴원했나요?"]},
+27:{gu:"남구",min:65,move:1,soft:["ltc"]},
+28:{gu:"광산구",min:65,ageSoft:"장애인도 해당합니다.",move:1,ask:["임곡·삼도·본량·평동·동곡동에 사나요?"]},
+29:{min:65},
+30:{min:60,move:1,bar:["ltc"],ask:["유형마다 조건이 다릅니다. 1월에 추가 모집이 있는지 1544-3388에 확인하세요."],closed:"2027년 정기 모집은 2026-12-24에 끝났습니다."},
+31:{min:60,move:1},32:{min:60,move:1},33:{min:60,move:1},
+34:{near:"광산구",min:65},
+35:{gu:"서구",min:80,home:{three:1},wait:2},
+36:{gu:"남구",min:80,home:{three:1},wait:5,closed:"2026년 신청(6월 초, 12월 초)은 끝났습니다. 다음은 6월 초입니다."},
+37:{gu:"남구",min:100,wait:5,ask:["올해 100세나 110세가 되었나요?"]},
+38:{gu:"북구",min:100,wait:1,ask:["올해 100세가 되었나요?"]},
+39:{gu:"광산구",min:100,wait:3},
+40:{min:65,move:1,vet:"war"},
+41:{min:65,move:1,vet:"merit"},
+42:{ask:["광주 5개 구 주민도 되는지 확인되지 않았습니다. 주민센터에 물어보세요."]},
+43:{min:65,home:{alone:1},ask:["광주 5개 구 주민도 되는지 확인되지 않았습니다. 주민센터에 물어보세요."]},
+};
+const TXT={pension:["기초연금을 받고 있습니다.","기초연금을 받고 있나요?","기초연금을 받는 사람만 됩니다."],low:["기초생활수급자나 차상위입니다.","기초생활수급자나 차상위인가요?","기초생활수급자나 차상위가 아니어도 되는 경우가 있는지 확인하세요."],ltc:["장기요양 등급이 있습니다.","장기요양 등급이 있나요?","장기요양 등급이 없어도 되는 경우가 있는지 확인하세요."],dementia:["치매 진단을 받았습니다.","치매 진단을 받고 약을 먹고 있나요?","치매 진단을 받은 사람만 됩니다."]};
+const addYears=(d,n)=>{ const [y,m,dd]=d.split("-").map(Number); const t=new Date(Date.UTC(y+n,m-1,dd)); return t.toISOString().slice(0,10); };
+function judge(id,u,today){
+  const s=V[id],yes=[],ask=[],no=[]; let from=null; const year=+today.slice(0,4), a=year-u.born;
+  const min=(s.minBy&&s.minBy[u.gu])||s.min;
+  if(min){ if(a-1>=min) yes.push(`만 ${min}세 이상입니다.`); else if(a===min) ask.push(`올해 만 ${min}세 생일이 지났나요?`); else if(s.ageSoft) ask.push(s.ageSoft); else no.push(`만 ${min}세가 되지 않았습니다.`); }
+  if(s.bornBy) u.born<=s.bornBy?yes.push(`${s.bornBy}년까지 태어난 사람에 들어갑니다.`):no.push(`${s.bornBy}년까지 태어난 사람만 됩니다.`);
+  if(s.gu&&s.gu!==u.gu) no.push(`${s.gu}에 사는 사람만 됩니다.`);
+  else if(s.wait){ if(!u.movedOn) no.push(`전입한 날부터 ${s.wait}년이 지나야 합니다.`); else { const f=addYears(u.movedOn,s.wait); if(today>=f) yes.push(`${s.wait}년 이상 살았습니다.`); else { from=f; no.push(`아직 ${s.wait}년이 되지 않았습니다. ${f}부터 다시 확인하세요.`);} } }
+  else if(s.move||s.gu){ u.movedOn?yes.push("전입신고를 했습니다."):ask.push("이사하고 전입신고를 한 뒤에 신청하세요."); }
+  if(s.near&&s.near!==u.gu) yes.push(`${s.near}에 있는 곳입니다. 다른 구 주민도 갈 수 있습니다.`);
+  const have=s.have&&u[s.have]===true;
+  if(have) yes.push("이미 받고 있다고 답했습니다.");
+  for(const k of s.need||[]) u[k]===true?yes.push(TXT[k][0]):u[k]===false?no.push(TXT[k][2]):ask.push(TXT[k][1]);
+  for(const k of s.soft||[]) u[k]===true?yes.push(TXT[k][0]):ask.push(TXT[k][u[k]===false?2:1]);
+  if(s.any){ if(s.any.some(k=>u[k]===true)) yes.push("기초연금이나 기초생활수급, 차상위에 해당합니다."); else if(s.any.every(k=>u[k]===false)) no.push("기초연금, 기초생활수급, 차상위 중 하나여야 합니다."); else ask.push("기초연금, 기초생활수급, 차상위 중 하나에 해당하나요?"); }
+  for(const k of s.bar||[]) if(u[k]===true) no.push("장기요양 등급이 있으면 받을 수 없습니다."); else if(u[k]!==false) ask.push("장기요양 등급이 있나요? 있으면 받을 수 없습니다.");
+  if(s.home){ const h=s.home[u.home]; if(!u.home) ask.push("누구와 함께 사나요?"); else if(h===1) yes.push("함께 사는 사람 조건이 맞습니다."); else if(typeof h==="string") ask.push(h); else no.push("함께 사는 사람 조건이 맞지 않습니다."); }
+  if(s.vet){ if(u.vet===s.vet) yes.push("보훈 조건에 맞습니다."); else if(u.vet==null) ask.push("참전유공자나 국가보훈대상자인가요?"); else no.push("보훈 조건에 맞지 않습니다."); }
+  if(!have) ask.push(...(s.ask||[]));
+  return {id,yes,ask,no,from,closed:s.closed||null,verdict:no.length?"대상 아님":ask.length?"확인 필요":"대상일 수 있음"};
+}
+const all=(u,today)=>Object.keys(V).map(n=>judge(+n,u,today));
+return {V, judge, rows:{
+  1:["돈","기초연금","단독 월 최대 349,700원, 부부 월 최대 559,520원 (2026년)","만 65세 생일이 있는 달의 한 달 전부터 · 주민센터, 국민연금공단 지사, 복지로 · 1355, 129","만 65세 생일이 속하는 달의 1개월 전부터 신청 가능","https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?bnefType=tot&svcSeq=72548",""],
+  2:["돈","휴대전화 요금 감면 (기초연금 수급자)","기본료·통화료 50% 감면, 월 최대 11,000원","상시 · ARS 1523, 통신사 대리점, 주민센터, 복지로 · 1523, 02-580-0570","이동전화(기본료 및 통화료 50% 감면, 월 최대 11,000원 한도)","https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?bnefType=tot&svcSeq=2110213",""],
+  3:["돈","저소득 세대 건강보험료 지원","건강보험료와 장기요양보험료 지원","자동 (매월 대상자 확정) · 신청 없음 · 시 돌봄정책과 062-613-3394","보험료 부과금액이 월 1만원 미만 세대 중 다음 각 호의 어느 하나에 해당하는 세대 … 만 65세 이상 노인이 있는 세대","https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?bnefType=tot&svcSeq=1001488",""],
+  4:["돈","난방연료 바우처 (연탄, 등유)","연탄이나 등유를 살 수 있는 바우처. 금액은 해마다 다름","매년 7~12월 · 주민센터 방문 · 시 에너지산업과 062-613-3792","신청기간 매년 7월 ~ 12월","https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?bnefType=tot&svcSeq=1001711",""],
+  5:["돈","국민연금 노후긴급자금 (빌리는 돈)","연간 연금액의 2배까지, 최대 1,000만 원을 빌려줌. 갚아야 함","용도마다 다름. 전월세 새 계약은 임차 시작일 앞뒤 3개월 · 국민연금공단 방문 · 1355","(신규)임차개시일로부터 전후 3개월 이내","https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?bnefType=tot&svcSeq=760851",""],
+  6:["돈","주택연금 (집을 담보로 받는 연금)","집값과 나이에 따라 다름","상시 · 한국주택금융공사 · 1688-8114","","https://www.gov.kr/portal/service/serviceInfo/SD0000003173",""],
+  7:["돌봄","광주다움 통합돌봄","식사, 병원 동행, 방문간호, 청소 등 13종. 중위소득 90% 이하 무료, 1인당 연 150만 원 한도","상시 · 돌봄콜 전화, 주민센터 · 돌봄콜 1660-2642","돌봄콜 1660-2642 전화신청 (신청인 : 본인, 가족, 이웃 …)","https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?bnefType=tot&svcSeq=2110167",""],
+  8:["돌봄","의료·요양 통합돌봄","방문진료, 요양, 돌봄, 주거를 묶어 연결","확인 필요 · 주민센터, 건강보험공단 지사 · 129","종결사유 사업참여 중단 의사 표시, 병원(시설) 입원(소), 전출, 사망","https://www.mohw.go.kr/menu.es?mid=a60200000000",""],
+  9:["돌봄","노인맞춤돌봄서비스","안부 확인, 외출 동행, 집안일 도움 등","상시 · 주민센터 방문, 복지로 · 129","신청자의 주민등록상 주소지의 읍･면･동 행정복지센터에 방문하여 신청","https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?bnefType=tot&svcSeq=757126",""],
+  10:["돌봄","노인장기요양보험","방문요양, 주야간보호, 요양원 등. 본인 부담은 집에서 15%, 시설 20%","상시 · 건강보험공단 방문, 온라인, 팩스, 우편 · 1577-1000","만 65세 이상 노인 또는 만 65세 미만자 중 치매ㆍ뇌혈관성 질환 등 노인성 질병 … 이 있는 자","https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?bnefType=tot&svcSeq=999256",""],
+  11:["돌봄","응급안전안심서비스","화재·움직임 감지기와 응급 호출 버튼 설치","상시 · 주민센터, 수행기관 · 129","주민등록상 거주지와 동거자 유무와 상관없이 실제로 혼자 살고 있는 만 65세 이상의 노인","https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?bnefType=tot&svcSeq=16171",""],
+  12:["돌봄","어르신 무료 급식·식사 배달","평일 점심 한 끼. 움직이기 어려우면 배달","상시 · 구청, 주민센터, 급식기관 방문 · 구별 연락처 표 참고","동구노인종합복지관 등 무료급식기관 30개소에서 대상자에게 중식 1식 제공","https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?bnefType=tot&svcSeq=1005978",""],
+  13:["돌봄","서구 천원국시","우리밀 국수 1,000원. 대상이 아니면 3,000원","평일 11~14시 (1호점은 12시 30분부터). 하루 100그릇 · 지점 방문 · 서구청 (번호 확인 필요)","판매가격 주대상 1,000원 그 외 3,000원","https://www.seogu.gwangju.kr/menu.es?mid=b20305000000",""],
+  14:["돌봄","광산구 천원한끼 식당","콩나물국밥 1,000원. 그 외 시민은 3,000원","평일 11~14시. 하루 100그릇 · 우산점, 도산점, 월곡점, 첨단점 방문 · 광산구청","65세 이상 고령자 및 장애인 등 돌봄취약계층은 1,000원","https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?bnefType=tot&svcSeq=2130717",""],
+  15:["건강","치매 검진","선별검사 무료. 정밀검사비 15만 원, 원인검사비 8~11만 원까지 지원","상시 · 보건소, 치매안심센터 방문 · 1899-9988, 구별 연락처 표","선별 검사 : 만 60세 이상 어르신","https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?bnefType=tot&svcSeq=2157716",""],
+  16:["건강","치매 치료비 지원","약값과 진료비 월 3만 원, 연 36만 원까지","상시 · 주소지 보건소, 치매안심센터 · 구별 연락처 표 참고","기준중위소득 120% 이하인 동구 주민(주민등록 기준)","https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?bnefType=tot&svcSeq=2170957",""],
+  17:["건강","독감 예방접종","무료 접종","2027년 4월 30일까지 · 보건소, 지정 병원 · 1339","65세~69세 사업기간 : 2026. 10. 15.(목)~2027. 4. 30.(금)","https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?bnefType=tot&svcSeq=749131",""],
+  18:["건강","폐렴구균 예방접종","무료 1회","상시 · 보건소, 지정 병원 · 1339","전국 65세 이상 폐렴구균 국가예방접종사업 위탁의료기관 및 보건소","https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?bnefType=tot&svcSeq=746536",""],
+  19:["건강","대상포진 예방접종","생백신 1회 무료 또는 사백신 일부 지원","구마다 다름. 백신이 떨어지면 끝남 · 구 보건소 · 동구 062-608-3362, 서구 062-350-4156, 북구 062-410-8035, 광산구 062-960-8749","주민등록을 두고 거주하는 사람으로서 …","https://www.law.go.kr/LSW/ordinInfoR.do?ordinSeq=2174331",""],
+  20:["건강","무릎 인공관절 수술비","한쪽 무릎 120만 원까지","상시. 예산이 떨어지면 일찍 끝날 수 있음 · 보건소 · 1661-6595","(지원제외) … 지원대상자 통보 전 발생한 검사비, 진료비 및 수술비","https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?bnefType=tot&svcSeq=701257",""],
+  21:["건강","눈 검진·백내장 등 수술비","정밀 눈 검진, 수술비 본인부담금","상시. 예산이 떨어지면 일찍 끝날 수 있음 · 보건소 · 02-718-1102","1안당 본인부담금 전액","https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?bnefType=tot&svcSeq=2156718",""],
+  22:["건강","틀니·임플란트 건강보험","틀니 7년에 1회, 임플란트 평생 2개. 틀니 본인 부담 30%, 임플란트 비율은 확인 필요","상시. 시술 전에 등록해야 함 · 치과에서 등록 · 1577-1000","","https://www.nhis.or.kr/static/html/wbma/c/wbmac0217.html",""],
+  23:["건강","보건소 방문 건강관리","간호사 등이 집에 와서 건강 상담","보건소마다 다름 · 주소지 보건소 · 129","주소지 보건소에 방문하여 신청","https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?bnefType=tot&svcSeq=999137",""],
+  24:["교통","어르신교통카드 (지하철 무료)","광주 지하철 무료. 버스비 환급까지 한 장으로 가능","상시 (2026년 12월 7일 새 카드 시작) · 광주·전남 하나은행 19개 지점 · 교통공사 062-604-8086","주민등록증의 주소가 전남광주통합특별시가 아닐 경우 '주민등록등본' 지참","https://www.grtc.co.kr/subway/contents/seniorCard",""],
+  25:["교통","버스비 환급 (광주 G-패스)","다음 달에 이용금액 50% 환급 (광주 5개 구 거주자. 옛 전남은 30%)","상시 · 모두의카드 누리집, 앱 · 062-120","(환급) 청년 30%, 성인 20%, 어르신 50%, 저소득 64%","https://www.gwangju.go.kr/traffic/contentsView.do?pageId=traffic61",""],
+  26:["교통","서구 천원택시 (병원 갈 때)","택시 이용권 월 2~4장. 본인 부담 1,000원","상시 · 주민센터 · 062-350-4953","택시 이용권 월 2매~4매/편도, 자부담 1천원 有","https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?bnefType=tot&svcSeq=2173718",""],
+  27:["교통","남구 천원택시 (병원 갈 때)","병원 갈 때 택시비. 한 달 2번(편도), 한 번에 광주 2만 원·화순전남대병원 3만 원까지. 본인 부담 1,000원","안내에 적혀 있지 않음 · 동 주민센터 방문 · 남구 통합돌봄과 062-607-4061","광주광역시 남구에 주민등록상 주소를 두고 실제 거주하는 65세 이상 노인 중 거동불편어르신","https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoReldBztpCd=02&wlfareInfoId=WLF00006639",""],
+  28:["교통","광산구 천원택시 (농촌 마을)","월 2장. 본인 부담 1,000원","확인 필요 · 주민센터 · 광산구청","임곡·삼도·본량·평동·동곡동 등 5개 동 36개 마을","https://www.bigtanews.co.kr/article/view/big202601120013","기사"],
+  29:["교통","기차 경로 할인","KTX·새마을·무궁화 30% 할인. KTX와 새마을은 토·일·공휴일 제외","상시 · 코레일 앱, 누리집, 역 창구 · 1588-7788","KTX (KTX-산천/청룡): 30% 할인(토, 일, 공휴일은 제외)","https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?bnefType=tot&svcSeq=2000946",""],
+  30:["일·여가","노인 일자리","유형마다 다름","2026년 11월 27일 ~ 12월 24일에 모집 · 주민센터, 시니어클럽, 노인복지관 · 1544-3388","11월 27일(금)부터 12월 24일(목)까지 2027년 참여자 모집","https://m.korea.kr/briefing/pressReleaseView.do?newsId=156790949",""],
+  31:["일·여가","빛고을노인건강타운","강좌, 운동, 식당 등. 회원증 발급비 5,000원","상시 · 남구 노대동 방문. 신분증, 사진, 현금 5,000원 · 062-603-8899","60세 이상 전남광주통합특별시 시민","https://www.bitown.or.kr/bitown/use/Integration/info.do",""],
+  32:["일·여가","효령노인복지타운","강좌, 운동 등. 회원증 발급비 5,000원","상시 · 북구, 직접 방문. 신분증, 사진, 현금 5,000원 · 062-603-9988","전남광주통합특별시에 주민등록을 둔 60세 이상인 자","https://www.hyotown.or.kr/web/use/Integration/regist.do",""],
+  33:["일·여가","노인복지관","강좌, 식당, 상담 등. 동구 카드 3,000원, 광산구 더불어락 평생회비 1만 원","상시 · 복지관 방문 · 구별 연락처 표 참고","광주광역시 거주자이며 만 60세 이상 어르신","https://www.buknobok.or.kr/page/about/guide",""],
+  34:["일·여가","광산구 체육센터 요금 감면","빛고을국민체육센터, 첨단다목적체육센터, 수완문화체육센터 이용료 감면","상시 · 체육센터 방문 · 062-960-9923","65세 이상인 자","https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?bnefType=tot&svcSeq=2000130",""],
+  35:["장수·효도·보훈","서구 효드림수당","효도하는 사람에게 두 달마다 5만 원","상시 · 주민센터 방문 · 062-360-7951","주민등록상 같은 주소에 2년 이상 거주한 가구","https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?bnefType=tot&svcSeq=1001568",""],
+  36:["장수·효도·보훈","남구 장수효도수당","반년마다 10만 원 (6월, 12월)","6월 초, 12월 초 · 주민센터 방문 · 062-607-3462","신청일 기준 5년 이상 계속하여 주민등록을 두고 실제 거주하는","https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?bnefType=tot&svcSeq=1006214",""],
+  37:["장수·효도·보훈","남구 장수축하금 (100세, 110세)","100세 100만 원, 110세 500만 원","상시 · 주민센터 방문 · 062-607-3462","신청일 기준 5년 이상 계속하여 남구에 주민등록을 두고 실제 거주하는","https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?bnefType=tot&svcSeq=1005003",""],
+  38:["장수·효도·보훈","북구 100세 축하 선물","50만 원 상당 물품 1회","연중 · 동 행정복지센터 방문. 대리인도 가능 · 북구 노인복지과 062-410-8401","전남광주통합특별시 북구에 1년이상 거주하고 있는 만 100세 도래 노인","https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoReldBztpCd=02&wlfareInfoId=WLF00005927",""],
+  39:["장수·효도·보훈","광산구 100세 축하 물품","50만 원 안에서 물품 1개 (안마기, 온수매트 중 고르기)","상시 · 동 행정복지센터 방문. 신청서, 신분증, 주민등록초본 · 광산구 고령사회정책과 062-960-4153","현재 광산구에 3년 이상 계속하여 주민등록을 두고 실제 거주하는 100세 이상 노인","https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoReldBztpCd=02&wlfareInfoId=WLF00005560",""],
+  40:["장수·효도·보훈","참전유공자 명예수당","65~79세 월 13만 원, 80세 이상 월 18만 원. 전상·공상군경 등은 월 8만 원","상시 · 주민센터 방문 · 시 민주보훈과 062-613-2072","주민등록을 두고 거주하는 65세 이상의 참전유공로자","https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?bnefType=tot&svcSeq=1001451",""],
+  41:["장수·효도·보훈","보훈 명예수당","월 8만 원","상시 · 주민센터 방문 · 시 민주보훈과 062-613-2072","국가보훈대상자 65세 이상(전남광주통합특별시 주민등록 둔자)","https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?bnefType=tot&svcSeq=1001709",""]
+}};
+})();
+
+const FOF = {2:'home',3:'home',10:'money',11:'money',12:'money',19:'job',20:'job',21:'job',22:'job',26:'job',29:'job'};
+const SHORT = {2:['버팀목 전세대출','key'],3:['전월세 계약 상담','chat'],10:['재무 상담','coin'],11:['자산 상담','chart'],12:['교통비 환급','bus'],19:['소득세 감면','percent'],20:['내일배움카드','card','훈련비 지원'],21:['취업지원제도','clip','상담·수당'],22:['자격증 강의','book','1,600개'],26:['면접 정장','suit','무료 대여'],29:['광산구 정장','suit','무료 대여']};
+function youth(a){
+  const u = {age:a.age, gu:a.gu, stage:String(a.stage ?? 3), job:a.job, company:a.company || 'unknown', income:a.income || '0-99999', rent:a.rent || 'unknown', house:a.house || 'no', med:'0-999'};
+  return TEAM.S.map(s => [s, TEAM.judge(s, u)]).filter(([, r]) => r.verdict !== 'no').map(([s, r]) => {
+    let {yes, ask, verdict} = r; const o = TEAM.stateOf(s, NOW), loan = s.id === 2 ? 1 : 0;
+    if (!a.house && yes.includes('무주택자입니다.')){ yes = yes.filter(t => t !== '무주택자입니다.'); ask = [...ask, '내 이름으로 된 집이 없나요?']; verdict = 'check'; } // 묻지 않은 것은 맞다고 하지 않음
+    return {id:'a' + s.id, f:FOF[s.id] || null, name:s.name, short:SHORT[s.id]?.[0] || s.name, icon:SHORT[s.id]?.[1] || 'closed', v:verdict, get:s.get, when:s.when, yes, ask, quote:s.quote || '', url:s.url, src:s.level || '', end:s.end === '2026-12-31' ? 1 : 0, open:o.open ? 1 : 0, tag:SHORT[s.id]?.[2] || '', loan, aside:loan, ...(s.id === 20 ? {fund:'5년간 300만 원'} : {})};
+  });
+}
+
+/* 가족·육아와 자영업. v 자리에 ask가 있으면 확인 필요 */
+const KIUM = 'https://www.광주아이키움.kr/main/contents/';
+const item = (id, f, name, short, icon, amt, get, when, yes, ask, url, x = {}) => ({id, f, name, short, icon, v:ask.length ? 'check' : 'ok', amt, get, when, yes, ask, quote:'', url, src:'', end:0, open:1, loan:0, ...x});
+const NTH = ['', '첫째', '둘째', '셋째 이상'];
+const months = ym => { const [y, m] = ym.split('-').map(Number); return (2026 - y) * 12 + 12 - m; }; // 2026년 12월까지 몇 개월
+function family(a){
+  const L = [], put = (...x) => L.push(item(x[0], 'family', ...x.slice(1))), gu = a.gu, long = a.lived === 'ge6';
+  if (a.kid){
+    const m = months(a.kid), first = a.nth === 1, who = NTH[a.nth];
+    if (m < 24) put('b1', '부모급여', '부모급여', 'coin', m < 12 ? '월 100만 원' : '월 50만 원', '0세 월 100만 원, 1세 월 50만 원. 어린이집을 다니면 차액', '주민센터, 복지로에서 신청', ['아이가 0~23개월에 들어갑니다.'], [], KIUM + 'childNewAdo25', {month:m < 12 ? 1000000 : 500000});
+    if (m < 108) put('b2', '아동수당', '아동수당', 'baby', '월 10만 5천 원', '광주 월 10만 5천 원', '주민센터, 온라인에서 신청', ['2026년 기준 9세 미만입니다.'], [], KIUM + 'infant2', {month:105000});
+    if (m < 24) put('b3', '첫만남이용권', '첫만남이용권', 'gift', first ? '200만 원' : '300만 원', `${who} ${first ? 200 : 300}만 원 바우처. 출생일부터 2년 안에 사용`, '동 행정복지센터, 복지로, 정부24에서 신청', [`출생신고한 ${who} 아이입니다.`], m < 12 ? [] : ['태어난 지 1년이 지났어요. 안내마다 1년, 2년으로 달라서 주민센터에 확인하세요.'], KIUM + 'childNewAdo22');
+    if (first ? m < 12 : m < 24) put('b4', '출생가정 축하 상생카드', '출생축하 카드', 'card', '50만 원', '상생카드 50만 원', first ? '첫째는 출생신고 때 동 행정복지센터에서 신청' : '둘째부터는 태어난 지 12개월 뒤 동 행정복지센터에서 신청', [first ? '2026년 이후에 태어난 첫째입니다.' : '2025년 이후에 태어난 둘째 이상입니다.', ...(long ? [`${gu}에 6개월 넘게 살았습니다.`] : [])], long ? [] : ['아이가 태어나기 3개월 전부터 부모 중 한 명이 광주에 살았나요?'], KIUM + 'childNewAdo33');
+    const cash = {'동구':['', '20만 원', '20만 원', '20만 원'], '서구':['', '', '', '20만 원'], '남구':['', '', '10만 원', '20만 원부터'], '북구':['', '', '10만 원', '20만 원'], '광산구':['', '', '20만 원', '45만 원부터']}[gu][a.nth];
+    if (cash && m < 12) put('b13', `${gu} 출생축하금`, '출생축하금', 'gift', cash, `${who} ${cash}`, '출생신고 때 동 행정복지센터에서 신청', [`${gu}에서 ${who} 아이에게 줍니다.`], ['출생신고 때 신청하는 지원입니다. 아직 받지 않았다면 지금도 되는지 물어보세요.'], KIUM + 'childnewado21');
+    const go = {'동구':[19, '무료', '062-670-0575', '18세까지'], '남구':[19, '무료', '062-670-0577', '18세까지'], '북구':[13, '1,000원에 이용', '062-251-4921', '12세까지'], '광산구':[13, '이용료 돌려줌', '062-942-9332', '12세까지']}[gu];
+    if (go && m < go[0] * 12) put('b5', '아동 병원동행', '병원 동행', 'hospital', go[1], gu === '북구' ? '병원에 함께 가 줌. 북구 이용료 1,000원' : gu === '광산구' ? '병원에 함께 가 줌. 이용료를 나중에 돌려줌' : `병원에 함께 가 줌. ${gu}는 무료`, `전화 신청 ${go[2]}`, [`${gu}에 살고, ${go[3]}에 들어갑니다.`], [], KIUM + 'infant40', gu === '광산구' ? {end:1} : {});
+    if (a.job === 'self' && a.staff === 'none' && m < 12) put('b6', '고용보험 미적용자 출산급여', '출산급여', 'receipt', '150만 원', '출산 시 150만 원', '출산일부터 1년 안에 고용24에서 신청', ['직원이 없는 1인 사장님입니다.', ...(a.ins === 'no' ? ['고용보험에 가입하지 않았습니다.'] : [])], a.ins === 'no' ? [] : ['고용보험에 가입하지 않았나요?'], 'https://m.work24.go.kr/cm/c/f/1100/selecSystInfo.do?systClId=SC00000250&systId=SI00000533');
+    if (gu === '북구' && m <= 24) put('b7', '아이맘 교통비 (택시 쿠폰)', '택시 쿠폰', 'taxi', '5만 원', '병원 갈 때 쓰는 택시 쿠폰 5만 원', '온라인, 방문 신청. 062-410-8028', [long ? '24개월 이하 아이가 있고, 북구에 6개월 넘게 살았습니다.' : '24개월 이하 아이가 있습니다.'], [...(long ? [] : ['부모 중 한 명이 북구에 6개월 넘게 살았나요?']), '안내가 2025년에 고친 것입니다. 지금도 하는지 전화로 확인하세요.'], KIUM + 'infant39');
+    if (m >= 3 && m < 156) put('b8', '아이돌봄서비스', '아이돌봄', 'stroller', '이용료 일부', '시간당 기본 12,790원. 중위소득 250% 이하는 소득에 따라 일부 지원', '주민센터에서 소득 판정 후 구별 기관. 대표번호 1577-2514', ['생후 3개월~12세 아이가 있습니다.'], ['돌볼 사람이 없는 가정인가요?', '가구 소득이 중위소득 250% 이하인가요?'], KIUM + 'infant15');
+    if (m <= 1) put('b14', '산모·신생아 건강관리', '산모·신생아 관리', 'care', '방문 10~25일', '건강관리사가 10~25일 방문. 지원금은 소득에 따라 다름', '보건소, 복지로, 정부24. 출산 후 30일 안에 신청하는 것이 안전', ['최근에 출산한 가정입니다.'], ['소득에 따라 지원금이 다릅니다.', '신청 기한이 안내마다 30일, 60일로 다릅니다. 보건소에 확인하세요.'], KIUM + 'childNewAdo10');
+  }
+  if (a.preg){
+    put('b15', '임신·출산 진료비', '임신·출산 진료비', 'health', '100만 원', '임신 1회 100만 원 바우처', '건강보험공단(1577-1000), 국민행복카드 카드사', ['임신 중입니다.'], [], KIUM + 'prgncyInftiy2');
+    if (gu === '서구' && a.weeks !== 'lt16') put('b16', '모아모아 행복보따리', '행복보따리', 'gift', '10만 원 상당', '출산용품 10만 원 상당', '행정복지센터, 서구보건소, 정부24. 062-350-4137', ['서구에 사는 16주 이상 임신부입니다.'], [], KIUM + 'prgncyInftiy28');
+    L.push(item('b17', 'family', '임신부 가사지원', '임신부 가사지원', 'closed', '최대 20만 원', '청소, 정리수납 비용 최대 20만 원', '2026년 하반기는 7/28~9/30. 내년 모집은 확인 필요', ['임신 중입니다.'], ['광주 5개 구에 3개월 넘게 살았나요?'], KIUM + 'prgncyInftiy25', {open:0}));
+  }
+  if (gu === '동구' && (a.preg || (a.kid && months(a.kid) <= 24))) put('b18', '맘택시', '맘택시', 'taxi', '월 최대 3만 원', '택시비 월 최대 3만 원', '보건소, 행정복지센터, 보조금24. 062-608-3332', [a.preg ? '동구에 사는 임신부입니다.' : '동구에 살고, 24개월 이하 아이가 있습니다.'], [], KIUM + 'prgncylnftiy13');
+  return L;
+}
+function shop(a){
+  if (a.job !== 'self') return [];
+  const L = [], put = (...x) => L.push(item(x[0], 'shop', ...x.slice(1))), solo = a.staff === 'none', BIZ = 'https://www.gjbizinfo.or.kr/online.do?pageId=www63';
+  if (a.sales !== 'over') put('b9', '소상공인 경영안정 바우처', '경영안정 바우처', 'card', '25만 원', '25만 원 바우처', '12월 31일 18시까지 소상공인24에서 신청', a.sales === 'under' ? ['2025년 매출이 1억 400만 원 미만입니다.'] : [], a.sales === 'under' ? [] : ['2025년 매출이 0원보다 많고 1억 400만 원 미만인가요?'], 'https://voucher.sbiz24.kr/', {end:1});
+  if (solo && a.ins !== 'no') put('b10', '1인 소상공인 사회보험료', '사회보험료', 'shield', '낸 보험료 일부', '낸 고용보험료 20%, 산재보험료 50% (최대 3년)', '12월 31일 17시까지 광주 기업지원시스템에서 신청', ['직원이 없는 1인 사장님입니다.', ...(a.ins === 'yes' ? ['고용보험이나 산재보험에 가입했습니다.'] : [])], a.ins === 'yes' ? [] : ['고용보험이나 산재보험에 가입했나요?'], BIZ, {end:1});
+  if (!solo) put('b19', '직원이 있는 소상공인 사회보험료', '사회보험료', 'shield', '사업주 부담분', '두루누리 지원을 뺀 사업주 부담분', '12월 31일 17시까지 광주 기업지원시스템에서 신청', ['직원이 있는 사장님입니다.'], ['직원이 10명보다 적나요?', '두루누리 지원을 받고 있나요?'], BIZ, {end:1});
+  if (a.ins !== 'no') put('b11', '자영업자 고용보험료 지원', '고용보험료', 'receipt', '50~80% 지원', '낸 보험료의 50~80% (최대 5년)', '예산이 떨어질 때까지 소상공인24에서 신청', ['자영업자입니다.'], ['자영업자 고용보험에 가입했나요?', '예산이 남았는지 확인하세요.'], 'https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117022');
+  if (a.gu === '광산구' && a.sales !== 'over') put('b20', '광산구 카드수수료 지원', '카드수수료', 'percent', '최대 30만 원', '카드매출의 0.4%, 최대 30만 원', '12월 31일까지 광산구청 방문, 이메일', ['광산구 사장님입니다.', ...(a.sales === 'under' ? ['2025년 매출이 2억 원 이하입니다.'] : [])], ['가게가 광산구에 있고, 빌려 쓰는 가게인가요?', ...(a.sales === 'under' ? [] : ['2025년 매출이 2억 원 이하인가요?'])], 'https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128272', {end:1});
+  put('b12', '소상공인 특례보증', '특례보증', 'key', '대출 보증', '최대 5천만 원 대출 보증, 1년간 이자 3~4% 지원', '예산이 떨어질 때까지. 보증드림 앱, 광주신용보증재단', ['자영업자입니다.'], ['신용점수(NICE)가 350점 이상인가요?', '예산이 남았는지 확인하세요.'], 'https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120715', {loan:1, aside:1});
+  return L;
+}
+
+/* 노인복지: 부모님(또는 60세 이상 본인) */
+const OGR = {'돌봄':'돌봄','건강':'건강','돈':'생활비','교통':'교통','일·여가':'일·여가','장수·효도·보훈':'보훈'};
+const OSH = {1:['기초연금','coin'],2:['휴대폰 요금 감면','mobile'],3:['건강보험료 지원','shield'],4:['난방연료 바우처','flame'],5:['긴급자금 대출','key'],6:['주택연금','home'],7:['통합돌봄','care'],8:['의료·요양 돌봄','hospital'],9:['맞춤돌봄','users'],10:['장기요양보험','shield'],11:['응급안전안심','bell'],12:['무료 급식','bowl'],13:['서구 천원국시','bowl'],14:['천원한끼','bowl','1,000원'],15:['치매 검진','clip','무료'],16:['치매 치료비','receipt'],17:['독감 접종','syringe','무료'],18:['폐렴구균 접종','syringe'],19:['대상포진 접종','syringe'],20:['무릎 수술비','health'],21:['눈 검진·수술비','eye'],22:['틀니·임플란트','tooth','건강보험'],23:['방문 건강관리','home'],24:['지하철','train','무료'],25:['버스비 환급','bus'],26:['천원택시','taxi'],27:['천원택시','taxi'],28:['천원택시','taxi'],29:['기차','train','30% 할인'],30:['노인 일자리','job'],31:['빛고을건강타운','users'],32:['효령복지타운','users'],33:['노인복지관','chat'],34:['체육센터 할인','gym'],35:['효드림수당','gift'],36:['장수효도수당','gift'],37:['장수축하금','gift'],38:['100세 선물','gift'],39:['100세 축하 물품','gift'],40:['참전 명예수당','shield'],41:['보훈 명예수당','shield']};
+const OPAY = {12:'무료',15:'무료',17:'무료',18:'무료',24:'무료',10:'건강보험',22:'건강보험'};
+const AREA = {13:'서구', 14:'광산구', 34:'광산구'}; // 그 구에 있는 시설. 다른 구에 살면 뒤로
+function old(p){ // p: age 만 나이, gu, moved 전입했는지, home alone/couple/child/three, who
+  const order = Object.values(OGR), born = 2026 - p.age;
+  return Object.keys(OSH).map(Number).map(id => {
+    const c = OLD.rows[id], s = OSH[id], wait = OLD.V[id].wait;
+    const r = OLD.judge(id, {born, gu:p.gu, movedOn:p.moved ? '1900-01-01' : null, home:p.home, pension:null, low:null, ltc:null, dementia:null, vet:null}, TODAY);
+    if (r.verdict === '대상 아님') return null;
+    const yes = wait ? r.yes.filter(t => !t.includes('년 이상 살았습니다')) : r.yes, ask = wait ? [...r.ask, `${p.gu}에 ${wait}년 넘게 살았나요?`] : r.ask, loan = id === 5 ? 1 : 0;
+    return {id:p.key + id, f:'senior', g:OGR[c[0]], near:AREA[id] && AREA[id] !== p.gu ? 1 : 0, who:p.who, name:c[1], short:s[0], icon:s[1], v:ask.length ? 'check' : 'ok', tag:s[2] || '', pay:OPAY[id] || '', get:c[2], when:c[3], yes, ask, quote:c[4], url:c[5], src:c[6], end:0, open:r.closed ? 0 : 1, loan, aside:loan};
+  }).filter(Boolean).sort((a, b) => a.near - b.near || order.indexOf(a.g) - order.indexOf(b.g));
+}
+
+/* 고른 답 → 지원 목록과 메인화면에 넘길 정보.
+   a: age, gu, job(work/seek/self/student), sit[이사 move, 아이 kid, 임신 preg, 부모님 parent], 그리고 고른 것만 더 물은 답 */
+function result(a){
+  const has = k => a.sit.includes(k), moving = has('move'), stage = moving ? a.stage : undefined;
+  const q = {age:a.age, gu:a.gu, job:a.job, stage, ...(a.job === 'work' ? {company:a.company, income:a.income} : {}), ...(a.job === 'self' ? {staff:a.staff, sales:a.sales, ins:a.ins} : {}),
+    ...(moving ? {rent:a.rent, house:a.house} : {}), ...(has('kid') ? {kid:a.kid, nth:a.nth, lived:stage === 0 || stage === 1 ? 'lt6' : a.lived} : {}), ...(has('preg') ? {preg:1, weeks:a.weeks} : {})};
+  const items = [...family(q), ...shop(q), ...youth(q)], user = {age:a.age, job:a.job, ...(moving ? {stage} : {})};
+  if (has('kid')) user.kids = 1;
+  if (has('preg')) user.pregnant = true;
+  if (has('parent')){
+    const who = a.who === '두 분' ? '부모님' : a.who, same = a.pHome === 'me';
+    user.parent = a.pAge; user.who = who;
+    items.push(...old({key:'c', age:a.pAge, gu:same ? a.gu : a.pGu, moved:same ? stage !== 0 : true, home:same ? (has('kid') ? 'three' : 'child') : a.pHome, who}));
+  }
+  if (a.age >= 60 && !has('parent')) items.push(...old({key:'d', age:a.age, gu:a.gu, moved:stage !== 0, home:undefined, who:''}));
+  return {items, user, staged:moving};
+}
+
+/* ───────── 1. 자료: 문화 행사와 이사 할 일 ───────── */
+const DATA = {"todos":[["저녁에 한 번 더 가서 소리를 들어 보기","창문 주변과 벽 모서리에 곰팡이 흔적이 있는지 보기","밤에 집까지 걸어 보고 현관 잠금 확인하기","계약서에서 수리 책임과 특약 확인하기"],["전입신고 하고 확정일자 받기","짐을 넣기 전에 방 사진 찍어 두기","고장 난 곳은 집주인에게 문자로 남기기"],["교통비 환급을 받을 카드 등록하기","관리비와 월세 내는 날 정리하기"],["회사에 다니면 소득세 감면을 신청했는지 확인하기","올해 마감된 지원은 다음 모집 시기를 달력에 적기"]],"E":[{"id":"e1","f":"culture","name":"ACC 미래상 2026: 김영은 전시","short":"ACC 미래상 2026: 김영은 전시","icon":"frame","v":"","get":"ACC 복합 1관 · 무료","when":"2월 14일까지, 월요일 휴관","yes":[],"ask":[],"quote":"","url":"https://www.mcst.go.kr/site/s_culture/culture/cultureView.jsp?pSeq=73944","src":"","end":0,"open":1,"loan":0},{"id":"e2","f":"culture","name":"인상파, 찬란한 순간들","short":"인상파, 찬란한 순간들","icon":"frame","v":"","get":"ACC 복합 6관 · 성인 13,000원","when":"2월 21일까지, 월요일 휴관","yes":[],"ask":[],"quote":"","url":"https://www.mcst.go.kr/site/s_culture/culture/cultureView.jsp?pSeq=73417","src":"","end":0,"open":1,"loan":0},{"id":"e3","f":"culture","name":"2026 국제 하이퍼리얼리즘","short":"2026 국제 하이퍼리얼리즘","icon":"frame","v":"","get":"광주시립미술관 본관 · 요금 확인 필요","when":"2월 14일까지","yes":[],"ask":[],"quote":"","url":"https://artmuse.gwangju.go.kr","src":"","end":0,"open":1,"loan":0},{"id":"e4","f":"culture","name":"제26회 하정웅청년작가초대전","short":"제26회 하정웅청년작가초대전","icon":"frame","v":"","get":"하정웅미술관 · 요금 확인 필요","when":"2월 28일까지","yes":[],"ask":[],"quote":"","url":"https://artmuse.gwangju.go.kr","src":"","end":0,"open":1,"loan":0},{"id":"e5","f":"culture","name":"비바 앙상블 정기연주회","short":"비바 앙상블 정기연주회","icon":"music","v":"","get":"광주예술의전당 소극장 · 요금 확인 필요","when":"1월 14일","yes":[],"ask":[],"quote":"","url":"https://gjart.gwangju.go.kr","src":"","end":0,"open":1,"loan":0},{"id":"e6","f":"culture","name":"시립교향악단 신년음악회","short":"시립교향악단 신년음악회","icon":"music","v":"","get":"광주예술의전당 대극장 · 요금 확인 필요","when":"1월 15일","yes":[],"ask":[],"quote":"","url":"https://gjart.gwangju.go.kr","src":"","end":0,"open":1,"loan":0},{"id":"e7","f":"culture","name":"지브리&디즈니 영화음악 FESTA","short":"지브리&디즈니 영화음악 FESTA","icon":"music","v":"","get":"광주예술의전당 대극장 · 요금 확인 필요","when":"1월 17일","yes":[],"ask":[],"quote":"","url":"https://gjart.gwangju.go.kr","src":"","end":0,"open":1,"loan":0},{"id":"e8","f":"culture","name":"2027 ACC 신년음악회","short":"2027 ACC 신년음악회","icon":"music","v":"","get":"장소와 요금 확인 필요","when":"1월 17일","yes":[],"ask":[],"quote":"","url":"https://dmgj.kr","src":"","end":0,"open":1,"loan":0}]};
+
+/* ───────── 2. 분야: 이름, 아이콘, 색(색상 각도) ───────── */
+const FIELD = {
+  home:   {name:'주거',      icon:'home',  color:'#3458b8',              tint:'#e6ecfb'},
+  money:  {name:'금융·혜택', icon:'money', hue:190, ch:.083},
+  job:    {name:'일자리',    icon:'job',   hue:300, ch:.14},
+  culture:{name:'문화',      icon:'ticket',hue:355, ch:.14},
+  family: {name:'가족·육아', icon:'baby',  hue:42, li:.54, ch:.15},
+  shop:   {name:'자영업',    icon:'store', hue:68, li:.53, ch:.115},
+  move:   {name:'교통',      icon:'train',   hue:140},
+  senior: {name:'노인복지',  icon:'senior',hue:20, li:.5, ch:.145},
+};
+for (const f of Object.values(FIELD)){
+  f.color ||= `oklch(${f.li || .48} ${f.ch || .115} ${f.hue})`;
+  f.tint  ||= `oklch(.945 .025 ${f.hue})`;
+}
+
+const STAGES = ['이사 전','이사 직후','첫 달','3개월 안'];
+const kin = u => u.who || '부모님', // 모시는 분을 부르는 말
+  josa = (w, a, b) => w + ((w.charCodeAt(w.length - 1) - 0xAC00) % 28 ? a : b); // 받침이 있으면 a, 없으면 b
+
+/* ───────── 3-1. 큰 타일을 자동으로 정하는 규칙 ─────────
+   위에서부터 보고, 처음 맞는 줄의 분야가 큰 타일이 됩니다. 순서를 바꾸면 결과도 바뀝니다.
+   보여줄 할 일도 지원도 없는 분야는 건너뜁니다.
+   user: age 나이, stage 이사 단계(0~3, 이사와 상관없으면 없음), job work/seek/student/self, kids 아이 수, pregnant 임신, parent 모시는 부모님 나이, who 부르는 말(어머니 등) */
+const RULES = [
+  {f:'home',   if:u => u.stage === 0 || u.stage === 1, todo:true},
+  {f:'family', if:u => u.pregnant,                     why:'임신 중이라서'},
+  {f:'family', if:u => u.kids > 0,                     why:'아이를 키워서'},
+  {f:'senior', if:u => u.parent >= 65,                 why:u => `${josa(kin(u), '을', '를')} 모셔서`},
+  {f:'senior', if:u => u.age >= 65,                    why:'65세가 넘어서'},
+  {f:'job',    if:u => u.job === 'seek',               why:'일을 찾고 있어서'},
+  {f:'money',  if:u => u.stage === 2,                  todo:true},
+  {f:'job',    if:u => u.stage === 3,                  todo:true},
+  {f:'shop',   if:u => u.job === 'self',               why:'자영업을 해서'},
+];
+// 이사 단계의 할 일. 회사원에게만 맞는 일은 다른 사람에게 빼고 보여줌
+const stageTodos = u => u.stage === undefined ? [] : DATA.todos[u.stage].filter(t => u.job === 'work' || !t.startsWith('회사에 다니면'));
+// count(분야) = 지금 살펴볼 지원 수
+function pickMain(u, count){
+  for (const r of RULES){
+    if (!r.if(u)) continue;
+    const todo = r.todo ? stageTodos(u) : [];
+    if (todo.length || count(r.f)) return {f:r.f, why:r.todo ? `지금 할 일 · ${STAGES[u.stage]}` : typeof r.why === 'function' ? r.why(u) : r.why, todo};
+  }
+  const f = Object.keys(FIELD).filter(k => k !== 'culture').sort((a, b) => count(b) - count(a))[0];
+  return count(f) ? {f, why:'살펴볼 지원이 가장 많아서', todo:[]} : {f:'culture', why:'쉬는 날 가 볼 곳', todo:[]};
+}
+
+/* ───────── 4. 아이콘 ───────── */
+const I = {
+  home:'M4 10.5 12 4l8 6.5V20H4zM9.5 20v-5.5h5V20', money:'M3 6.5h18v11H3zM6.5 12h.01M17.5 12h.01M12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z',
+  job:'M3.5 8h17v11.5h-17zM9 8V5h6v3M3.5 13h17', ticket:'M3 7h18v3.4a1.6 1.6 0 0 0 0 3.2V17H3v-3.4a1.6 1.6 0 0 0 0-3.2zM14.5 7v1.5M14.5 11.2v1.6M14.5 15.5V17',
+  baby:'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM9 11.5h.01M15 11.5h.01M9.3 15c.8.8 1.7 1.1 2.7 1.1s1.9-.3 2.7-1.1M12 4c-.5 1.5.3 2.7 1.9 2.7',
+  store:'M4.8 4.5h14.4L21 10c0 1.5-1.3 2.5-2.9 2.5S15 11.500 15 10c0 1.500-1.400 2.500-3 2.500S9 11.500 9 10c0 1.500-1.500 2.500-3.100 2.500S3 11.500 3 10zM5 12.500V20h14v-7.500M10 20v-4h4v4',
+  care:'M12 20s-7.800-4.700-7.800-10.200A4.300 4.300 0 0 1 12 7.200a4.300 4.300 0 0 1 7.800 2.600C19.800 15.300 12 20 12 20z', health:'M9.300 4h5.400v5.300H20v5.400h-5.300V20H9.300v-5.300H4V9.300h5.300z',
+  bus:'M4.500 4h15v13h-15zM4.500 11h15M7.500 17v2.500M16.500 17v2.500M8 14h.01M16 14h.01', users:'M9 5a3.200 3.200 0 1 0 0 6.400A3.200 3.200 0 0 0 9 5zM2.800 19c0-3.200 2.800-5.200 6.200-5.200s6.200 2 6.200 5.200M16.300 6a2.700 2.700 0 1 1 0 5.400M17.800 14.100c2 .5 3.400 2 3.400 4.400',
+  senior:'M10 3.500a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM10 9v5.500L7.500 20.500M10 14.500l2.500 6M10 10.500l4 2.300M14.500 12.800H17v7.700', key:'M8 11.500a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM10.900 12.700 19.500 4M16 7.500l2.700 2.700',
+  chat:'M4 5h16v11h-9.500L6.500 20v-4H4zM8 9.200h8M8 12.200h5', chart:'M4 4v16h16M8.500 16v-4M13 16V8M17.500 16v-6', percent:'M7.500 5a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5zM16.500 14a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5zM18.500 5.500l-13 13',
+  card:'M3 5.500h18v13H3zM3 10h18M7 14.800h4', coin:'M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17zM8 9l2 6 2-6 2 6 2-6M7 11.800h10', closed:'M4 5.500h16V20H4zM4 10h16M8 3.500v4M16 3.500v4M10 13l4 4M14 13l-4 4',
+  gift:'M3.500 8.500h17V13h-17zM5 13h14v7H5zM12 8.500V20M12 8.500C10 3.500 5.800 4.300 6.600 7c.4 1.300 2.800 1.500 5.400 1.500zM12 8.500c2-5 6.200-4.200 5.400-1.500-.4 1.300-2.800 1.500-5.400 1.500z', taxi:'M4 17v-4.500L6 7h12l2 5.500V17zM4 12.500h16M7 17v2.200M17 17v2.200M10 7V4.500h4V7',
+  hospital:'M5 4h14v16H5zM12 7v5M9.500 9.500h5M10 20v-4h4v4', stroller:'M3.500 5H6l2.200 9H16a4 4 0 0 0 4-4 5.500 5.500 0 0 0-5.500-5.500V10H7.200M9.500 17a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3zM16 17a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3z',
+  receipt:'M6 3.500h12v17l-2-1.500-2 1.500-2-1.500-2 1.500-2-1.500-2 1.500zM9 8.500h6M9 12.500h6', shield:'M12 3.500l7.500 3V12c0 4.500-3.200 7.300-7.500 8.500C7.700 19.300 4.500 16.500 4.500 12V6.500zM9 12l2.200 2.200 4-4.200', mobile:'M7 3h10v18H7zM11 18h2',
+  flame:'M12 3.500c.5 3.500 5.500 5 5.500 10a5.500 5.500 0 0 1-11 0c0-2 1-3.300 2-4.300.3 1.500 1 2.200 1.800 2.300-.3-3.200.2-6 1.700-8z', bell:'M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 2h-15zM10.300 21h3.400', bowl:'M3.500 11.500h17a8.500 8.500 0 0 1-17 0zM8.500 20h7M9.500 8c0-1.500 1-1.700 1-3.200M14 8c0-1.500 1-1.700 1-3.200',
+  clip:'M5 5h14v15.500H5zM9 3.500h6v3H9zM9 13l2.200 2.200L15.200 11', syringe:'M17 3l4 4M19 5l-2.500 2.500M13.500 4.500l6 6M15 6 6.500 14.500v3h3L18 9M6.500 17.500 3 21M10 11l2 2', eye:'M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
+  tooth:'M7.500 4C5 4 4 6 4.300 8.500c.3 2.300 1.200 3.500 1.500 6C6 17 6.300 20 8 20s1.500-5.500 4-5.500 2.300 5.500 4 5.500 2-3 2.200-5.500c.3-2.500 1.200-3.700 1.500-6C20 6 19 4 16.500 4c-2 0-2.700 1-4.500 1S9.500 4 7.500 4z', train:'M5 3.500h14V17H5zM5 10.500h14M8.500 14h.01M15.500 14h.01M8 17l-2 3.500M16 17l2 3.500',
+  gym:'M4 9.500v5M7 7v10M17 7v10M20 9.500v5M7 12h10', frame:'M4 4.500h16v15H4zM4 16l4.500-4.500 3.500 3.500 3-3 5 5M15 8.500h.01', music:'M7 15.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5zM17 13.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5zM9.500 18V6l10-2v12',
+  book:'M4 5.5c3-1 5.5-.5 8 1 2.500-1.500 5-2 8-1V19c-3-1-5.500-.5-8 1-2.500-1.500-5-2-8-1zM12 6.500V20', suit:'M8.500 3.500 4 6v14.500h16V6l-4.500-2.500L12 9.500zM12 9.500v11M8.500 3.500h7M15 14.500h2',
+  talk:'M12 4.500c-4.700 0-8.500 3-8.500 6.800 0 2.200 1.300 4.100 3.300 5.400l-.6 3.300 3.700-2.100c.7.100 1.400.200 2.100.200 4.700 0 8.500-3 8.500-6.800S16.700 4.500 12 4.500zM8.300 11.300h.01M12 11.300h.01M15.700 11.300h.01',
+  down:'M6 9.500l6 6 6-6', next:'M9.500 5.500 16 12l-6.500 6.500', back:'M14.500 5.500 8 12l6.500 6.500', tune:'M4 7.500h9M17 7.500h3M4 16.500h3M11 16.500h9M15 5.500v4M9 14.500v4',
+};
+const icon = (n, cls = '') => `<svg viewBox="0 0 24 24" aria-hidden="true" class="${cls}"><path d="${I[n]}"/></svg>`;
+const VTXT = {ok:'맞아 보여요', check:'확인 필요'};
+const VLONG = {ok:'조건이 맞아 보여요', check:'확인이 필요해요'};
+
+/* ───────── 4-1. 채팅앱 주소 (홍경석의 "광주 청년 정책 찾기"). 고른 조건은 넘기지 않음 ───────── */
+const CHAT = 'https://llm04p2team02-hong-eight.vercel.app/';
+
+/* ───────── 5. 상태 ───────── */
+const $ = q => document.querySelector(q);
+const S = {p:0, st:0, open:null, peek:false, route:[], done:{}, got:{}}; // got 받았다고 체크한 지원 // open 펼친 묶음, peek 큰 타일이 상세를 보이는 중
+const person = () => ME; // 조건 고르기에서 고른 답으로 만든 결과 (아래 apply)
+const st = () => person().staged ? S.st : 0;
+const all = () => person().items;
+const now = () => all().filter(x => x.open && !x.aside);
+const byOk = (a, b) => (a.v === 'ok' ? 0 : 1) - (b.v === 'ok' ? 0 : 1);
+const inField = f => f === 'culture' ? DATA.E : now().filter(x => x.f === f).sort(byOk);
+const find = id => [...all(), ...DATA.E].find(x => x.id === id);
+const user = () => ({...person().user, ...(person().staged ? {stage:S.st} : {})});
+const mainNow = () => pickMain(user(), f => now().filter(x => x.f === f).length);
+const large = () => user().age >= 65;
+const todos = () => stageTodos(user());
+const doneKey = i => `${st()}-${i}`;
+const isGot = x => !!S.got[`${S.p}-${x.id}`];
+
+/* ───────── 6. 타일 배치: 이 함수가 "무엇을 크게 보일지"를 정함 ─────────
+   1) 고른 상황에서 가장 급한 분야 1개 → 큰 타일
+   2) 지원이 있는 나머지 분야 → 아이콘 묶음 (건수가 많은 순서)
+   3) 지원이 없는 분야와 올해 마감 → "다른 분야" 묶음 하나 */
+function plan(){
+  const main = mainNow().f, cols = large() || grid.clientWidth < 310 ? 4 : 6; // 글자가 큰 화면과 아주 좁은 화면은 4칸
+  const packs = [...new Set(now().map(x => x.f))].filter(f => f !== main)
+    .sort((a, b) => inField(b).length - inField(a).length).map(f => ({k:'pack', key:f, f}));
+  const due = now().some(x => x.end) ? {k:'due', key:'due'} : null;
+  const todo = todos().length && !mainNow().todo.length ? {k:'todo', key:'todo'} : null; // 큰 타일이 다른 분야면 이사 할 일은 따로
+  const T = [], put = (t, c, r, w, h) => T.push({...t, c, r, w, h});
+  let r;
+  if (cols === 6){
+    const M = [due, todo, ...packs, {k:'rest', key:'rest'}].filter(Boolean), a = M.shift(), b = M.shift();
+    put({k:'big', key:main, f:main}, 1, 1, 4, 4);
+    put(a, 5, 1, 2, b ? 2 : 4); if (b) put(b, 5, 3, 2, 2);
+    r = 5;
+    const W = [{k:'sum', key:'sum'}, main !== 'culture' && {k:'live', key:'culture', f:'culture'}].filter(Boolean);
+    W.forEach((w, i) => { const m = M.shift(); if (!m) put(w, 1, r, 6, 2); else if (i % 2){ put(w, 1, r, 4, 2); put(m, 5, r, 2, 2); } else { put(m, 1, r, 2, 2); put(w, 3, r, 4, 2); } r += 2; });
+    while (M.length){ const row = M.splice(0, 3), w = 6 / row.length; row.forEach((m, i) => put(m, 1 + i * w, r, w, 2)); r += 2; }
+  } else {
+    put({k:'big', key:main, f:main}, 1, 1, 4, 3);
+    r = 4;
+    const M = [due, todo, ...packs, {k:'sum', key:'sum', sq:1}, {k:'rest', key:'rest'}].filter(Boolean);
+    while (M.length){ const row = M.splice(0, 2), w = 4 / row.length; row.forEach((m, i) => put(m, 1 + i * w, r, w, 2)); r += 2; }
+    if (!large() && main !== 'culture'){ put({k:'live', key:'culture', f:'culture'}, 1, r, 4, 2); r += 2; }
+  }
+  return {cols, T, rows:r - 1};
+}
+
+/* ───────── 6-1. 큰 타일에 보여줄 핵심 ─────────
+   분야마다 두 가지만 보여줌. label 작은 글, value 큰 글, split 분류별 건수, on 한 것 표시, say 몇 개 했는지
+   · 할 일이 있는 분야(주거 등): 지금 할 일 + 몇 개 했는지
+   · 가족·육아: 매달 받는 수당의 합(조건이 맞아 보이는 것만) + 몇 건 받았는지
+   · 일자리: 훈련비 + 몇 건 받았는지
+   · 노인복지: 무료 / 건강보험 건수
+   · 나머지: 지원 건수 + 몇 건 받았는지 */
+const won = n => { const m = Math.floor(n / 10000), r = n % 10000; return [m && `${m}만`, r && (r % 1000 ? r.toLocaleString() : `${r / 1000}천`)].filter(Boolean).join(' ') + ' 원'; };
+const BRIEF = {
+  family: L => { const m = L.filter(x => x.v === 'ok').reduce((a, x) => a + (x.month || 0), 0); return m && {label:'받을 수 있는 수당', value:`월 최대 ${won(m)}`}; },
+  job:    L => { const x = L.find(x => x.fund && x.v === 'ok'); return x && {label:'받을 수 있는 훈련비', value:x.fund}; },
+  senior: L => { const split = ['무료','건강보험'].map(k => [k, L.filter(x => x.pay === k)]).filter(([, a]) => a.length);
+    return split.length && {label:user().parent ? `${josa(kin(user()), '이', '가')} 받을 수 있는 지원` : '받을 수 있는 지원', split}; },
+};
+function brief(){
+  const {f, todo, why} = mainNow(), L = inField(f);
+  if (todo.length){
+    const on = todo.map((_, i) => !!S.done[doneKey(i)]), left = on.indexOf(false);
+    return {label:'지금 할 일', value:left < 0 ? '이번 단계 할 일을 모두 마쳤어요' : todo[left], on, say:`${todo.length}개 중 ${on.filter(Boolean).length}개 했어요`};
+  }
+  if (f === 'culture') return {label:why, value:`볼 수 있는 행사 ${L.length}개`};
+  const b = BRIEF[f]?.(L) || {label:why, value:`살펴볼 지원 ${L.length}건`};
+  if (b.split) return b;
+  const on = L.map(isGot).sort((a, b) => b - a);
+  return {...b, on, say:`${L.length}건 중 ${on.filter(Boolean).length}건 받았어요`};
+}
+
+/* ───────── 7. 타일 속 내용 ───────── */
+const minis = (list, wide) => {
+  const show = list.length > 4 ? list.slice(0, 3) : list;
+  return `<span class="minis ${list.length === 1 ? 'one' : wide ? 'four' : ''}">${show.map(i => `<i>${icon(i)}</i>`).join('')}${list.length > 4 ? `<i>+${list.length - 3}</i>` : ''}</span>`;
+};
+const closed = () => all().filter(x => !x.open);
+function kidsOf(key){
+  if (key !== 'rest') return inField(key).map(x => ({id:x.id, icon:x.icon, name:x.short, sub:VTXT[x.v], c:FIELD[x.f].color}));
+  const k = ['home','job','family','senior','move'].filter(f => f !== mainNow().f && !inField(f).length ).map(f => ({field:f, icon:FIELD[f].icon, name:FIELD[f].name, sub:f === 'move' ? '준비 중' : '맞는 지원 없음', off:1}));
+  if (closed().length) k.push({field:'closed', icon:'closed', name:'올해 마감', sub:`${closed().length}건`, off:1});
+  return k;
+}
+function face(t){
+  const n = t.f ? inField(t.f).length : 0;
+  if (t.k === 'big'){
+    const f = FIELD[t.f], td = mainNow().todo, b = brief();
+    if (!S.peek) return {cls:'big', c:f.color, html:`<span><span class="why">${b.label}</span>${b.split ? `<ul class="split">${b.split.map(([k, a]) => `<li><span>${k}</span><span>${a.length}건</span></li>`).join('')}</ul>` : `<span class="do">${b.value}</span>`}${b.on ? `<span class="pips">${b.on.map(v => `<i class="${v ? 'on' : ''}"></i>`).join('')}</span><span class="cnt">${b.say}</span>` : ''}</span><span class="lab"><span class="who">${icon(f.icon, 'f')}${f.name}</span><span class="more">${icon('next')}</span></span><span class="sr">누르면 상세 내용이 보여요</span>`};
+    const [head, mid] = td.length ? [`${STAGES[st()]} 할 일`, `<ul class="list">${td.map((x, i) => `<li class="${S.done[doneKey(i)] ? 'on' : ''}">${x}</li>`).join('')}</ul>`]
+      : b.split ? [b.label, `<span class="names">${b.split.map(([k, a]) => `<b>${k} ${a.length}건</b><span>${a.map(x => `<i>${x.short}</i>`).join(', ')}</span>`).join('')}</span>`]
+      : [mainNow().why, `<ul class="rows">${inField(t.f).slice(0, large() ? 3 : 4).map(x => `<li><b>${x.short}</b><span>${isGot(x) ? '받았어요' : x.amt || x.tag || VTXT[x.v] || ''}</span></li>`).join('')}</ul>`];
+    return {cls:'big flip', c:f.color, html:`<span><span class="why">${head}</span>${mid}</span><span class="lab"><span>${f.name}</span><span class="more">${td.length ? '' : t.f === 'culture' ? `${n}개 ` : `${n}건 `}모두 보기${icon('next')}</span></span>`};
+  }
+  if (t.k === 'pack'){
+    const L = inField(t.f), one = L.length === 1;
+    return {cls:'pack', c:FIELD[t.f].color, pack:!one, html:`${minis(L.map(x => x.icon))}<span class="lab"><span>${one ? L[0].short : FIELD[t.f].name}</span>${one ? '' : `<span class="n">${n}${icon('down')}</span>`}</span>`};
+  }
+  if (t.k === 'rest'){
+    const k = kidsOf('rest');
+    return {cls:'pack dim', pack:true, html:`${minis(k.map(x => x.icon), t.w > 3)}<span class="lab"><span>다른 분야</span><span class="n">${icon('down')}</span></span>`};
+  }
+  if (t.k === 'todo') return {cls:'due plan', html:`<span class="m">${STAGES[st()]}</span><span class="d">${todos().filter((_, i) => !S.done[doneKey(i)]).length}</span><span class="lab">남은 할 일</span>`};
+  if (t.k === 'due') return {cls:'due', html:`<span class="m">12월</span><span class="d">31</span><span class="lab">끝나는 지원 ${now().filter(x => x.end).length}건</span>`};
+  if (t.k === 'sum'){
+    const L = now(), ok = L.filter(x => x.v === 'ok').length;
+    return {cls:'sum' + (t.sq ? ' sq' : ''), html:`<span class="in"><span class="num">${L.length}</span><span class="txt" style="display:block">맞아 보여요 <b>${ok}건</b><br>확인 필요 <b>${L.length - ok}건</b></span></span><span class="lab">살펴볼 지원 모두</span>`};
+  }
+  const e = DATA.E[0];
+  return {cls:'live', c:FIELD.culture.color, html:`<span class="in">${icon('ticket')}<span><span class="t">${e.name}</span><span class="s">무료 · 2월 14일까지</span></span></span><span class="lab"><span>문화</span><span>행사 ${DATA.E.length}개</span></span>`};
+}
+
+/* ───────── 8. 메인화면 그리기 ───────── */
+const grid = $('#grid');
+function drawHome(){
+  if (!ME) return;
+  const p = person();
+  $('#phone').style.setProperty('--z', large() ? ($('#phone').clientWidth < 380 ? 1.05 : 1.2) : 1); // 작은 휴대폰에서는 덜 키움
+  $('#tags').textContent = [...p.tags, p.staged ? STAGES[S.st] : ''].filter(Boolean).join(' · ');
+  if (!S.peek) $('#say').textContent = '';
+  const P = plan(), keep = new Set(P.T.map(t => t.key));
+  if (S.open && !P.T.some(t => t.key === S.open)) S.open = null;
+  grid.querySelectorAll('.panel').forEach(x => x.remove());
+  grid.querySelectorAll('.tile').forEach(x => keep.has(x.dataset.key) || x.remove());
+  grid.classList.toggle('opened', !!S.open);
+
+  P.T.forEach((t, i) => {
+    let b = grid.querySelector(`[data-key="${t.key}"]`);
+    if (!b){ b = document.createElement('button'); b.type = 'button'; b.dataset.key = t.key; }
+    if (grid.children[i] !== b) (grid.moveBefore && b.parentNode ? grid.moveBefore(b, grid.children[i] || null) : grid.insertBefore(b, grid.children[i] || null));
+    const f = face(t);
+    b.className = 'tile ' + f.cls; b.dataset.k = t.k;
+    b.style.setProperty('--c', f.c || '');
+    if (b._html !== f.html) b.innerHTML = b._html = f.html;
+    if (f.pack) b.setAttribute('aria-expanded', S.open === t.key); else b.removeAttribute('aria-expanded');
+  });
+
+  const W = grid.clientWidth, g = 6, u = (W - g * (P.cols - 1)) / P.cols, fit = ($('#home').clientHeight - 150) / P.rows - g,
+    h = P.cols === 6 ? Math.max(u, 54, Math.min(u * 1.16, fit)) : Math.max(u * .9, 67); // 화면이 길면 타일을 조금 키움
+  grid.classList.toggle('narrow', P.cols === 6 && u < 53);
+  let cut = Infinity, extra = 0;
+  if (S.open){
+    const t = P.T.find(x => x.key === S.open), k = kidsOf(S.open), f = FIELD[t.f];
+    cut = t.r + t.h;
+    while (P.T.some(x => x.r < cut && x.r + x.h > cut)) cut++; // 옆의 큰 타일을 가르지 않는 줄까지 내려서 펼침
+    const el = document.createElement('section');
+    el.className = 'panel'; el.setAttribute('aria-label', f ? f.name : '다른 분야');
+    el.style.cssText = `--c:${f ? f.color : '#4b5366'};--t:${f ? f.tint : '#e9ebf1'};--k:${large() || k.length === 2 || k.length === 4 ? 2 : 3};--nx:${(t.c - 1 + t.w / 2) * (u + g) - g / 2}px;top:${(cut - 1) * (h + g) + 2}px`;
+    el.innerHTML = `<header><h2>${f ? `${f.name} ${k.length}건` : '다른 분야'}</h2><button type="button" data-fold>접기</button></header>
+      <div class="kids">${k.map(x => `<button type="button" class="kid ${x.off ? 'off' : ''}" ${x.id ? `data-item="${x.id}"` : `data-field="${x.field}"`}>${icon(x.icon)}<b>${x.name}</b><span>${x.sub}</span></button>`).join('')}</div>`;
+    grid.querySelector(`[data-key="${S.open}"]`).after(el);
+    extra = el.offsetHeight + g + 2;
+  }
+  const y = r => (r - 1) * (h + g) + (r >= cut ? extra : 0);
+  P.T.forEach(t => {
+    const s = grid.querySelector(`[data-key="${t.key}"]`).style;
+    s.left = (t.c - 1) * (u + g) + 'px'; s.top = y(t.r) + 'px';
+    const w = t.w * (u + g) - g, ht = t.h * (h + g) - g;
+    s.width = w + 'px'; s.height = ht + 'px';
+    if (t.k === 'big' || t.k === 'live'){ // 글이 길어 넘치면 아이콘이나 글을 줄임
+      const b = grid.querySelector(`[data-key="${t.key}"]`), c = b.cloneNode(true);
+      c.removeAttribute('data-key'); c.style.cssText += `;transition:none;visibility:hidden;width:${w}px;height:auto`;
+      grid.append(c); b.classList.toggle('tight', c.offsetHeight > ht); c.remove();
+    }
+  });
+  grid.style.height = P.rows * (h + g) - g + extra + 'px';
+}
+new ResizeObserver(() => { $('#phone').classList.add('still'); drawHome(); requestAnimationFrame(() => requestAnimationFrame(() => $('#phone').classList.remove('still'))); }).observe($('#home'));
+
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+function peek(on){ // 큰 타일을 뒤집어 상세를 보이거나 다시 아이콘으로
+  if (S.peek === on) return;
+  S.peek = on; if (on) S.open = null;
+  drawHome();
+  const b = grid.querySelector('.big');
+  $('#say').textContent = on ? b.innerText : '';
+  if (!calm()) b.animate([{transform:`perspective(900px) rotateX(${on ? -80 : 80}deg)`, opacity:.4}, {transform:'perspective(900px) rotateX(0)', opacity:1}], {duration:260, easing:'cubic-bezier(.2,.7,.2,1)'});
+}
+$('#home').addEventListener('click', e => { if (S.peek && !S.route.length && !e.composedPath().includes(grid.querySelector('.big'))) peek(false); }); // 다른 곳을 누르면 다시 아이콘으로 (타일 속은 다시 그려지므로 누른 순간의 경로로 확인)
+grid.addEventListener('click', e => {
+  const kid = e.target.closest('.kid');
+  if (kid) return go(kid.dataset.item ? {t:'item', id:kid.dataset.item} : {t:'field', f:kid.dataset.field});
+  if (e.target.closest('[data-fold]')){ const k = S.open; S.open = null; drawHome(); return grid.querySelector(`[data-key="${k}"]`).focus(); }
+  const b = e.target.closest('.tile'); if (!b) return;
+  const {k, key} = b.dataset;
+  if (k === 'big' && !S.peek) return peek(true);
+  if (b.hasAttribute('aria-expanded')){
+    S.open = S.open === key ? null : key; drawHome();
+    const el = grid.querySelector('.panel');
+    if (el){ const box = $('#home'), over = el.getBoundingClientRect().bottom + 16 - box.getBoundingClientRect().bottom;
+      if (over > 0) box.scrollBy({top:over, behavior:calm() ? 'auto' : 'smooth'}); }
+    return;
+  }
+  if (k === 'pack') return go({t:'item', id:inField(key)[0].id});
+  go({t:'field', f:key});
+});
+
+/* ───────── 9. 안쪽 화면 ───────── */
+const backBtn = `<button type="button" class="back" data-back>${icon('back')}뒤로</button>`;
+const rows = (L, plain, mine) => `<ul>${L.map(x => { const f = FIELD[x.f]; return `<li><button type="button" class="rowbtn" data-item="${x.id}" style="--c:${f ? f.color : '#5a6274'}"><span class="ic">${icon(x.icon)}</span><b>${x.name}${x.who && !mine ? `<em>${x.who}</em>` : ''}</b><span class="g">${x.f === 'culture' ? x.when : x.amt || x.get}</span>${x.v && (!plain || isGot(x)) ? `<span class="v ${isGot(x) ? 'ok' : x.open ? x.v : 'end'}">${isGot(x) ? '받았어요' : x.open ? VLONG[x.v] : '올해 접수 끝'}</span>` : ''}${x.loan ? '<span class="v check">갚아야 하는 대출</span>' : ''}</button></li>`; }).join('')}</ul>`;
+const sec = (h, L) => L.length ? `<section><h3>${h}</h3>${rows(L, true)}</section>` : '';
+
+const checks = td => `<ul class="todo">${td.map((t, i) => `<li><label><input type="checkbox" data-todo="${i}" ${S.done[doneKey(i)] ? 'checked' : ''}><span>${t}</span></label></li>`).join('')}</ul>`;
+function fieldView(f){
+  if (f === 'due'){ const L = now().filter(x => x.end).sort(byOk);
+    return `<div class="head light" style="--t:var(--amber-bg)">${backBtn}<h2 tabindex="-1">12월 31일에 끝나는 지원</h2><p>${L.length}건이에요. 내년에도 하는지는 확인이 필요해요.</p></div><div class="body">${rows(L)}</div>`; }
+  if (f === 'sum'){ const L = now(), loan = all().filter(x => x.aside);
+    return `<div class="head light" style="--t:var(--blue-bg)">${backBtn}<h2 tabindex="-1">살펴볼 지원 ${L.length}건</h2><p>${$('#tags').textContent}</p></div><div class="body">${sec('조건이 맞아 보여요', L.filter(x => x.v === 'ok'))}${sec('확인이 필요해요', L.filter(x => x.v === 'check'))}${sec('갚아야 하는 돈 (대출)', loan)}</div>`; }
+  if (f === 'todo') return `<div class="head light" style="--t:var(--blue-bg)">${backBtn}<h2 tabindex="-1">${STAGES[st()]} 할 일</h2></div><div class="body" style="--c:var(--blue)">${checks(todos())}</div>`;
+  if (f === 'closed') return `<div class="head light" style="--t:#e9ebf1">${backBtn}<h2 tabindex="-1">올해 마감된 지원</h2><p>내년 신청 시기를 미리 볼 수 있어요.</p></div><div class="body">${rows(closed())}</div>`;
+  const GROUPS = ['돌봄','건강','생활비','교통','일·여가','보훈'], loans = all().filter(x => x.aside && x.f === f);
+  const F = FIELD[f], L = inField(f), main = mainNow().f === f, td = main ? mainNow().todo : [];
+  const list = f === 'culture' ? `<section><h3>볼 수 있는 행사 ${L.length}개</h3>${rows(L)}</section>` : L.some(x => x.g) ? [...new Set(L.map(x => x.g))].sort((a, b) => GROUPS.indexOf(a) - GROUPS.indexOf(b)).map(g => `<section><h3>${g}</h3>${rows(L.filter(x => x.g === g).sort((a, b) => a.near - b.near), false, true)}</section>`).join('') + sec('갚아야 하는 돈 (대출)', loans)
+    : sec('조건이 맞아 보여요', L.filter(x => x.v === 'ok')) + sec('확인이 필요해요', L.filter(x => x.v === 'check')) + sec('갚아야 하는 돈 (대출)', loans);
+  const none = f === 'move' ? '교통 분야는 아직 준비하고 있어요.' : `지금 고른 조건에 맞는 ${F.name} 지원이 없어요. 상황이 바뀌면 조건을 바꿔 다시 볼 수 있어요.`;
+  return `<div style="--c:${F.color}"><div class="head">${backBtn}<h2 tabindex="-1">${F.name}</h2><p>${main ? mainNow().why : f === 'culture' ? '쉬는 날 가 볼 곳' : L.length ? `살펴볼 지원 ${L.length}건` : '지금은 보여드릴 지원이 없어요'}</p></div>
+    <div class="body">${td.length ? `<section><h3>${STAGES[st()]} 할 일</h3>${checks(td)}</section>` : ''}
+    ${main && !td.length && brief().on ? '<p class="note" style="margin:0 0 20px">받은 지원은 눌러서 "받았어요"에 체크해 주세요.</p>' : ''}
+    ${L.length ? list : `<p>${none}</p><p style="margin-top:20px"><button type="button" class="go" data-edit>조건 바꾸기</button></p>`}</div></div>`;
+}
+function itemView(id){
+  const x = find(id), F = FIELD[x.f] || {color:'#4b5366'}, dots = a => `<ul class="dots">${a.map(t => `<li>${t}</li>`).join('')}</ul>`;
+  const ev = x.f === 'culture';
+  return `<div style="--c:${F.color}"><div class="head">${backBtn}<div>${x.v ? `<span class="chip ${x.open ? x.v : 'end'}">${x.open ? VLONG[x.v] : '올해 접수 끝'}</span>` : ''}</div><h2 tabindex="-1">${x.name}</h2>${x.who ? `<p>${user().parent}세 ${josa(x.who, '이', '가')} 받는 지원이에요.</p>` : ''}${x.loan ? '<p>지원금이 아니라 갚아야 하는 대출이에요.</p>' : ''}</div>
+    <div class="body"><section><dl class="facts" style="margin:0"><dt>${ev ? '장소와 요금' : '받는 것'}</dt><dd>${x.get}</dd><dt>${ev ? '기간' : '신청'}</dt><dd>${x.when}${x.end && !x.when.includes('12월 31일') ? '. 12월 31일까지' : ''}</dd></dl></section>
+    ${!ev && x.open && !x.aside ? `<section class="got"><label><input type="checkbox" data-got="${x.id}" ${isGot(x) ? 'checked' : ''}><span>이 지원을 받았어요</span></label></section>` : ''}
+    ${x.ask.length ? `<section class="asks"><h3>이것만 확인하면 돼요</h3>${dots(x.ask)}</section>` : ''}
+    ${x.yes.length ? `<section><h3>맞는 조건</h3>${dots(x.yes)}</section>` : ''}
+    ${x.quote ? `<section><h3>공고에 적힌 문장</h3><blockquote>${x.quote}</blockquote></section>` : ''}
+    <section><a class="go" href="${x.url}" target="_blank" rel="noopener">${ev ? '행사 안내 보기' : '공식 안내 보기'}</a><p class="note">${x.src ? `${x.src}로만 확인했어요. ` : ''}2026년 12월 28일에 확인한 내용이에요.${ev ? ' 일정은 바뀔 수 있어요.' : ' 최종 자격은 담당 기관이 정합니다.'}</p></section></div></div>`;
+}
+function layerHtml(r){
+  if (r.t === 'item') return `<div class="layer">${itemView(r.id)}</div>`;
+  return `<div class="layer">${fieldView(r.f)}</div>`;
+}
+let lastFocus = null;
+function drawLayers(){
+  const box = $('#layers'), R = S.route;
+  while (box.children.length > R.length) box.lastChild.remove();
+  R.forEach((r, i) => {
+    const sig = JSON.stringify(r) + S.p + S.st + (r.t === 'field' ? JSON.stringify(S.got) : ''), old = box.children[i];
+    if (old?.dataset.sig === sig) return;
+    const w = document.createElement('div'); w.innerHTML = layerHtml(r); const el = w.firstElementChild; el.dataset.sig = sig;
+    const y = old?.scrollTop; old ? old.replaceWith(el) : box.append(el); if (y && r.t === 'field') el.scrollTop = y;
+  });
+  $('#home').inert = $('#ask').inert = R.length > 0;
+  [...box.children].forEach((c, i) => c.inert = i < R.length - 1);
+}
+function go(r){
+  if (!S.route.length) lastFocus = document.activeElement;
+  S.route = [...S.route, r];
+  try { history.pushState({route:S.route}, ''); } catch {}
+  drawLayers(); $('#layers').lastChild.querySelector('h2').focus({preventScroll:true});
+}
+function back(){
+  if (history.state?.route?.length) history.back(); else { S.route = S.route.slice(0, -1); after(); } }
+function after(){
+  if (!S.route.length) S.peek = false; // 돌아오면 큰 타일은 다시 아이콘과 한 줄
+  drawLayers(); drawHome();
+  const d = lastFocus?.dataset; // 펼친 칸은 다시 그려지므로 같은 아이콘을 찾아 초점을 돌려줌
+  if (d && !lastFocus.isConnected) lastFocus = grid.querySelector(d.item ? `.kid[data-item="${d.item}"]` : `.kid[data-field="${d.field}"]`);
+  (S.route.length ? $('#layers').lastChild.querySelector('h2') : lastFocus?.isConnected ? lastFocus : $('#edit')).focus({preventScroll:true}); }
+addEventListener('popstate', e => { const s = e.state || {}; if (s.set){ fixing = !!s.fixing; return drawSetup(s.set, true); } if (!$('#setup').hidden) toMain(true); S.route = s.route || []; after(); });
+addEventListener('keydown', e => { if (e.key !== 'Escape' || !$('#setup').hidden) return; if (S.route.length) back(); else if (S.peek) peek(false); else if (S.open) grid.querySelector('[data-fold]').click(); });
+
+$('#ask').innerHTML = `<a href="${CHAT}" target="_blank" rel="noopener">${icon('talk')}채팅으로 물어보기<span class="sr">새 창으로 열려요</span>${icon('next')}</a>`;
+$('#edit').innerHTML = `${icon('tune')}바꾸기`;
+const reEdit = () => { fixing = false; toSetup('sum', {from:'main'}); }; // 바꾸기: 처음부터가 아니라 고른 내용을 모아 둔 확인 화면으로
+$('#edit').onclick = reEdit;
+$('#layers').addEventListener('click', e => {
+  if (e.target.closest('[data-back]') || e.target.matches('[data-veil]')) return back();
+  if (e.target.closest('[data-edit]')) return reEdit();
+  const b = e.target.closest('[data-item]'); if (b) go({t:'item', id:b.dataset.item});
+});
+document.addEventListener('change', e => {
+  const d = e.target.dataset;
+  if (d.got){ S.got[`${S.p}-${d.got}`] = e.target.checked; drawLayers(); return drawHome(); }
+  if (d.todo){ S.done[doneKey(d.todo)] = e.target.checked; return drawHome(); }
+});
+
+/* ══════════ 조건 고르기 ══════════
+   한 화면에 질문 하나. SCREENS의 순서대로 나오고, when이 맞지 않으면 건너뜀.
+   seg 위쪽 막대 3칸 중 어디인지, need 꼭 답해야 하는 것, short 확인 화면에 쓰는 이름과 답 */
+const BLANK = {age:null, gu:null, job:null, sit:[], none:false};
+const EXAMPLES = [
+  {label:'지수, 27세 직장인, 혼자 이사', a:{age:27, gu:'북구', job:'work', sit:['move'], company:'sme', income:'0-3600', stage:0, rent:'월세', house:'no'}},
+  {label:'유진, 35세 사장님, 아이 1명', a:{age:35, gu:'북구', job:'self', sit:['kid'], staff:'none', sales:'under', ins:'unknown', kid:'2026-03', nth:1, lived:'ge6'}},
+  {label:'현우, 39세 구직 중, 어머니 부양', a:{age:39, gu:'북구', job:'seek', sit:['parent'], who:'어머니', pAge:72, pHome:'me'}},
+];
+let A = structuredClone(BLANK), at = 'start', ME = null, fixing = false; // fixing 확인 화면에서 하나만 고치는 중
+const has = k => A.sit.includes(k);
+const JOBS = {work:['회사에 다녀요','job','직장인'], seek:['일을 찾고 있어요','clip','구직 중'], self:['가게를 해요','store','자영업'], student:['학생이에요','book','학생']};
+const SITS = {move:['이사해요','key','곧 하거나 최근에 했어요'], kid:['아이를 키워요','baby',''], preg:['임신 중이에요','care',''], parent:['부모님을 모셔요','senior','65세 이상']};
+const UNK = '모름', INCOME = [['0-3600','3,600만 원 이하'],['3600-5000','5,000만 원 이하'],['5000-7500','7,500만 원 이하'],['7500-99999','7,500만 원 넘음'],['0-99999',UNK]];
+const NAME = {company:{sme:'중소기업', big:'대기업·공공기관', unknown:'회사 종류 모름'}, staff:{none:'직원 없음', some:'직원 있음'}, rent:{월세:'월세', 전세:'전세', unknown:'계약 모름'}, pHome:{me:'함께 살아요', alone:'혼자 사세요', couple:'두 분이 사세요'}};
+const GU = {
+  북구:['M203 1 338 48 353 150 259 173 153 103 83 50Z',247,86], 광산구:['M83 50 153 103 134 198 153 296 67 334 10 248 2 113Z',74,192], 서구:['M153 103 259 173 204 266 153 296 134 198Z',184,203],
+  동구:['M259 173 353 150 359 273 278 334 204 266Z',285,247], 남구:['M204 266 278 334 215 409 105 391 67 334 153 296Z',172,352]};
+const radio = (n, v, t) => `<label><input type="radio" name="${n}" value="${v}" ${String(A[n]) === String(v) ? 'checked' : ''}><span>${t}</span></label>`;
+const chips = (n, title, list, k, small) => `<fieldset class="q" data-q="${n}"><legend>${title}${small ? `<small>${small}</small>` : ''}</legend><div class="ch" style="--k:${k}">${list.map(([v, t]) => radio(n, v, t)).join('')}</div></fieldset>`;
+const stepper = (n, label, sm) => `<div class="age ${sm ? 'sm' : ''}"><button type="button" data-step="${n},-1" aria-label="한 살 줄이기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><label>만 <input name="${n}" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" aria-label="${label}" placeholder="00" value="${A[n] ?? ''}"> 세</label><button type="button" data-step="${n},1" aria-label="한 살 늘리기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div>`;
+const tick = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.700 4.700L19 7.500"/></svg>';
+const recent = () => has('move') && A.stage < 2; // 이사 전이나 직후면 산 기간을 묻지 않아도 앎
+
+const ageTip = n => n < 19 ? ['청년 지원은 대부분 19세부터예요. 지금 되는 것을 보여드려요.'] : n < 35 ? ['청년 지원 나이에 모두 들어가요.'] : n < 39 ? ['34세까지인 지원은 빼고, 39세까지인 지원을 보여드려요.']
+  : n === 39 ? ['39세도 되는지 애매한 지원이 있어요. 무엇을 물어보면 되는지 알려드려요.', 'am'] : ['청년 지원은 대부분 39세까지예요. 나이와 상관없는 지원을 보여드려요.'];
+const agePos = n => (Math.max(15, Math.min(n, 45)) - 15) / 30 * 100;
+
+const SCREENS = [
+  {id:'start', name:'시작', title:'내 상황을 고르면<br>받을 수 있는 지원을<br>모아 보여드려요', sub:'가입하지 않아도 돼요. 이름과 연락처는 묻지 않아요.', btn:() => '시작하기',
+   html:() => `<ol class="road" style="list-style:none;padding:0;margin-bottom:0">
+     <li><i class="dot on" style="font-style:normal">1</i><div class="stop"><b>나를 알려 주세요</b><span>나이 · 사는 구</span></div></li>
+     <li><i class="dot" style="font-style:normal">2</i><div class="stop"><b>해당하는 것을 골라요</b><span>일 · 이사 · 아이 · 부모님</span></div></li>
+     <li><i class="dot" style="font-style:normal">3</i><div class="stop"><b>고른 것만 조금 더</b><span>고르지 않은 것은 묻지 않아요</span></div></li>
+     <li><i class="dot">${icon('home')}</i><div class="stop arrive"><span class="tiny" aria-hidden="true">${[['1/1/5/5','#3458b8'],['1/5/3/7','#f3d48c'],['3/5/5/7',FIELD.money.color]].map(([g, c]) => `<i style="grid-area:${g};--c:${c}"></i>`).join('')}</span><div><b>내 메인화면</b><span>급한 것은 크게 보여요</span></div></div></li></ol>
+     <details class="s-ex"><summary>예시 인물로 먼저 보기</summary>${EXAMPLES.map((e, i) => `<button type="button" data-ex="${i}">${e.label}</button>`).join('')}</details>`},
+
+  {id:'age', seg:0, name:'나이', title:'만 나이를<br>알려 주세요', sub:'지원마다 나이 기준이 달라요.', need:['age'], val:() => `만 ${A.age}세`,
+   html:() => `${stepper('age', '만 나이')}<div class="line" aria-hidden="true"><i class="young" style="left:${agePos(19)}%;right:${100 - agePos(39)}%"></i>${[19,34,39].map(n => `<i class="mk" style="left:${agePos(n)}%" data-t="${n}세"></i>`).join('')}<b class="me" id="meDot"></b></div><p class="tip" id="ageTip" aria-live="polite"></p>`,
+   sync(){ const n = A.age, d = $('#meDot'), t = $('#ageTip'), [txt, c] = n ? ageTip(n) : ['숫자를 누르면 바로 적을 수 있어요.']; d.style.opacity = n ? 1 : 0; if (n) d.style.left = agePos(n) + '%'; d.textContent = n || ''; if (t.textContent !== txt) t.textContent = txt; t.className = 'tip ' + (c || ''); }},
+
+  {id:'gu', seg:0, name:'사는 구', title:'어느 구에<br>살고 있나요?', sub:'곧 이사한다면 이사 갈 구를 골라 주세요.', need:['gu'], val:() => A.gu, btn:() => A.gu ? `${josa(A.gu, '으로', '로')} 고르기` : '다음',
+   html:() => `<fieldset class="map"><legend class="sr">사는 구</legend>${Object.keys(GU).map(g => `<label class="sr"><input class="sr-in" type="radio" name="gu" value="${g}" ${A.gu === g ? 'checked' : ''}>${g}</label>`).join('')}
+     <svg viewBox="0 0 362 412" aria-hidden="true">${Object.entries(GU).map(([g, [d, x, y]]) => `<g data-gu="${g}"><path d="${d}"/><text x="${x}" y="${y}">${g}</text></g>`).join('')}</svg><p>지도 모양은 간단하게 그린 것이에요.</p></fieldset>`,
+   sync(){ document.querySelectorAll('[data-gu]').forEach(g => { const on = g.dataset.gu === A.gu; g.classList.toggle('on', on); g.querySelector('text').textContent = g.dataset.gu + (on ? ' ✓' : ''); }); }},
+
+  {id:'job', seg:1, name:'하는 일', title:'지금 하는 일은<br>무엇인가요?', sub:'가장 가까운 것 하나를 골라 주세요.', need:['job'], val:() => JOBS[A.job][2],
+   html:() => `<fieldset class="cards" data-q="job"><legend class="sr">지금 하는 일</legend>${Object.entries(JOBS).map(([k, [t, ic]]) => `<label><input type="radio" name="job" value="${k}" ${A.job === k ? 'checked' : ''}><span>${icon(ic, 'f')}<i class="box o">${tick}</i>${t}</span></label>`).join('')}</fieldset>`},
+
+  {id:'sit', seg:1, name:'해당하는 것', title:'해당하는 것을<br>모두 골라 주세요', sub:'고른 것만 조금 더 물어볼게요.', need:['sit'], val:() => A.sit.length ? A.sit.map(k => ({move:'이사', kid:'아이', preg:'임신', parent:'부모님'})[k]).join(', ') : '없음', btn:() => A.sit.length ? `${A.sit.length}개 골랐어요. 다음` : '다음',
+   html:() => `<fieldset class="cards" data-q="sit"><legend class="sr">해당하는 것</legend>${Object.entries(SITS).map(([k, [t, ic, s]]) => `<label><input type="checkbox" name="sit" value="${k}" ${has(k) ? 'checked' : ''}><span>${icon(ic, 'f')}<i class="box">${tick}</i>${t}${s ? `<small>${s}</small>` : ''}</span></label>`).join('')}
+     <label class="wide"><input type="checkbox" name="none" ${A.none ? 'checked' : ''}><span><i class="box">${tick}</i>해당하는 것이 없어요</span></label></fieldset>`,
+   sync(){ document.querySelectorAll('[name=sit]').forEach(i => i.checked = has(i.value)); $('[name=none]').checked = A.none; }},
+
+  {id:'work', seg:2, name:'회사', cond:'회사에 다니면', when:() => A.job === 'work', title:'다니는 회사를<br>알려 주세요', sub:'모르면 “모름”을 골라도 돼요.', need:['company','income'], val:() => NAME.company[A.company],
+   html:() => chips('company', '회사 종류', [['sme','중소기업'],['big','대기업<br>공공기관'],['unknown',UNK]], 3) + chips('income', '내 연소득', INCOME, 2, '세금 떼기 전')},
+
+  {id:'shop', seg:2, name:'가게', cond:'가게를 하면', when:() => A.job === 'self', title:'가게에 대해<br>알려 주세요', sub:'모르면 “모름”을 골라도 돼요.', need:['staff','sales','ins'], val:() => `${NAME.staff[A.staff]}${A.sales === 'under' ? ', 매출 1억 400만 원 미만' : ''}`,
+   html:() => chips('staff', '직원', [['none','없음'],['some','있음']], 2) + chips('sales', '2025년 매출', [['under','1억 400만 원 미만'],['over','그 이상'],['unknown',UNK]], 2) + chips('ins', '고용보험이나 산재보험', [['yes','가입함'],['no','안 함'],['unknown',UNK]], 3)},
+
+  {id:'stage', seg:2, name:'이사 때', cond:'이사하면', when:() => has('move'), title:'이사,<br>지금 어디쯤이에요?', sub:'고른 때에 할 일부터 보여드려요.', need:['stage'], val:() => STAGES[A.stage], btn:() => A.stage === undefined ? '다음' : `‘${STAGES[A.stage]}’부터 시작`,
+   html:() => `<fieldset style="border:0;margin:0;padding:0;min-width:0" data-q="stage"><legend class="sr">이사 단계</legend><div class="road"><ul>${['집 보기 · 계약서 확인','전입신고 · 방 사진 남기기','교통비 카드 · 내는 날 정리','세금 감면 · 내년 모집 확인'].map((t, i) => `<li><label><input class="sr-in" type="radio" name="stage" value="${i}" ${A.stage === i ? 'checked' : ''}><i class="dot" style="font-style:normal" aria-hidden="true">${i + 1}</i><span class="stop"><b>${STAGES[i]}</b><span>${t}</span></span></label></li>`).join('')}</ul></div></fieldset>`},
+
+  {id:'house', seg:2, name:'집', cond:'이사하면', when:() => has('move'), title:() => A.stage === 0 ? '어떤 집을<br>찾고 있나요?' : '지금 집은<br>어떤 계약인가요?', sub:'월세와 전세는 되는 지원이 달라요.', need:['rent','house'], val:() => `${NAME.rent[A.rent]}, 내 집 ${A.house === 'no' ? '없음' : '있음'}`,
+   html:() => chips('rent', '집 계약', [['월세','월세'],['전세','전세'],['unknown','아직 몰라요']], 3) + chips('house', '내 이름으로 된 집', [['no','없어요'],['yes','있어요']], 2)},
+
+  {id:'kid', seg:2, name:'아이', cond:'아이를 키우면', when:() => has('kid'), title:'아이에 대해<br>알려 주세요', sub:'이름과 태어난 날은 묻지 않아요.', need:() => ['kid', 'nth', ...(recent() ? [] : ['lived'])], val:() => `${['','첫째','둘째','셋째 이상'][A.nth]}, ${A.kid.split('-').map(Number).join('년 ')}월`,
+   html:() => { const [y, m] = (A.kid || A.kidRaw || '-').split('-').map(Number), now = 2026;
+     return `<fieldset class="q" data-q="kid"><legend>막내가 태어난 달</legend><div class="sel"><label><select name="kidY" aria-label="태어난 해"><option value="">년</option>${Array.from({length:19}, (_, i) => now - i).map(v => `<option value="${v}" ${v === y ? 'selected' : ''}>${v}년</option>`).join('')}</select>${icon('down')}</label><label><select name="kidM" aria-label="태어난 달"><option value="">월</option>${Array.from({length:12}, (_, i) => i + 1).map(v => `<option value="${v}" ${v === m ? 'selected' : ''}>${v}월</option>`).join('')}</select>${icon('down')}</label></div></fieldset>`
+     + chips('nth', '몇째 아이인가요?', [[1,'첫째'],[2,'둘째'],[3,'셋째 이상']], 3) + (recent() ? '' : chips('lived', `${A.gu || '이 구'}에 산 기간`, [['lt6','6개월 안 됨'],['ge6','6개월 넘음']], 2)); },
+   sync(){ document.querySelectorAll('.sel select').forEach(s => s.classList.toggle('has', !!s.value)); }},
+
+  {id:'preg', seg:2, name:'임신', cond:'서구에 살고 임신 중이면', when:() => has('preg') && A.gu === '서구', title:'임신한 지<br>몇 주인가요?', sub:'서구에는 16주부터 받는 지원이 있어요.', need:['weeks'], val:() => A.weeks === 'lt16' ? '16주 안 됨' : '16주 넘음',
+   html:() => chips('weeks', '임신 주수', [['lt16','16주 안 됨'],['ge16','16주 넘음']], 2)},
+
+  {id:'parent', seg:2, name:'부모님', cond:'부모님을 모시면', when:() => has('parent'), title:'부모님에 대해<br>알려 주세요', sub:'부모님이 받을 지원도 함께 찾아요.', need:() => ['who', 'pAge', 'pHome', ...(A.pHome && A.pHome !== 'me' ? ['pGu'] : [])], val:() => `${A.who} ${A.pAge}세, ${NAME.pHome[A.pHome]}`,
+   html:() => chips('who', '누구를 모시나요?', [['어머니','어머니'],['아버지','아버지'],['두 분','두 분']], 3)
+     + `<fieldset class="q" data-q="pAge"><legend>나이<small>두 분이면 나이가 많은 분</small></legend>${stepper('pAge', '부모님 나이', 1)}</fieldset>` + chips('pHome', '어떻게 사세요?', [['me','나와 함께'],['alone','혼자'],['couple','두 분이<br>함께']], 3)
+     + `<div id="pGuBox">${chips('pGu', '부모님이 사는 구', Object.keys(GU).map(g => [g, g]), 5)}</div>`,
+   sync(){ const two = A.who === '두 분', one = $('[name=pHome][value=alone]'); one.parentNode.hidden = two; one.closest('.ch').style.setProperty('--k', two ? 2 : 3); // 두 분을 고르면 '혼자'는 없음
+     if (two && A.pHome === 'alone'){ A.pHome = null; one.checked = false; } $('#pGuBox').hidden = !A.pHome || A.pHome === 'me'; }},
+
+  {id:'sum', name:'확인', title:() => `살펴볼 지원<br><b>${countNow()}건</b>을 찾았어요`, sub:'고른 내용을 눌러서 바꿀 수 있어요.', btn:() => '내 메인화면 보기',
+   html:() => `<ul class="road done">${active().filter(s => s.seg !== undefined).map((s, i) => `<li><i class="dot on">${tick}</i><button type="button" class="stop" data-fix="${s.id}"><span>${s.name}</span><b>${s.val()}</b>${icon('next')}</button></li>`).join('')}</ul><p class="s-note">고른 내용은 저장하거나 보내지 않아요.</p>`},
+];
+const LABEL = {age:'나이', gu:'사는 구', job:'하는 일', sit:'해당하는 것', company:'회사 종류', income:'내 연소득', staff:'직원', sales:'2025년 매출', ins:'고용보험이나 산재보험', stage:'이사 단계', rent:'집 계약', house:'내 이름으로 된 집', kid:'막내가 태어난 달', nth:'몇째 아이인지', lived:'산 기간', weeks:'임신 주수', who:'누구를 모시는지', pAge:'부모님 나이', pHome:'어떻게 사시는지', pGu:'부모님이 사는 구'};
+const val = v => typeof v === 'function' ? v() : v;
+const scr = id => SCREENS.find(s => s.id === id);
+const active = () => SCREENS.filter(s => !s.when || s.when());
+const answered = k => k === 'sit' ? A.sit.length > 0 || A.none : k === 'age' ? A.age >= 15 : k === 'pAge' ? A.pAge >= 60 : A[k] !== undefined && A[k] !== null && A[k] !== '';
+const missing = s => (val(s.need) || []).filter(k => !answered(k));
+const firstLeft = () => active().find(s => missing(s).length); // 아직 답하지 않은 첫 화면
+const countNow = () => result(A).items.filter(x => x.open && !x.aside).length;
+
+function drawSetup(id, rev){
+  at = id; const s = scr(id), list = active(), el = $('#setup'), i = list.indexOf(s);
+  if (id === 'sum') fixing = false;
+  el.hidden = false;
+  $('#home').inert = $('#ask').inert = $('#layers').inert = true;
+  // 위쪽 막대: 3칸(나 / 내 상황 / 조금 더). 질문 수가 달라져도 뒤로 가지 않게 칸마다 채움
+  const seg = [0, 1, 2].map(g => { const L = list.filter(x => x.seg === g); return id === 'start' ? 0 : id === 'sum' || s.seg > g ? 100 : s.seg < g ? 0 : (L.indexOf(s) + 1) / L.length * 100; });
+  const back = id === 'start' ? '' : history.state?.from === 'main' ? '메인화면' : fixing ? '확인으로' : '이전', part = list.filter(x => x.seg === s.seg);
+  $('.s-top').hidden = id === 'start';
+  $('.s-bar').innerHTML ||= '<i></i><i></i><i></i>';
+  [...$('.s-bar').children].forEach((b, g) => b.style.setProperty('--w', seg[g] + '%'));
+  $('.s-nav').innerHTML = `<button type="button" data-prev>${icon('back')}${back}</button><span>${s.seg === undefined ? '다 골랐어요' : `${['나에 대해','내 상황','조금 더'][s.seg]} ${part.indexOf(s) + 1} / ${part.length}`}</span>`;
+  $('.s-body').innerHTML = `<div class="s-in ${rev ? 'rev' : ''}"${id === 'start' ? ' style="padding-top:34px"' : ''}><h2 tabindex="-1">${val(s.title)}</h2><p class="s-sub">${val(s.sub)}</p>${s.html()}</div>`;
+  $('.s-body').scrollTop = 0;
+  err(''); syncSetup(); drawSide();
+}
+function syncSetup(){ const s = scr(at); s.sync?.(); $('.s-go').textContent = fixing ? '이렇게 바꾸기' : s.btn ? s.btn() : '다음'; }
+function err(t){ $('.s-err').textContent = t; $('.s-err').hidden = !t; }
+function toSetup(id, o = {}){ // o.rev 뒤로 가는 느낌, o.from 어디서 왔는지
+  try { history.pushState({set:id, from:o.from || at, fixing}, ''); } catch {}
+  drawSetup(id, o.rev); $('.s-in h2').focus({preventScroll:true});
+}
+function apply(){ // 고른 답 → 메인화면
+  const r = result(A);
+  ME = {...r, tags:[`${A.age}세`, A.gu, JOBS[A.job][2], has('kid') && '아이', has('preg') && '임신', has('parent') && `${A.pAge}세 ${r.user.who}`].filter(Boolean)};
+  S.st = r.staged ? A.stage : 0; S.open = null; S.peek = false; S.route = [];
+}
+function toMain(quiet){
+  apply(); $('#setup').hidden = true; at = 'main';
+  drawLayers(); drawHome(); $('#home').scrollTop = 0; drawSide();
+  if (quiet) return;
+  try { history.pushState({route:[]}, ''); } catch {}
+  $('#edit').focus({preventScroll:true});
+  if (!calm()) grid.querySelectorAll('.tile').forEach((t, i) => t.animate([{opacity:0, scale:.86}, {opacity:1, scale:1}], {duration:300, delay:i * 45, easing:'cubic-bezier(.2,.7,.2,1)', fill:'backwards'})); // 길 끝에서 타일이 차례로 놓임
+}
+function next(){
+  const s = scr(at), m = missing(s);
+  if (at === 'sum') return toMain();
+  if (m.length){
+    err(`아직 안 고른 항목: ${m.map(k => LABEL[k]).join(', ')}`);
+    const box = document.querySelector(`#setup [data-q="${m[0]}"]`) || $('.s-in'); box.scrollIntoView({block:'nearest', behavior:calm() ? 'auto' : 'smooth'});
+    return box.querySelector('input,select')?.focus({preventScroll:true});
+  }
+  if (fixing) return toSetup((firstLeft() || scr('sum')).id); // 하나만 고치고 돌아감. 새로 물을 것이 생기면 그 화면부터
+  const L = active(); toSetup(L[L.indexOf(s) + 1].id);
+}
+function prev(){
+  const L = active(), from = history.state?.from, want = fixing ? 'sum' : from === 'main' ? 'main' : L[L.indexOf(scr(at)) - 1].id;
+  if (history.state?.set && from === want) return history.back();
+  if (want === 'main') return toMain();
+  toSetup(want, {rev:true});
+}
+function useExample(i){ A = structuredClone({...BLANK, ...EXAMPLES[i].a}); S.got = {}; S.done = {}; }
+
+$('#setup').addEventListener('click', e => {
+  const t = e.target, g = t.closest('[data-gu]'), s = t.closest('[data-step]'), f = t.closest('[data-fix]'), x = t.closest('[data-ex]');
+  if (t.closest('[data-prev]')) return prev();
+  if (t.closest('.s-go')) return next();
+  if (g) return $(`[name=gu][value="${g.dataset.gu}"]`).click();
+  if (f){ fixing = true; return toSetup(f.dataset.fix); }
+  if (x){ useExample(+x.dataset.ex); return toSetup('sum'); }
+  if (s){ const [n, d] = s.dataset.step.split(','), [lo, hi, first] = n === 'age' ? [15, 99, 27] : [60, 99, 70]; A[n] = A[n] ? Math.max(lo, Math.min(hi, A[n] + +d)) : first; $(`#setup [name=${n}]`).value = A[n]; err(''); syncSetup(); }
+});
+$('#setup').addEventListener('input', e => {
+  const i = e.target; if (i.name !== 'age' && i.name !== 'pAge') return;
+  i.value = i.value.replace(/\D/g, ''); const n = +i.value; A[i.name] = i.value.length === 2 && n >= (i.name === 'age' ? 15 : 60) ? n : null; err(''); syncSetup();
+});
+$('#setup').addEventListener('change', e => {
+  const {name:n, value:v, checked} = e.target;
+  if (n === 'age' || n === 'pAge'){ if (v && !A[n]) err(n === 'age' ? '만 나이를 15~99 사이로 적어 주세요' : '부모님 나이를 60~99 사이로 적어 주세요'); return; }
+  if (n === 'sit'){ A.sit = Object.keys(SITS).filter(k => k === v ? checked : has(k)); if (A.sit.length) A.none = false; }
+  else if (n === 'none'){ A.none = checked; if (checked) A.sit = []; }
+  else if (n === 'kidY' || n === 'kidM'){ const y = $('[name=kidY]').value, m = $('[name=kidM]').value; A.kidRaw = `${y}-${m}`; A.kid = y && m ? `${y}-${m.padStart(2, '0')}` : null; }
+  else A[n] = n === 'stage' || n === 'nth' ? +v : v;
+  if (n === 'pHome' && v !== 'me') { A.pGu ??= A.gu; const r = $(`[name=pGu][value="${A.pGu}"]`); if (r) r.checked = true; }
+  err(''); syncSetup(); drawSide();
+});
+$('#setup').addEventListener('focusin', e => { document.querySelectorAll('[data-gu]').forEach(g => g.classList.toggle('foc', e.target.name === 'gu' && e.target.matches(':focus-visible') && e.target.value === g.dataset.gu)); });
+$('#setup').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input')){ e.preventDefault(); next(); } });
+
+/* 넓은 화면에서만 보이는 오른쪽 판: 질문 순서와 예시 인물 */
+function drawSide(){
+  const on = active();
+  $('#order').innerHTML = SCREENS.map((s, i) => `<button type="button" data-to="${s.id}" ${on.includes(s) && (s.id !== 'sum' || !firstLeft()) ? '' : 'disabled'} ${s.id === at ? 'aria-current="step"' : ''}>${s.name}${s.cond ? `<small>${s.cond}</small>` : ''}</button>`).join('') + `<button type="button" data-to="main" ${firstLeft() ? 'disabled' : ''} ${at === 'main' ? 'aria-current="step"' : ''}>메인화면</button>`;
+}
+$('.side').addEventListener('click', e => {
+  const x = e.target.closest('[data-ex]'), t = e.target.closest('[data-to]');
+  if (x){ useExample(+x.dataset.ex); fixing = false; return toSetup('sum'); }
+  if (!t) return;
+  fixing = false; t.dataset.to === 'main' ? toMain() : toSetup(t.dataset.to);
+  document.querySelector('#order [aria-current]')?.focus();
+});
+
+/* 주소 뒤에 #ex=0&at=gu 처럼 붙이면 예시 인물(0 지수, 1 유진, 2 현우)을 채운 뒤 그 화면부터 열림. gu, sit, st(이사 단계)로 답을 바꿀 수 있음. at=main은 메인화면,
+   메인화면에서는 open=money, view=field:home, peek=1, got=b3,b4, done=0도 쓸 수 있음 (발표·캡처용) */
+const H = new URLSearchParams(location.hash.slice(1));
+if (H.has('ex')) useExample(Math.min(+H.get('ex') || 0, EXAMPLES.length - 1));
+if (H.has('gu')) A.gu = H.get('gu');
+if (H.has('sit')) A.sit = H.get('sit').split(',').filter(k => SITS[k]);
+if (H.has('st') && has('move')) A.stage = Math.min(+H.get('st') || 0, 3);
+const first = H.get('at') === 'main' && !firstLeft() ? 'main' : active().some(s => s.id === H.get('at')) && (H.get('at') !== 'sum' || !firstLeft()) ? H.get('at') : 'start';
+if (first === 'main'){
+  toMain(true); S.open = H.get('open'); S.peek = H.get('peek') === '1';
+  (H.get('got') || '').split(',').filter(Boolean).forEach(id => S.got[`${S.p}-${id}`] = true); (H.get('done') || '').split(',').filter(Boolean).forEach(i => S.done[doneKey(i)] = true);
+  if (H.get('view')){ const [t, v] = H.get('view').split(':'); S.route = [t === 'item' ? {t, id:v} : {t, f:v}]; }
+  try { history.replaceState({route:[]}, ''); if (S.route.length) history.pushState({route:S.route}, ''); } catch {}
+  drawHome(); drawLayers();
+} else { try { history.replaceState({set:first}, ''); } catch {} drawSetup(first); }
+</script>
+</body>
+</html>
