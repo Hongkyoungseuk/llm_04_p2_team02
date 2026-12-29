@@ -1,0 +1,19 @@
+{
+  "P003": {
+    "reason": "핵심 지원은 무료 입주와 취업 지원. 부가 프로그램 태그는 뺌",
+    "set": { "tags": ["임대주택", "취업"] }
+  },
+  "P015": {
+    "reason": "제외 대상 문구를 소득 조건으로 옮김. 원문에 기준 숫자가 없음",
+    "set": {
+      "incomeStatus": "unknown",
+      "incomeCondition": null,
+      "evidence": [],
+      "fieldSource": { "age": null, "income": null }
+    }
+  },
+  "P016": {
+    "reason": "월세 대출 상품이라 전세 태그는 뺌",
+    "set": { "tags": ["월세", "대출"] }
+  }
+}

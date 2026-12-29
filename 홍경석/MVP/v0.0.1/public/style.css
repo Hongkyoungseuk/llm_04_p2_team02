@@ -1,0 +1,137 @@
+:root {
+  --paper: #ffffff;
+  --desk: #e9eff3;
+  --ink: #14263a;
+  --soft: #51647a;
+  --line: #c3cfda;
+  --stamp: #1d4f91;
+  --marker: #ffe75a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--desk);
+  color: var(--ink);
+  font: 1rem/1.65 Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--stamp); outline-offset: 2px; }
+
+[hidden] { display: none !important; }
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.top, .log, .bottom { width: 100%; max-width: 46rem; margin-inline: auto; padding-inline: 1.25rem; }
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-block: 1.25rem 0.75rem;
+}
+
+.top h1 { margin: 0; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
+
+.plain {
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  color: var(--stamp);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.log { flex: 1; padding-block: 0.5rem 2rem; }
+
+.lead {
+  margin: 2.5rem 0 1.5rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.03em;
+}
+
+.examples { margin: 0; padding: 0; list-style: none; }
+.examples li { border-top: 1px solid var(--line); }
+.examples li:last-child { border-bottom: 1px solid var(--line); }
+.examples button { width: 100%; padding: 0.85rem 0; border: 0; background: none; text-align: left; }
+.examples button:hover { color: var(--stamp); }
+
+.mine {
+  width: fit-content;
+  max-width: 85%;
+  margin: 1.75rem 0 0.75rem auto;
+  scroll-margin-top: 1rem;
+  padding: 0.6rem 1rem;
+  border-radius: 1.1rem 1.1rem 0.2rem 1.1rem;
+  background: var(--stamp);
+  color: #fff;
+}
+
+.answer { margin: 0 0 0.75rem; max-width: 36rem; }
+.waiting { color: var(--soft); }
+.failed { padding-left: 0.75rem; border-left: 3px solid #b3261e; }
+
+/* 신청 서류처럼 한 장에 이어서 적은 정책 목록 */
+.sheet { margin: 0; padding: 0; list-style: none; background: var(--paper); border-top: 3px solid var(--ink); }
+.policy { padding: 1.25rem 1.25rem 1.1rem; border-bottom: 1px solid var(--line); }
+.policy h2 { margin: 0; font-size: 1.125rem; line-height: 1.45; letter-spacing: -0.015em; }
+.only { margin: 0.15rem 0 0; color: var(--stamp); font-weight: 600; }
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem 1.5rem;
+  margin: 0.75rem 0;
+}
+.fields div { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); }
+.fields dt { color: var(--soft); }
+.fields dd { margin: 0; }
+
+/* 직접 확인해야 하는 칸에만 형광펜을 칠한다 */
+.check { background: linear-gradient(transparent 12%, var(--marker) 12% 92%, transparent 92%); padding-inline: 0.2em; font-weight: 600; }
+
+.benefit { margin: 0; white-space: pre-line; }
+.benefit.short { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+
+.links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0.75rem 0 0; }
+.links a { color: var(--stamp); font-weight: 600; text-underline-offset: 0.25em; }
+
+.more { width: 100%; padding: 0.85rem; border: 0; border-bottom: 1px solid var(--line); background: var(--paper); color: var(--stamp); font-weight: 700; }
+.more:hover { background: #f5f8fb; }
+
+.bottom { position: sticky; bottom: 0; padding-block: 0.75rem 1rem; background: var(--desk); border-top: 1px solid var(--line); }
+
+.known { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: 0 0 0.5rem; font-size: 0.9375rem; }
+.known div { display: flex; gap: 0.4rem; }
+.known dt { color: var(--soft); white-space: nowrap; }
+.known dd { margin: 0; font-weight: 600; }
+
+.form { display: flex; gap: 0.5rem; }
+.form input { flex: 1; min-width: 0; padding: 0.7rem 0.9rem; border: 1px solid var(--soft); border-radius: 0.4rem; background: var(--paper); }
+.form input::placeholder { color: var(--soft); }
+.form button { padding: 0.7rem 1.1rem; border: 0; border-radius: 0.4rem; background: var(--ink); color: #fff; font-weight: 700; white-space: nowrap; }
+.form button:disabled { opacity: 0.55; cursor: wait; }
+
+.privacy { margin: 0.5rem 0 0; color: var(--soft); font-size: 0.875rem; line-height: 1.5; }
+
+@media (max-width: 34rem) {
+  .lead { margin-top: 1.5rem; font-size: 1.45rem; }
+  .fields { grid-template-columns: minmax(0, 1fr); }
+  .policy { padding-inline: 1rem; }
+}
