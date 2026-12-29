@@ -23,5 +23,5 @@ export async function ask(message, state, apiKey) {
     maxTries: 2,
     timeoutMs: 15_000,
   });
-  return { found, ...reply(message, found, state, policies) };
+  return { found, ...reply(found, state, policies) };
 }

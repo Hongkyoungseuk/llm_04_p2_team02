@@ -83,9 +83,9 @@ function showPolicies(items, more) {
 }
 
 function showKnown() {
-  const { sido, district, age, tags } = state ?? {};
+  const { district, age, tags } = state ?? {};
   const entries = [
-    sido && { label: '지역', value: [sido, district].filter(Boolean).join(' ') },
+    district && { label: '지역', value: `광주 ${district}` },
     age && { label: '나이', value: `${age}세` },
     tags?.length && { label: '찾는 지원', value: tags.join(', ') },
   ].filter(Boolean);

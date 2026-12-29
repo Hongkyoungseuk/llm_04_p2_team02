@@ -254,57 +254,5 @@
         "kind": "공식 사이트"
       }
     ]
-  },
-  "P026": {
-    "reason": "연결된 페이지에서 조건을 찾아 채움. 온통청년과 달리 이미 마감됨",
-    "set": {
-      "ageStatus": "limited",
-      "ageMin": 19,
-      "ageMax": 39,
-      "fieldSource": {
-        "age": "linked"
-      },
-      "closed": true
-    },
-    "basis": [
-      {
-        "field": "나이",
-        "quote": "신청연도 기준 19세 이상 ~ 39세 이하 청년(1986.1.1. ~ 2007.12.31.)",
-        "url": "https://housing.seoul.go.kr/site/main/content/sh01_060513",
-        "kind": "공식 사이트"
-      },
-      {
-        "field": "마감",
-        "quote": "신청기간 2026. 5. 6.(수) 10:00 ~ 5. 19.(화) 18:00 마감",
-        "url": "https://housing.seoul.go.kr/site/main/content/sh01_060513",
-        "kind": "공식 사이트"
-      }
-    ]
-  },
-  "P027": {
-    "reason": "연결된 페이지에서 조건을 찾아 채움. 온통청년과 달리 이미 마감됨",
-    "set": {
-      "ageStatus": "limited",
-      "ageMin": 18,
-      "ageMax": 39,
-      "fieldSource": {
-        "age": "linked"
-      },
-      "closed": true
-    },
-    "basis": [
-      {
-        "field": "나이",
-        "quote": "(연령) 18~39세 청년 *출생연도 기준 : 1986.1.1.~2008.12.31.",
-        "url": "https://young.busan.go.kr/index.nm?menuCd=271",
-        "kind": "공식 사이트"
-      },
-      {
-        "field": "마감",
-        "quote": "신청기간 : 2026.8.18.(화) 10:00 ~ 8.24.(월) 18:00",
-        "url": "https://young.busan.go.kr/index.nm?menuCd=271",
-        "kind": "공식 사이트"
-      }
-    ]
   }
 }

@@ -3,24 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>청년 정책 찾기</title>
+  <title>광주 청년 정책 찾기</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
 </head>
 <body>
   <header class="top">
-    <h1>청년 정책 찾기</h1>
+    <h1>광주 청년 정책 찾기</h1>
     <button type="button" id="reset" class="plain" hidden>처음부터 다시</button>
   </header>
 
   <main id="log" class="log" aria-live="polite">
     <section id="intro" class="intro">
-      <p class="lead">어디에 사는지, 몇 살인지, 무엇이 필요한지 편하게 적어 주세요.</p>
+      <p class="lead">광주에서 받을 수 있는 지원을 찾아드려요. 몇 살인지, 무엇이 필요한지 적어 주세요.</p>
       <ul id="examples" class="examples">
-        <li><button type="button">광주광역시에서 살려고 해, 27살이야</button></li>
-        <li><button type="button">광주광역시 월세 지원 있어?</button></li>
-        <li><button type="button">광주광역시 사는 50살인데 취업 지원 있어?</button></li>
+        <li><button type="button">광주에서 살려고 해, 27살이야</button></li>
+        <li><button type="button">월세 지원 있어?</button></li>
+        <li><button type="button">50살인데 취업 지원 있어?</button></li>
       </ul>
     </section>
   </main>
@@ -29,7 +29,7 @@
     <dl id="known" class="known" hidden></dl>
     <form id="form" class="form">
       <label for="message" class="hidden">질문</label>
-      <input id="message" name="message" maxlength="300" autocomplete="off" placeholder="예: 광주 북구 사는 25살인데 방값이 부담돼" required>
+      <input id="message" name="message" maxlength="300" autocomplete="off" placeholder="예: 북구 사는 25살인데 방값이 부담돼" required>
       <button type="submit" id="send">보내기</button>
     </form>
     <p class="privacy">이름, 연락처, 주민등록번호 같은 개인정보는 입력하지 마세요. 입력한 내용은 구글 AI로 전송됩니다.</p>
