@@ -115,10 +115,10 @@
 | [고용24 정부지원일자리정보](https://www.work24.go.kr/cm/e/a/0110/selectOpenApiSvcInfo.do?fullApiSvcId=000000000000000000000000000045) | 정부지원 일자리 사업의 참여자 모집 공고, 기관, 임금, 근무지역, 모집 시작·마감일. 연령 유형과 지역으로 거름 | 기업회원, 담당자 심사. XML·JSON. 한도 미확인 | 예비. 팀이나 학원 이름으로 기업회원 신청이 되는지 먼저 확인 |
 | [고용24 구직자취업역량 강화프로그램](https://www.work24.go.kr/cm/e/a/0110/selectOpenApiSvcInfo.do?apiSvcId=&fullApiSvcId=000000000000000000000000000098&upprApiSvcId=) | 고용센터별 취업 프로그램 이름, 대상자, 일정, 장소 | 위와 같음. XML | 예비. 광주고용센터 프로그램 안내에 쓸 수 있음 |
 | [고용24 국민내일배움카드 훈련과정](https://www.work24.go.kr/cm/e/a/0110/selectOpenApiSvcInfo.do?apiSvcId=&fullApiSvcId=000000000000000000000000000004&upprApiSvcId=) | 훈련과정 이름, 수강비, 훈련 기간, 취업률, 정원. 지역 코드 `12`가 전남광주 | 위와 같음. XML·JSON | 예비. 우리 표 20번(내일배움카드)을 과정 단위로 보여줄 때 |
-| [한국산업인력공단 국가자격 시험일정](https://www.data.go.kr/data/15074408/openapi.do) | 원서접수일, 시험일, 합격자 발표일 | 개발계정 자동승인, 하루 1,000, JSON·XML | 예비. 자격증 응시료 지원과 묶어 "다음 시험"을 보여줄 때 |
-| [한국산업인력공단 국가기술자격 종목별 시험정보](https://www.data.go.kr/data/15003029/openapi.do) | 종목별 시험 일정, 응시 수수료 | 자동승인, 하루 1,000, XML | 예비. 응시료 금액을 보여줄 때 |
 | [한국중소벤처기업유통원 지원사업 정보](https://www.data.go.kr/data/15163956/openapi.do) | 중소기업·소상공인 지원사업의 이름, 대상, 지역, 모집기간 | 자동승인, **하루 100**, JSON | 쓰지 않기. 한도가 작고 2번과 겹침 |
 | [고용24 채용정보](https://www.work24.go.kr/cm/e/a/0110/selectOpenApiSvcInfo.do?fullApiSvcId=000000000000000000000000000000) | 채용공고 (근무지역, 급여, 경력) | 기업회원, 담당자 심사. XML | 범위 밖. 채용공고를 넣기로 하면 다시 봄 |
+
+- 한국산업인력공단의 국가자격 시험 일정 API 2종은 혜택이 아니라 일정 정보라서 이 표에서 뺐습니다 (2026-12-29). 자격증 응시료 지원 같은 혜택은 그대로 가져옵니다.
 
 ## API로 안 되는 것
 
@@ -160,5 +160,5 @@
 | 공공데이터포털 온통청년 청년정책: https://www.data.go.kr/data/15143273/openapi.do | 요약만 확인 |
 | 고용24 OPEN-API 소개 (기업회원 전용, 심사): https://www.work24.go.kr/cm/e/a/0110/selectOpenApiIntro.do | 요약만 확인 |
 | 고용24 개인회원 오류 사용기 (개인 블로그): https://snapcode.tistory.com/entry/%EC%A0%95%EB%B6%80API-%EA%B0%9C%EC%9D%B8%ED%9A%8C%EC%9B%90%EC%9D%80-%EC%82%AC%EC%9A%A9%ED%95%A0-%EC%88%98-%EC%97%86%EC%8A%B5%EB%8B%88%EB%8B%A4-%EA%B3%B5%EA%B3%B5%EB%8D%B0%EC%9D%B4%ED%84%B0-Open-API-%EC%82%AC%EC%9A%A9%EA%B8%B0 | 요약만 확인 |
-| 고용24 API 4종, 산업인력공단 2종, 유통원 1종 안내 (위 "예비" 표의 링크) | 요약만 확인 |
+| 고용24 API 4종, 유통원 1종 안내 (위 "예비" 표의 링크) | 요약만 확인 |
 | 행정안전부 공공서비스(혜택) 정보 | 이번에 다시 보지 않음. [api.md](api.md) 내용 그대로 |
