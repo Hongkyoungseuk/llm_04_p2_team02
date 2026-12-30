@@ -1,4 +1,5 @@
-// 화면: 적은 내용을 서버로 보내고, 성공이나 실패를 안내한다. 보낼 곳은 form의 action에 적는다.
+// 화면: 적은 내용을 서버로 보내고, 성공이나 실패를 안내한다. 이메일과 Slack 화면이 같이 쓴다.
+// 보낼 곳은 form의 action에, 성공했을 때 안내는 data-done에 적는다.
 const form = document.querySelector('#form');
 const send = document.querySelector('#send');
 const status = document.querySelector('#status');
@@ -36,7 +37,7 @@ form.addEventListener('submit', async (event) => {
     // 서버가 안내문을 주지 않아도 화면이 멈추지 않게 한다.
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.error ?? `보내지 못했어요. (오류 ${response.status})`);
-    show('보냈어요. 받은편지함에 없으면 스팸함도 확인해 주세요. 내용을 고치면 다시 보낼 수 있어요.', 'done');
+    show(`${form.dataset.done} 내용을 고치면 다시 보낼 수 있어요.`, 'done');
   } catch (error) {
     // 보내지 못했으면 고치지 않아도 바로 다시 보낼 수 있다.
     changed = true;

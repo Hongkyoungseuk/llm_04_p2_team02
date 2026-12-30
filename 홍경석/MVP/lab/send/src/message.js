@@ -7,11 +7,16 @@ const badRequest = (text) => Object.assign(new Error(text), { status: 400 });
 
 const clean = (value) => (typeof value === 'string' ? value.trim() : '');
 
+// Slack 메시지는 제목이 없어 내용만 쓴다.
+export function readText(input) {
+  const text = clean(input?.text);
+  if (!text || text.length > MAX_TEXT) throw badRequest(`내용을 1~${MAX_TEXT}자로 적어 주세요.`);
+  return text;
+}
+
 export function buildMessage(input) {
   // 메일 제목은 한 줄이어야 해서 줄바꿈을 빈칸으로 바꾼다.
   const subject = clean(input?.subject).replace(/\s+/g, ' ');
-  const text = clean(input?.text);
   if (!subject || subject.length > MAX_SUBJECT) throw badRequest(`제목을 1~${MAX_SUBJECT}자로 적어 주세요.`);
-  if (!text || text.length > MAX_TEXT) throw badRequest(`내용을 1~${MAX_TEXT}자로 적어 주세요.`);
-  return { subject, text };
+  return { subject, text: readText(input) };
 }

@@ -13,7 +13,7 @@
     <p><a href="../../index.html">기능 목록으로</a></p>
     <h1>이메일 보내기</h1>
     <!-- 제목과 내용의 글자 수는 src/message.js와, 이름의 글자 수와 메일 서비스는 src/email.js와 같게 둔다. -->
-    <form id="form" action="/api/send/email" method="post" autocomplete="off">
+    <form id="form" action="/api/send/email" method="post" autocomplete="off" data-done="보냈어요. 받은편지함에 없으면 스팸함도 확인해 주세요.">
       <h2>1. 보내는 쪽</h2>
       <label for="service">메일 서비스</label>
       <p id="service-hint" class="hint">편지를 맡길 메일 서버예요. 보내는 주소와 같은 곳을 골라요.</p>
