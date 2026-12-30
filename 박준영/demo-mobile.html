@@ -249,7 +249,6 @@ h1{letter-spacing:-.03em}
 <script>
 /* ───────── 1. 선택지 ───────── */
 const CHECKED_AT = '2026-12-28';
-const DEMO_DATE = '2026-12-30'; // 시연 기준 날짜. 비우면('') 실제 날짜를 씀
 const STAGES = ['이사 전', '이사 직후', '첫 달', '3개월 안'];
 const OPTIONS = {
   gu: ['동구','서구','남구','북구','광산구'].map(g => [g, g]),
@@ -445,7 +444,7 @@ function judge(s, u){
 }
 
 // 사업이 끝나는 날이 지나면 자동으로 "확인 필요"로 바꿈
-function stateOf(s, today = DEMO_DATE ? new Date(DEMO_DATE + 'T12:00:00') : new Date()){
+function stateOf(s, today = new Date()){
   const d = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
   if (s.end && d > s.end) return {open:false, text:'기간 끝남, 새 모집 확인 필요'};
   if (s.state === 'open') return {open:true, text: s.end === '2026-12-31' ? '접수 중 (12/31 종료 예정)' : '접수 중'};
