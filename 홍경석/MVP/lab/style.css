@@ -1,0 +1,74 @@
+/* 시험용 화면이 모두 같이 쓰는 모양. 색은 v0.0.1과 같다. */
+:root {
+  --paper: #ffffff;
+  --desk: #e9eff3;
+  --ink: #14263a;
+  --soft: #51647a;
+  --line: #c3cfda;
+  --stamp: #1d4f91;
+  --failed: #a3261b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--ink);
+  font: 1rem/1.65 Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+main { max-width: 36rem; margin-inline: auto; padding: 1.5rem 1.25rem 3rem; }
+h1 { margin: 0 0 1.25rem; font-size: 1.5rem; letter-spacing: -0.02em; }
+h2 { margin: 2rem 0 1rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 1.125rem; }
+a { color: var(--stamp); text-underline-offset: 0.25em; }
+:focus-visible { outline: 3px solid var(--stamp); outline-offset: 2px; }
+
+.button {
+  display: inline-block;
+  padding: 0.6rem 1.25rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: var(--stamp);
+  color: var(--paper);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover { background: var(--ink); }
+.button:disabled { background: var(--soft); cursor: default; }
+
+.features { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+
+label { display: block; margin-bottom: 0.25rem; font-weight: 700; }
+.hint { margin: 0 0 0.5rem; color: var(--soft); font-size: 0.9375rem; }
+ol.hint { padding-left: 1.25rem; }
+input, select, textarea {
+  display: block;
+  width: 100%;
+  margin-bottom: 1rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--soft);
+  border-radius: 0.375rem;
+  background: var(--paper);
+  color: inherit;
+  font: inherit;
+}
+textarea { resize: vertical; }
+
+.preview {
+  margin: 0 0 1.25rem;
+  padding: 1rem;
+  border: 1px dashed var(--soft);
+  border-radius: 0.375rem;
+  background: var(--paper);
+  font: inherit;
+  white-space: pre-wrap;
+}
+
+.status { min-height: 1.65em; }
+.done { color: var(--stamp); font-weight: 700; }
+.failed { color: var(--failed); font-weight: 700; }

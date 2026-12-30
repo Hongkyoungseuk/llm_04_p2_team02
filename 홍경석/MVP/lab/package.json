@@ -1,0 +1,18 @@
+{
+  "name": "lab",
+  "version": "0.0.0",
+  "private": true,
+  "description": "챗봇에 넣기 전에 기능을 하나씩 시험하는 곳",
+  "type": "module",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "nodemailer": "^11.4.1"
+  }
+}

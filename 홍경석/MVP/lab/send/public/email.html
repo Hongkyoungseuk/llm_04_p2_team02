@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>이메일 보내기 | 기능 시험</title>
+  <link rel="stylesheet" href="../../style.css">
+  <script src="share.js" defer></script>
+  <script src="email.js" defer></script>
+</head>
+<body>
+  <main>
+    <p><a href="../../index.html">기능 목록으로</a></p>
+    <h1>이메일 보내기</h1>
+    <!-- 글자 수 제한은 src/message.js와, 메일 서비스는 src/email.js의 SERVERS와 같게 둔다. -->
+    <form id="form" action="/api/send/email" method="post" autocomplete="off">
+      <h2>1. 보내는 쪽</h2>
+      <label for="service">메일 서비스</label>
+      <p id="service-hint" class="hint">편지를 맡길 메일 서버예요. 보내는 주소와 같은 곳을 골라요.</p>
+      <select id="service" name="service" aria-describedby="service-hint">
+        <option value="gmail">Gmail (smtp.gmail.com)</option>
+        <option value="naver">네이버 (smtp.naver.com)</option>
+      </select>
+      <label for="from">보내는 주소</label>
+      <p id="from-hint" class="hint">받는 사람에게 보여요. 시험용으로 새로 만든 계정이 좋아요.</p>
+      <input id="from" name="from" type="email" placeholder="예: lab-test@gmail.com" aria-describedby="from-hint" required>
+      <!-- 비밀번호 이름과 안내는 고른 메일 서비스의 것만 보인다. -->
+      <label for="password"><span data-service="gmail">앱 비밀번호</span><span data-service="naver" hidden>애플리케이션 비밀번호</span></label>
+      <p id="password-hint" class="hint">
+        <span data-service="gmail">평소 쓰는 Google 비밀번호가 아니라 Google 계정에서 따로 만드는 비밀번호예요.</span>
+        <span data-service="naver" hidden>평소 쓰는 네이버 비밀번호가 아니라 네이버 ID에서 따로 만드는 비밀번호예요.</span>
+        로그인할 때만 쓰고 저장하지 않아요.
+      </p>
+      <ol class="hint" data-service="gmail">
+        <li>Google 계정에서 2단계 인증을 켜요.</li>
+        <li><a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener noreferrer">Gmail 앱 비밀번호 만들기</a>에서 만들어요.</li>
+      </ol>
+      <ol class="hint" data-service="naver" hidden>
+        <li><a href="https://mail.naver.com" target="_blank" rel="noopener noreferrer">네이버 메일</a>의 환경설정에서 IMAP/SMTP를 "사용함"으로 바꿔요. 켜지 않으면 보낼 수 없어요.</li>
+        <li>네이버 ID의 보안 설정에서 2단계 인증을 켜요.</li>
+        <li>2단계 인증 화면에서 "애플리케이션 비밀번호"를 만들어요.</li>
+      </ol>
+      <input id="password" name="password" type="password" placeholder="예: abcd efgh ijkl mnop" aria-describedby="password-hint" required>
+
+      <h2>2. 편지</h2>
+      <label for="to">받는 주소</label>
+      <p id="to-hint" class="hint">한 번에 한 명에게 보내요. 처음에는 내 주소로 시험해 보세요.</p>
+      <input id="to" name="to" type="email" placeholder="예: friend@naver.com" aria-describedby="to-hint" required>
+      <label for="subject">제목</label>
+      <input id="subject" name="subject" maxlength="100" placeholder="예: 시험 메일" required>
+      <label for="text">내용</label>
+      <textarea id="text" name="text" rows="6" maxlength="2000" placeholder="예: 안녕하세요. 시험으로 보냅니다." required></textarea>
+
+      <h2>3. 보내질 편지</h2>
+      <p class="hint">적은 내용이 이런 모양으로 전달돼요. 비어 있는 칸은 예시로 보여요. 비밀번호는 편지에 담기지 않아요.</p>
+      <pre id="preview" class="preview"></pre>
+      <button type="submit" id="send" class="button">보내기</button>
+    </form>
+    <p id="status" class="status" role="status"></p>
+  </main>
+</body>
+</html>
