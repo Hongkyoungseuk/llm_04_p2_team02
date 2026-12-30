@@ -9,7 +9,10 @@ const valueOf = (name) => {
 };
 
 function showPreview() {
-  preview.textContent = `From: ${valueOf('from')}\nTo: ${valueOf('to')}\nSubject: ${valueOf('subject')}\n\n${valueOf('text')}`;
+  // 이름은 비워 둘 수 있어서 예시로 채우지 않는다. form.name은 다른 뜻이라 elements에서 찾는다.
+  const name = letter.elements.name.value.trim();
+  const from = name ? `${name} <${valueOf('from')}>` : valueOf('from');
+  preview.textContent = `From: ${from}\nTo: ${valueOf('to')}\nSubject: ${valueOf('subject')}\n\n${valueOf('text')}`;
 }
 
 // 비밀번호 예시. 네이버는 만들어진 모양을 확인하지 못해 글로 안내한다.

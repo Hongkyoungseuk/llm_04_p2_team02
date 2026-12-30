@@ -29,7 +29,7 @@ test('확인을 마친 값만 발송 함수로 넘긴다', async (t) => {
   const { post } = await open(t, async (mail) => sent.push(mail));
   const response = await post(JSON.stringify({ ...good, bcc: 'b@example.com' }));
   assert.equal(response.status, 200);
-  assert.deepEqual(sent, [{ service: 'gmail', from: 'me@example.com', password: 'abcdefgh', to: 'a@example.com', subject: '제목', text: '내용' }]);
+  assert.deepEqual(sent, [{ service: 'gmail', name: '', from: 'me@example.com', password: 'abcdefgh', to: 'a@example.com', subject: '제목', text: '내용' }]);
 });
 
 test('잘못 적은 요청은 이유를 알려주고 보내지 않는다', async (t) => {
