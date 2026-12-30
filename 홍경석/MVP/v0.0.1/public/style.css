@@ -81,12 +81,21 @@ button { cursor: pointer; }
   border-radius: 1.1rem 1.1rem 0.2rem 1.1rem;
   background: var(--stamp);
   color: #fff;
+  line-height: 1.4;
 }
 
-.answer { margin: 0 0 0.75rem; max-width: 36rem; }
+.answer {
+  width: fit-content;
+  max-width: 85%;
+  margin: 0 0 0.75rem;
+  padding: 0.6rem 1rem;
+  border-radius: 1.1rem 1.1rem 1.1rem 0.2rem;
+  background: var(--paper);
+  line-height: 1.4;
+}
 .follow { margin-top: 1.25rem; font-weight: 600; }
 .waiting { color: var(--soft); }
-.failed { padding-left: 0.75rem; border-left: 3px solid #b3261e; }
+.failed { border: 1px solid #b3261e; }
 
 /* 신청 서류처럼 한 장에 이어서 적은 정책 목록 */
 .sheet { margin: 0; padding: 0; list-style: none; background: var(--paper); border-top: 3px solid var(--ink); }
