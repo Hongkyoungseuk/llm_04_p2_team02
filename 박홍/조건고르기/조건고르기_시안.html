@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>광주 생활 도우미 · 조건 고르기 시안</title>
+<title>광클 · 조건 고르기 시안</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{
@@ -518,12 +518,12 @@ blockquote{margin:0;padding:14px 16px;background:#f0f2f7;border-radius:var(--r);
 <div class="desk">
   <div class="phone" id="phone">
     <main class="scroll" id="home"><div class="main">
-      <div class="top"><div><h1>광주 생활 도우미</h1><p id="tags"></p></div>
+      <div class="top"><div><h1>광클</h1><p id="tags"></p></div>
         <button class="edit" type="button" id="edit"></button></div>
       <div class="grid" id="grid"></div>
       <div class="lst" id="list" hidden></div>
       <p class="sr" id="say" aria-live="polite"></p>
-      <p class="foot">2026년 12월 29일 기준이에요. 최종 자격은 담당 기관이 정합니다.</p>
+      <p class="foot">2026년 12월 30일 기준이에요. 최종 자격은 담당 기관이 정합니다.</p>
     </div></main>
     <div class="ask" id="ask"></div>
     <div id="layers"></div>
@@ -545,7 +545,7 @@ blockquote{margin:0;padding:14px 16px;background:#f0f2f7;border-radius:var(--r);
    TEAM   청년·정착 30건: 홍경석 시연 화면(v0.1)의 자료와 규칙을 그대로 옮김
    OLD    노인복지: 박홍 규칙과 43건 표
    아래   가족·육아(홍경석 조사), 자영업(리서치3)을 고른 답에 맞춰 판정 */
-const TODAY = '2026-12-29', NOW = new Date(2026, 11, 29);
+const TODAY = '2026-12-30', NOW = new Date(2026, 11, 30);
 const TEAM = (() => {
 /* ───────── 1. 선택지 ───────── */
 const CHECKED_AT = '2026-12-28';
@@ -1470,7 +1470,7 @@ const SCREENS = [
      <details class="s-ex"><summary>예시 인물로 먼저 보기</summary>${EXAMPLES.map((e, i) => `<button type="button" data-ex="${i}">${e.label}</button>`).join('')}</details>`},
 
   {id:'me', seg:0, name:'나이와 성별', title:'나이와 성별을<br>알려 주세요', sub:'지원마다 나이 기준이 달라요.', need:['age','sex'], val:() => [`만 ${A.age}세`, NAME.sex[A.sex]].filter(Boolean).join(', '),
-   html:() => `<div data-q="age">${stepper('age', '만 나이')}</div><div class="line" aria-hidden="true"><i class="young" style="left:${agePos(19)}%;right:${100 - agePos(39)}%"></i>${[19,34,39].map(n => `<i class="mk" style="left:${agePos(n)}%" data-t="${n}세"></i>`).join('')}<b class="me" id="meDot"></b></div><p class="tip" id="ageTip" aria-live="polite"></p>${chips('sex', '성별', [['f','여성'],['m','남성'],['na','답 안 할래요']], 3)}`,
+   html:() => `<div data-q="age">${stepper('age', '만 나이')}</div><div class="line" aria-hidden="true"><i class="young" style="left:${agePos(19)}%;right:${100 - agePos(39)}%"></i>${[19,34,39].map(n => `<i class="mk" style="left:${agePos(n)}%" data-t="${n}세"></i>`).join('')}<b class="me" id="meDot"></b></div><p class="tip" id="ageTip" aria-live="polite"></p>${chips('sex', '성별', [['f','여성'],['m','남성'],['na','비공개']], 3)}`,
    sync(){ const n = A.age, d = $('#meDot'), t = $('#ageTip'), [txt, c] = n ? ageTip(n) : ['숫자를 누르면 바로 적을 수 있어요.']; d.style.opacity = n ? 1 : 0; if (n) d.style.left = agePos(n) + '%'; d.textContent = n || ''; if (t.textContent !== txt) t.textContent = txt; t.className = 'tip ' + (c || ''); }},
 
   {id:'live', seg:1, name:'광주 거주', title:'지금 광주에<br>살고 있나요?', sub:'이사하기 전에도 미리 볼 수 있어요.', need:() => ['live', ...(A.live === 'no' ? ['when'] : [])],
