@@ -10,7 +10,8 @@ const valueOf = (name) => {
 
 function showPreview() {
   // 이름은 비워 둘 수 있어서 예시로 채우지 않는다. form.name은 다른 뜻이라 elements에서 찾는다.
-  const name = letter.elements.name.value.trim();
+  // "홍두깨 <주소>"처럼 적으면 이름만 쓴다. src/email.js의 cleanName과 같게 둔다.
+  const name = letter.elements.name.value.trim().replace(/\s*<[^<>]*>?$/, '').replace(/^"(.*)"$/, '$1');
   const from = name ? `${name} <${valueOf('from')}>` : valueOf('from');
   preview.textContent = `From: ${from}\nTo: ${valueOf('to')}\nSubject: ${valueOf('subject')}\n\n${valueOf('text')}`;
 }

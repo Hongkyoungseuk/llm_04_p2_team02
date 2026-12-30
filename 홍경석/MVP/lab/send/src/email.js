@@ -21,11 +21,15 @@ function cleanAddress(value, message) {
   return address;
 }
 
+// "홍두깨 <주소>"처럼 적어도 이름만 남긴다. 주소까지 이름에 들어가면 받는 쪽에 이름이 제대로 보이지 않는다.
+// 한 줄이어야 해서 줄바꿈은 빈칸으로 바꾼다.
+const cleanName = (value) => (typeof value === 'string' ? value.trim().replace(/\s+/g, ' ').replace(/ ?<[^<>]*>?$/, '').replace(/^"(.*)"$/, '$1') : '');
+
 export function readEmail(input) {
   const service = input?.service;
   if (typeof service !== 'string' || !Object.hasOwn(SERVERS, service)) throw fail(400, '메일 서비스를 골라 주세요.');
-  // 이름은 비워 둘 수 있다. 한 줄이어야 해서 줄바꿈을 빈칸으로 바꾼다.
-  const name = typeof input.name === 'string' ? input.name.trim().replace(/\s+/g, ' ') : '';
+  // 이름은 비워 둘 수 있다.
+  const name = cleanName(input.name);
   if (name.length > MAX_NAME) throw fail(400, `보내는 이름을 ${MAX_NAME}자까지 적어 주세요.`);
   const from = cleanAddress(input.from, '보내는 주소를 확인해 주세요.');
   // 앱 비밀번호는 네 글자씩 띄어 보여주므로 빈칸을 지운다.

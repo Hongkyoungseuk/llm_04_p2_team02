@@ -16,6 +16,13 @@ test('보내는 이름은 한 줄로 만들고 정해진 길이까지만 받는�
   assert.throws(() => readEmail({ ...good, name: '가'.repeat(MAX_NAME + 1) }), { status: 400, message: /보내는 이름/ });
 });
 
+test('이름 칸에 주소까지 적어도 이름만 쓴다', () => {
+  for (const name of ['홍두깨', '홍두깨 <me@example.com>', '홍두깨<me@example.com>', '"홍두깨" <me@example.com>', '홍두깨 <me@exam']) {
+    assert.equal(readEmail({ ...good, name }).name, '홍두깨');
+  }
+  assert.equal(readEmail({ ...good, name: '<me@example.com>' }).name, '');
+});
+
 test('필요한 값이 없거나 잘못되면 무엇을 고칠지 알려준다', () => {
   const cases = [
     [undefined, /메일 서비스/],
