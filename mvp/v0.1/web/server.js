@@ -1,0 +1,67 @@
+// 내 컴퓨터에서 화면을 볼 때만 쓰는 서버. 이 컴퓨터에서만 접속할 수 있다. 실행: npm start
+import { existsSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import { extname, join, relative } from 'node:path';
+import { Readable } from 'node:stream';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { POST } from '../api/chat.js';
+import { MOUNTS } from './mounts.js';
+
+const TYPES = {
+  '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2',
+};
+
+// 주소에 맞는 파일의 자리. 정해 둔 폴더 밖이거나 보여줄 종류가 아니면 null.
+export function fileFor(url) {
+  let path;
+  try {
+    path = decodeURIComponent(new URL(url, 'http://localhost').pathname);
+  } catch {
+    return null;
+  }
+  if (path === '/' || path === '/chat/') path += 'index.html';
+  const { prefix, dir } = MOUNTS.find((mount) => path.startsWith(mount.prefix));
+  const file = join(dir, path.slice(prefix.length));
+  return relative(dir, file).startsWith('..') || !TYPES[extname(file)] ? null : file;
+}
+
+// 버셀이 하는 것처럼 api/chat.js를 부른다.
+async function answerChat(req, res) {
+  if (req.method !== 'POST') {
+    res.writeHead(405).end();
+    return;
+  }
+  const headers = { 'x-real-ip': req.socket.remoteAddress };
+  const answer = await POST(new Request('http://localhost/api/chat', { method: 'POST', headers, body: Readable.toWeb(req), duplex: 'half' }));
+  res.writeHead(answer.status, { 'content-type': TYPES['.json'] }).end(await answer.text());
+}
+
+export const server = createServer(async (req, res) => {
+  // 채팅 화면은 파일을 상대 주소로 찾으므로 끝에 /가 있어야 한다. # 뒤의 나이와 구는 브라우저가 그대로 옮긴다.
+  if (req.url === '/chat') {
+    res.writeHead(302, { location: '/chat/' }).end();
+    return;
+  }
+  if (req.url === '/api/chat') {
+    await answerChat(req, res);
+    return;
+  }
+  const file = fileFor(req.url);
+  try {
+    if (!file) throw new Error('없는 주소');
+    const body = await readFile(file);
+    res.writeHead(200, { 'content-type': TYPES[extname(file)], 'content-security-policy': "default-src 'self'", 'cache-control': 'no-store' }).end(body);
+  } catch {
+    res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' }).end('찾을 수 없어요.');
+  }
+});
+
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
+  // Gemini 키는 chat/.env에 있을 때만 읽는다. 없으면 채팅은 예시 질문만 답한다.
+  const env = fileURLToPath(new URL('../chat/.env', import.meta.url));
+  if (existsSync(env)) process.loadEnvFile(env);
+  const port = Number(process.env.PORT) || 3200;
+  server.listen(port, '127.0.0.1', () => console.log(`http://localhost:${port} 에서 열렸습니다.`));
+}

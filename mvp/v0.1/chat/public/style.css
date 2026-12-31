@@ -61,6 +61,9 @@ button { cursor: pointer; }
   white-space: nowrap;
 }
 
+/* 앱으로 돌아가기. 좁으면 두 줄이 된다 */
+.back { flex: 1; display: flex; align-items: center; min-height: 2.75rem; padding: 0; color: inherit; line-height: 1.35; white-space: normal; }
+
 .log { flex: 1; padding-block: 0.25rem 1.5rem; }
 
 /* 첫 화면 */

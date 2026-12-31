@@ -10,6 +10,8 @@ const reset = document.querySelector('#reset');
 let state = null;
 let knownAge = null;
 const PLACEHOLDER = input.placeholder;
+const guide = document.querySelector('.guide');
+const GUIDE = guide.textContent;
 const DISTRICTS = ['동구', '서구', '남구', '북구', '광산구'];
 
 function make(tag, className, text) {
@@ -118,10 +120,12 @@ function showKnown() {
   known.hidden = !entries.length;
 }
 
-// 나이가 든 예시 질문. 앱에서 온 사람이 누르면 앱에서 고른 나이가 바뀌므로 숨긴다.
-function hideAgeExamples(hide) {
+// 앱에서 나이를 받았으면(known) 첫 화면에서 나이를 묻지 않는다.
+// 나이가 든 예시 질문도 숨긴다. 누르면 앱에서 고른 나이가 바뀐다.
+function skipAge(known) {
+  guide.textContent = known ? '무엇이 필요한지 적어 주세요.' : GUIDE;
   for (const button of document.querySelectorAll('#examples button')) {
-    if (/\d+(살|년생)/.test(button.textContent)) button.parentElement.hidden = hide;
+    if (/\d+(살|년생)/.test(button.textContent)) button.parentElement.hidden = known;
   }
 }
 
@@ -137,7 +141,7 @@ function receiveFromApp() {
   if (age === null && district === null) return;
   state = { district, age };
   knownAge = age === null ? null : `${age}세`;
-  hideAgeExamples(true);
+  skipAge(age !== null);
   reset.hidden = false;
   showKnown();
 }
@@ -198,9 +202,14 @@ reset.addEventListener('click', () => {
   log.replaceChildren(intro);
   intro.hidden = false;
   reset.hidden = true;
-  hideAgeExamples(false);
+  skipAge(false);
   showKnown();
   input.focus();
 });
 
+// 앱과 같은 주소의 /chat/에서 열렸을 때만 돌아갈 앱이 있다. 자리가 좁아 제목 대신 보여준다.
+if (/^\/chat(\/|$)/.test(location.pathname)) {
+  document.querySelector('#back').hidden = false;
+  document.querySelector('#title').className = 'hidden';
+}
 receiveFromApp();
