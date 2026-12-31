@@ -11,6 +11,7 @@ import { compareRows } from './compare.js';
 import { planBar } from './plan.js';
 import { h, icon } from './ui/dom.js';
 import { FIELDS } from './ui/fields.js';
+import { turnDots } from './ui/slide.js';
 import { frame, glyph, heading, listOf, logo, marks, phoneSection, rowButton, section, small } from './ui/parts.js';
 
 const LAST_WORD = '최종 자격은 담당 기관이 정합니다.';
@@ -74,7 +75,7 @@ function fieldSection(s, { r, go, plan, todos, opened, openMore }) {
 }
 
 export function listScreen(context) {
-  const { a, r, go, demo } = context;
+  const { a, r, go, demo, turn } = context;
   const ok = r.now.filter((x) => x.verdict === 'ok').length;
   const { ending, daysLeft } = r, first = endingOrder(r)[0];
   const sameDay = ending.every((x) => x.endsOn.getTime() === first.endsOn.getTime());
@@ -88,7 +89,7 @@ export function listScreen(context) {
         h('button', { type: 'button', class: 'pill-button', 'data-key': 'mine', onclick: () => go({ step: 'mine' }) }, '조건 바꾸기')),
       h('div', { class: 'content' },
         h('div', { class: 'list-title' }, heading(`살펴볼 지원 ${r.now.length}건`),
-          h('button', { type: 'button', class: 'pill-button', 'data-key': 'home', onclick: () => go({ step: 'home' }) }, '타일로 보기')),
+          h('button', { type: 'button', class: 'pill-button', 'data-key': 'home', onclick: () => turn('home') }, '타일로 보기')),
         r.now.length > 0
           ? h('p', { class: 'summary' }, `맞아 보여요 ${ok} · 확인 필요 ${r.now.length - ok}`)
           : h('p', { class: 'summary' }, '지금 조건에 맞는 지원을 찾지 못했어요. 조건을 바꿔 볼까요?'),
@@ -106,7 +107,7 @@ export function listScreen(context) {
           ])),
         h('p', { class: 'note' }, LAST_WORD))),
     h('footer', { class: 'bottom' }, h('a', { class: 'big chat', href: chatLink(a, demo) },
-      h('img', { src: '/images/otter_chat.webp', alt: '', width: 36, height: 36 }), '채팅으로 물어보기')));
+      h('img', { src: '/images/otter_chat.webp', alt: '', width: 36, height: 36 }), '채팅으로 물어보기'), turnDots('list')));
 }
 
 // ── 곧 끝나는 지원과 마감된 지원 ──

@@ -18,6 +18,7 @@ import { contentOf } from './setup.js';
 import * as store from './store.js';
 import { h, icon, lines } from './ui/dom.js';
 import { heading, logo } from './ui/parts.js';
+import { makeSlider } from './ui/slide.js';
 import { settle, toast } from './ui/toast.js';
 
 const RESULT_SCREENS = {
@@ -48,7 +49,8 @@ const opened = new Set(); // 리스트와 지원 고르기에서 "더 보기"를
 const homeView = { open: null }; // 타일 메인화면에서 펼친 타일
 
 // 지금 보는 화면. step: 화면 이름, id: 지원 번호(비교 화면은 "a21 a24"처럼 둘), edit: 내 조건에서 고치러 온 화면이면 몇 번째로 연 것인지,
-// fixing: 내 계획에서 더 고르러 온 것인지, onward: 추천 결과에서 이어서 고르러 온 것인지, field: 리스트에서 펼쳐 보여줄 분야
+// fixing: 내 계획에서 더 고르러 온 것인지, onward: 추천 결과에서 이어서 고르러 온 것인지, field: 리스트에서 펼쳐 보여줄 분야,
+// from: 메인화면에서 연 리스트인지
 let here = first;
 
 const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -68,9 +70,25 @@ const places = new Map(); // 화면마다 보던 자리와 누르던 줄. 뒤로
 const nameOf = ({ step, id }) => (id ? `${step} ${id}` : step);
 
 function go(next) {
-  history.pushState(next, '');
-  show(next);
+  const to = next.step === 'list' && here.step === 'home' ? { ...next, from: 'home' } : next;
+  history.pushState(to, '');
+  show(to);
 }
+
+// 메인화면과 리스트를 옆으로 넘긴다. 리스트에서 돌아올 때는 뒤로 가서, 여러 번 넘겨도 뒤로 가기가 길어지지 않는다.
+const slider = makeSlider(root, {
+  step: () => here.step,
+  make(step, holder) {
+    const page = screen({ step });
+    holder.append(page);
+    page.dispatchEvent(new Event('placed'));
+    if (step === 'home') page.querySelector('.body').scrollTop = places.get('home')?.scroll ?? 0;
+  },
+  arrive(step) {
+    if (step === 'home' && here.from === 'home') history.back();
+    else go({ step });
+  },
+});
 
 function show(next, { back = false } = {}) {
   places.set(nameOf(here), { scroll: root.querySelector('.body')?.scrollTop ?? 0, key: document.activeElement?.dataset?.key });
@@ -310,19 +328,19 @@ function noticeScreen(title, button, onPress) {
     button && h('footer', { class: 'bottom' }, h('button', { type: 'button', class: 'big', onclick: onPress }, button)));
 }
 
-function screen() {
-  if (here.step === 'demo') return demoScreen(choosePerson);
-  const make = RESULT_SCREENS[here.step];
-  if (!make && here.step !== 'priority') return here.step === 'start' ? startScreen() : questionScreen();
+function screen(at = here) {
+  if (at.step === 'demo') return demoScreen(choosePerson);
+  const make = RESULT_SCREENS[at.step];
+  if (!make && at.step !== 'priority') return at.step === 'start' ? startScreen() : questionScreen();
   if (failed) return noticeScreen('지원 자료를\n불러오지 못했어요', '다시 불러오기', () => { load(); redraw(); });
   if (!catalog) return noticeScreen('지원을\n찾고 있어요');
   try {
     if (!make) return questionScreen();
     const r = complete() ? resultNow() : null;
-    const context = { a: answers, r, demo, plan, act, go, todos, opened, openMore, forget, view: homeView };
-    if (here.step === 'review') return make({ ...context, on: reviewActions, review: { ...review, shown: shownReview(r), hasAi: review.answer !== null } });
-    if (here.step === 'pick') return make({ ...context, first: shownReview(r).first.map(({ item }) => item), fixing: here.fixing, onward: here.onward });
-    return make({ ...context, id: here.id, edit: (step) => go({ step, edit: 1 }), finish: finishMine, again: openReview });
+    const context = { a: answers, r, demo, plan, act, go, todos, opened, openMore, forget, view: homeView, turn: slider.slideTo };
+    if (at.step === 'review') return make({ ...context, on: reviewActions, review: { ...review, shown: shownReview(r), hasAi: review.answer !== null } });
+    if (at.step === 'pick') return make({ ...context, first: shownReview(r).first.map(({ item }) => item), fixing: at.fixing, onward: at.onward });
+    return make({ ...context, id: at.id, edit: (step) => go({ step, edit: 1 }), finish: finishMine, again: openReview });
   } catch (error) {
     console.error(error);
     return noticeScreen('결과를\n만들지 못했어요', '처음부터 다시 고르기', forget);
@@ -331,6 +349,7 @@ function screen() {
 
 function render() {
   const page = screen();
+  slider.clear();
   root.replaceChildren(page);
   // 65세가 넘으면 결과 화면의 글자를 키운다.
   document.documentElement.classList.toggle('large', here.step in RESULT_SCREENS && answers.age >= 65);

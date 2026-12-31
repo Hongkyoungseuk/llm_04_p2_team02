@@ -6,6 +6,7 @@ import { words } from './rules/words.js';
 import { h, icon } from './ui/dom.js';
 import { FIELDS } from './ui/fields.js';
 import { logo } from './ui/parts.js';
+import { turnDots } from './ui/slide.js';
 import { fillTile, makeRuler } from './ui/tile.js';
 
 const GAP = 8; // 타일 사이
@@ -27,7 +28,7 @@ function sizesOf(cols, rows, width, room) {
 }
 
 // view.open은 펼친 타일의 이름. 다른 화면에 다녀와도 그대로 두려고 app.js가 가지고 있는다.
-export function homeScreen({ a, r, demo, plan, todos, go, view }) {
+export function homeScreen({ a, r, demo, plan, todos, go, turn: turnTo, view }) {
   const s = homeState(r, plan, todos.done);
   const grid = h('div', { class: 'tiles' });
   const page = h('div', { class: 'page list home', onplaced: () => { draw(); watch(); } },
@@ -38,7 +39,8 @@ export function homeScreen({ a, r, demo, plan, todos, go, view }) {
       grid,
       h('footer', { class: 'home-foot' },
         h('p', {}, '최종 자격은 담당 기관이 정합니다.'),
-        h('button', { type: 'button', class: 'pill-button', 'data-key': 'list', onclick: () => go({ step: 'list' }) }, '리스트로 보기')))));
+        h('button', { type: 'button', class: 'pill-button', 'data-key': 'list', onclick: () => turnTo('list') }, '리스트로 보기')))),
+    turnDots('home'));
 
   let peek = null; // 설명을 보이는 중인 타일. 다른 화면에 다녀오면 앞면으로 돌아온다.
   let shown = []; // 지금 그려진 타일들 { tile, button, k, ruler }

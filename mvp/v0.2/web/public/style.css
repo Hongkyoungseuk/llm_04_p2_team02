@@ -210,7 +210,7 @@ h1:focus-visible, .field > h2:focus, .choice input:focus-visible + span { outlin
 .tiles { position: relative; flex: 1; margin: 0 var(--side); font-size: var(--z); }
 .tiles.split { display: flex; gap: 8px; }
 .tile-part { display: grid; flex: 1; min-width: 0; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: 8px; }
-.home-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 0.75rem; padding: 0.5rem var(--side) max(0.6rem, env(safe-area-inset-bottom)); }
+.home-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 0.75rem; padding: 0.4rem var(--side) 0.1rem; }
 .home-foot p { font-size: 0.875rem; color: var(--sub); }
 .tile { position: relative; display: block; min-width: 0; overflow: hidden; padding: 0; border: 0; border-radius: 18px; background: var(--tint); font-size: 1em; line-height: 1.3; text-align: left; text-decoration: none; color: var(--ink); transition: opacity 0.2s; }
 .tile-etc, .tile-due { background: var(--card); }
@@ -298,6 +298,19 @@ h1:focus-visible, .field > h2:focus, .choice input:focus-visible + span { outlin
 .kid .tile-round { width: 1.875em; height: 1.875em; margin-bottom: 0.375em; }
 .kid b { flex: 1; font-size: 0.90625em; font-weight: 600; }
 .kid > span:last-child { font-size: 0.875em; }
+
+/* ── 메인화면과 리스트 넘기기. --slide는 끈 만큼(ui/slide.js) ── */
+.list, .list .body, .list .bottom { touch-action: pan-y pinch-zoom; } /* 위아래는 브라우저가, 옆은 slide.js가 맡는다 */
+.turn-dots { display: flex; justify-content: center; gap: 6px; padding: 4px 0 max(9px, env(safe-area-inset-bottom)); }
+.turn-dots i { width: 7px; height: 7px; border-radius: 4px; background: #c4b894; }
+.turn-dots .on { width: 18px; background: var(--strong); }
+.list .bottom:has(.turn-dots) { padding-bottom: 0; }
+.bottom .turn-dots { padding-top: 7px; }
+.sliding { position: relative; overflow: hidden; user-select: none; cursor: grabbing; }
+.sliding > .page { transform: translateX(var(--slide)); }
+.slide-next { position: absolute; inset: 0; transform: translateX(calc(var(--from) + var(--slide))); }
+.gliding { pointer-events: none; }
+.gliding > .page, .gliding > .slide-next { transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
 
 /* ── 지원 상세 ── */
 .detail { --side: 1rem; }
@@ -466,4 +479,4 @@ html.large { font-size: 112.5%; }
   .hello p { margin: 0.5rem 0 0.9rem; }
   .hello img { height: min(15rem, 52dvh); }
 }
-@media (prefers-reduced-motion: reduce) { .line-now, .tile { transition: none; } .face.turned, .panel { animation: none; } .spinner { animation-duration: 4s; } }
+@media (prefers-reduced-motion: reduce) { .line-now, .tile { transition: none; } .face.turned, .panel { animation: none; } .gliding > .page, .gliding > .slide-next { transition: none; } .spinner { animation-duration: 4s; } }
