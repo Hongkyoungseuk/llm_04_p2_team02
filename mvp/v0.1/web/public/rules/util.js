@@ -17,6 +17,8 @@ export function parseDay(iso) {
   const [year, month, day] = iso.slice(0, 10).split('-').map(Number);
   return new Date(year, month - 1, day);
 }
+export const isoDate = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+export const monthDay = (d) => `${d.getMonth() + 1}월 ${d.getDate()}일`;
 export const dateOnly = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 export const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
 const dayNumber = (d) => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86_400_000;

@@ -209,7 +209,9 @@ reset.addEventListener('click', () => {
 
 // 앱과 같은 주소의 /chat/에서 열렸을 때만 돌아갈 앱이 있다. 자리가 좁아 제목 대신 보여준다.
 if (/^\/chat(\/|$)/.test(location.pathname)) {
-  document.querySelector('#back').hidden = false;
+  const back = document.querySelector('#back');
+  back.hidden = false;
+  if (new URLSearchParams(location.search).has('demo')) back.href = '/?demo#list'; // 시연용으로 열었으면 시연용으로
   document.querySelector('#title').className = 'hidden';
 }
 receiveFromApp();

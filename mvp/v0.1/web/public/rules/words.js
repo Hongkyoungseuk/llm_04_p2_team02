@@ -1,7 +1,6 @@
 // 자료에 적힌 글을 화면에 보여줄 말로 바꾼다. (app/lib/ui/common.dart, domain/phones.dart와 상세 화면의 글을 옮김)
-import { daysBetween } from './util.js';
+import { daysBetween, monthDay } from './util.js';
 
-const monthDay = (d) => `${d.getMonth() + 1}월 ${d.getDate()}일`;
 const fullDay = (d) => `${d.getFullYear()}년 ${monthDay(d)}`;
 
 // "2026-11-13부터"를 "2026년 11월 13일부터"로. 뒤에 이어지는 "~04-30"도 함께 바꾼다.
@@ -37,7 +36,7 @@ export const openedText = (last) => `${last.getFullYear()}년에는 ${monthDay(l
 export function checkedText(x, catalog) {
   const day = catalog.checkedAt;
   if (!day) return '';
-  const fixed = catalog.news.filter((n) => n.touched.has(x.dataKey) && n.date > day).map((n) => n.date);
+  const fixed = catalog.news.filter((n) => (n.added.includes(x.dataKey) || x.dataKey in n.changed) && n.date > day).map((n) => n.date);
   if (!fixed.length) return `${fullDay(day)}에 확인한 내용이에요.`;
   return `${fullDay(day)}에 확인하고 ${monthDay(new Date(Math.max(...fixed)))}에 고친 내용이에요.`;
 }

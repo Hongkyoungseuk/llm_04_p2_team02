@@ -124,7 +124,8 @@ export function tagsOf(a) {
 }
 
 // 채팅 화면의 주소. 나이와 구만 넘긴다. # 뒤의 값은 서버로 가지 않고, 채팅 화면이 읽은 뒤 주소창에서 지운다.
-export const chatLink = (a) => `/chat/#${new URLSearchParams({ age: a.age, gu: a.gu })}`;
+// 시연용이면 ?demo를 붙여, 돌아올 때도 시연용 주소로 온다.
+export const chatLink = (a, demo = false) => `/chat/${demo ? '?demo' : ''}#${new URLSearchParams({ age: a.age, gu: a.gu })}`;
 
 // "어머니를", "부모님을"
 export const kinObject = (who) => josa(who || '부모님', '을', '를');

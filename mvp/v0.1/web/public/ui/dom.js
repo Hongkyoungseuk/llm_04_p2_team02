@@ -10,7 +10,7 @@ export function h(tag, props = {}, ...children) {
     else if (key === 'checked' || key === 'value' || key === 'selected') element[key] = value;
     else element.setAttribute(key, value === true ? '' : value);
   }
-  element.append(...children.flat().filter((child) => child !== null && child !== undefined && child !== false));
+  element.append(...children.flat(Infinity).filter((child) => child !== null && child !== undefined && child !== false));
   return element;
 }
 

@@ -13,7 +13,7 @@ export function makeCatalog({ youth, senior, extra = [], guide, meta }) {
     median: guide.median ?? {}, // 연도 → 기준 중위소득(1인 가구부터, 한 달에 몇 원)
     version: meta?.version ?? '',
     checkedAt: meta?.checkedAt ? parseDay(meta.checkedAt) : null,
-    // 최근에 올린 기록: 올린 날과, 그때 새로 넣거나 고친 지원의 이름(a13, s7)
-    news: (meta?.news ?? []).map(({ date, added = [], changed = {} }) => ({ date: parseDay(date), touched: new Set([...added, ...Object.keys(changed)]) })),
+    // 최근에 올린 기록: 올린 날, 자료의 버전, 새로 넣은 지원의 이름(a13, s7), 고친 지원의 이름 → 바뀐 칸
+    news: (meta?.news ?? []).map(({ date, version = null, added = [], changed = {} }) => ({ date: parseDay(date), version, added, changed })),
   };
 }

@@ -1,32 +1,54 @@
 // 화면을 바꾸고 다시 그리는 곳. 고른 답은 이 기기에만 저장한다(store.js). 채팅 화면에는 나이와 구만 넘긴다.
 import { loadCatalog } from './data.js';
+import { demoDay, demoScreen, isDemo } from './demo.js';
+import { pickScreen, planItemScreen, planScreen } from './plan.js';
 import { closedScreen, endingScreen, itemScreen, listScreen, mineScreen, priorityContent } from './results.js';
 import { Answers } from './rules/answers.js';
+import { Plan } from './rules/plan.js';
 import { Result } from './rules/result.js';
 import { FLOW, QUESTION_NAMES, SEGMENTS, STEPS, firstMissing } from './rules/steps.js';
 import { dateOnly } from './rules/util.js';
 import { contentOf } from './setup.js';
 import * as store from './store.js';
 import { h, icon, lines } from './ui/dom.js';
+import { heading } from './ui/parts.js';
+import { settle, toast } from './ui/toast.js';
 
-const RESULT_SCREENS = { list: listScreen, item: itemScreen, ending: endingScreen, closed: closedScreen, mine: mineScreen };
+const RESULT_SCREENS = {
+  list: listScreen, item: itemScreen, ending: endingScreen, closed: closedScreen, mine: mineScreen,
+  pick: pickScreen, plan: planScreen, planItem: planItemScreen,
+};
 const root = document.querySelector('#app');
-const saved = store.read();
+const demo = isDemo(location.search); // 시연용 주소로 열었는지
+const now = () => (demo ? demoDay() : new Date());
+const first = { step: demo ? 'demo' : 'start' }; // 처음 화면
+// 고른 답을 두는 곳. 시연용은 이 창에서만 기억해, 채팅에 다녀와도 이어진다. 브라우저가 막아 두었으면 null.
+const storage = (() => {
+  try {
+    return demo ? sessionStorage : localStorage;
+  } catch {
+    return null;
+  }
+})();
+const saved = store.read(storage);
 let answers = saved?.answers ?? new Answers();
 let todosDone = saved?.todos ?? new Set(); // 마친 이사 할 일. "이사 단계-번호"
+let plan = saved?.plan ?? new Plan(); // 내 계획에 담은 지원
 let catalog = null; // 지원 자료. 받는 동안은 null
 let failed = false; // 자료를 받지 못했는지
 let shownDay = null; // 마지막으로 그린 날
-const opened = new Set(); // 목록에서 "더 보기"를 누른 분야
+const opened = new Set(); // 목록과 지원 고르기에서 "더 보기"를 누른 분야
 
-// 지금 보는 화면. step: 화면 이름, id: 지원 번호, edit: 내 조건에서 고치러 온 화면이면 몇 번째로 연 것인지
-let here = { step: 'start' };
+// 지금 보는 화면. step: 화면 이름, id: 지원 번호, edit: 내 조건에서 고치러 온 화면이면 몇 번째로 연 것인지,
+// fixing: 내 계획에서 더 고르러 온 것인지
+let here = first;
 
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const complete = () => firstMissing(answers) === null;
 const missing = () => STEPS[here.step].missing(answers);
 const buttonText = () => (here.edit ? '이렇게 바꾸기' : STEPS[here.step].button?.(answers) ?? '다음');
-const save = () => store.write({ answers, todos: todosDone });
+const save = () => store.write({ answers, todos: todosDone, plan }, storage);
+const today = () => dateOnly(now());
 
 function showQuestion(key) {
   root.querySelector(`[data-q="${key}"]`)?.scrollIntoView({ block: 'nearest', behavior: still.matches ? 'auto' : 'smooth' });
@@ -48,7 +70,7 @@ function show(next, { back = false } = {}) {
   const gap = firstMissing(answers), at = FLOW.indexOf(next.step);
   // 내 조건에서 고치는 동안은 비어 있어도 된다. 모두 지운 뒤에 뒤로 온 것이면 처음부터 묻는다.
   const fixing = (next.edit || next.step === 'mine') && Object.keys(answers.pick).length > 0;
-  const early = gap !== null && !fixing && (at < 0 || at > FLOW.indexOf(gap));
+  const early = gap !== null && !fixing && next.step !== 'demo' && (at < 0 || at > FLOW.indexOf(gap));
   here = early ? { step: gap } : next;
   if (early) history.replaceState(here, '');
   render();
@@ -85,13 +107,25 @@ function finishMine() {
   else history.back(); // 내 조건은 목록에서만 연다
 }
 
-function forget() {
-  store.clear();
-  answers = new Answers();
+// 고른 것을 모두 지우고 새 답으로 시작한다.
+function reset(next = new Answers()) {
+  store.clear(storage);
+  answers = next;
   todosDone = new Set();
+  plan = new Plan();
   opened.clear();
   places.clear();
-  go({ step: 'start' });
+}
+
+function forget() {
+  reset();
+  go(first);
+}
+
+// 시연: 예시 인물이면 바로 추천 순서로, 아니면 실제 앱과 같은 시작 화면으로
+function choosePerson(make) {
+  reset(make?.());
+  go({ step: make ? 'priority' : 'start' });
 }
 
 // ── 답 바꾸기 ──
@@ -125,8 +159,8 @@ function change(edit) {
   if (asked) showQuestion(asked);
 }
 
-const resultNow = () => new Result(answers, catalog, new Date());
-const content = () => (here.step === 'priority' ? priorityContent({ a: answers, r: resultNow(), change }) : contentOf(here.step, { a: answers, now: new Date(), change, touch }));
+const resultNow = () => new Result(answers, catalog, now(), { keep: plan.ids });
+const content = () => (here.step === 'priority' ? priorityContent({ a: answers, r: resultNow(), change }) : contentOf(here.step, { a: answers, now: now(), change, touch }));
 
 const todos = {
   get done() { return todosDone; },
@@ -134,6 +168,31 @@ const todos = {
     if (on) todosDone.add(key);
     else todosDone.delete(key);
     save();
+  },
+};
+
+// ── 내 계획 고치기 ──
+
+// 고치고 다시 그린다. 알림(text)에는 잘못 눌렀을 때 되돌리는 버튼이 붙는다.
+function changePlan(id, edit, text, canUndo = true) {
+  const before = plan.snapshot(id);
+  const apply = (work) => {
+    work();
+    save();
+    redraw();
+  };
+  apply(edit);
+  if (text) toast(text, canUndo && (() => apply(() => plan.restore(id, before))));
+}
+
+const act = {
+  move: (x, stage, text) => changePlan(x.id, () => plan.move(x, stage, today(), catalog.version), text),
+  drop: (id, text) => changePlan(id, () => plan.remove(id), text),
+  edit: (id, values, text) => changePlan(id, () => plan.edit(id, values), text, false),
+  // 지원 고르기에서 다시 누르면 뺀다. 이미 신청을 시작한 것은 그대로 둔다.
+  unpick(x) {
+    const started = plan.of(x.id).stage !== 'picked';
+    changePlan(x.id, () => { if (!started) plan.remove(x.id); }, started && '신청을 시작한 지원은 내 계획에서 그만둘 수 있어요.', false);
   },
 };
 
@@ -145,8 +204,6 @@ function openMore(field, first) {
 }
 
 // ── 그리기 ──
-
-const heading = (text) => h('h1', { id: 'title', tabindex: -1 }, lines(text));
 
 function progress() {
   const at = SEGMENTS.findIndex((segment) => segment.steps.includes(here.step));
@@ -192,6 +249,7 @@ function noticeScreen(title, button, onPress) {
 }
 
 function screen() {
+  if (here.step === 'demo') return demoScreen(choosePerson);
   const make = RESULT_SCREENS[here.step];
   if (!make && here.step !== 'priority') return here.step === 'start' ? startScreen() : questionScreen();
   if (failed) return noticeScreen('지원 자료를\n불러오지 못했어요', '다시 불러오기', () => { load(); redraw(); });
@@ -199,7 +257,7 @@ function screen() {
   try {
     if (!make) return questionScreen();
     const r = complete() ? resultNow() : null;
-    return make({ a: answers, r, id: here.id, go, heading, todos, opened, openMore, edit: (step) => go({ step, edit: 1 }), finish: finishMine, forget });
+    return make({ a: answers, r, demo, id: here.id, fixing: here.fixing, plan, act, go, todos, opened, openMore, edit: (step) => go({ step, edit: 1 }), finish: finishMine, forget });
   } catch (error) {
     console.error(error);
     return noticeScreen('결과를\n만들지 못했어요', '처음부터 다시 고르기', forget);
@@ -210,14 +268,17 @@ function render() {
   root.replaceChildren(screen());
   // 65세가 넘으면 결과 화면의 글자를 키운다.
   document.documentElement.classList.toggle('large', here.step in RESULT_SCREENS && answers.age >= 65);
-  shownDay = dateOnly(new Date()).getTime();
+  settle();
+  shownDay = today().getTime();
 }
 
-// 보던 자리를 그대로 두고 다시 그린다.
+// 보던 자리와 누르던 곳을 그대로 두고 다시 그린다. 누르던 것이 없어졌으면 제목으로 간다.
 function redraw() {
-  const { scrollTop } = root.querySelector('.body');
+  const { scrollTop } = root.querySelector('.body'), pressed = document.activeElement;
+  const inside = root.contains(pressed), key = pressed?.dataset?.key;
   render();
   root.querySelector('.body').scrollTop = scrollTop;
+  if (inside) ((key && root.querySelector(`[data-key="${key}"]`)) || root.querySelector('h1')).focus({ preventScroll: true });
 }
 
 async function load() {
@@ -231,14 +292,16 @@ async function load() {
   if (here.step in RESULT_SCREENS || here.step === 'priority') redraw();
 }
 
-addEventListener('popstate', ({ state }) => show(state?.step ? state : { step: 'start' }, { back: true }));
+addEventListener('popstate', ({ state }) => show(state?.step ? state : first, { back: true }));
 // 열어 둔 채 날이 바뀌었으면 오늘 날짜로 다시 판정한다.
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && here.step in RESULT_SCREENS && shownDay !== dateOnly(new Date()).getTime()) redraw();
+  if (!document.hidden && here.step in RESULT_SCREENS && shownDay !== today().getTime()) redraw();
 });
 
-// 전에 다 골라 두었으면 보던 화면이나 목록부터, 아니면 시작 화면부터
-here = saved ? (history.state?.step ? history.state : { step: 'list' }) : { step: 'start' };
-history.replaceState(here, '');
+// 전에 다 골라 두었으면 보던 화면이나 목록부터, 아니면 처음 화면부터.
+// 시연용 주소를 새로 열면 늘 예시 인물부터 고르고, 채팅에서 돌아왔을 때(#list)만 목록으로 간다.
+if (saved && history.state?.step) here = history.state;
+else if (saved && (!demo || location.hash === '#list')) here = { step: 'list' };
+history.replaceState(here, '', location.pathname + location.search);
 render();
 load();
