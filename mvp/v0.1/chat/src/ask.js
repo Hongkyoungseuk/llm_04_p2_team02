@@ -28,7 +28,7 @@ const extract = remember((message, lastAsked) => askJson({
 // AI를 새로 불러야 하는 질문인지 알려준다.
 export const needsAi = (message, state) => !extract.knows(message, state.lastAsked);
 
-export async function ask(message, state) {
+export async function ask(message, state, today) {
   const found = await extract(message, state.lastAsked);
-  return { found, ...reply(found, state, policies) };
+  return { found, ...reply(found, state, policies, today) };
 }

@@ -13,6 +13,7 @@ const PLACEHOLDER = input.placeholder;
 const guide = document.querySelector('.guide');
 const GUIDE = guide.textContent;
 const DISTRICTS = ['동구', '서구', '남구', '북구', '광산구'];
+const demo = new URLSearchParams(location.search).has('demo'); // 앱의 시연용 주소에서 왔는지
 
 function make(tag, className, text) {
   const element = document.createElement(tag);
@@ -43,7 +44,7 @@ function foundCard(count, text) {
 
 function pairs(list, entries) {
   for (const { label, value, check } of entries) {
-    const row = make('div');
+    const row = make('div', value.length > 26 ? 'wide' : ''); // 긴 안내는 한 줄을 다 쓴다. "2026-04-27 ~ 2026-12-31"은 짧은 것
     const cell = make('dd');
     cell.append(make('span', check ? 'check' : '', value));
     row.append(make('dt', '', label), cell);
@@ -158,7 +159,7 @@ async function submit(message) {
     const response = await fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message, state }),
+      body: JSON.stringify({ message, state, demo }),
     });
     const data = await response.json();
     if (!response.ok) throw new Error(data.error);
@@ -211,7 +212,7 @@ reset.addEventListener('click', () => {
 if (/^\/chat(\/|$)/.test(location.pathname)) {
   const back = document.querySelector('#back');
   back.hidden = false;
-  if (new URLSearchParams(location.search).has('demo')) back.href = '/?demo#list'; // 시연용으로 열었으면 시연용으로
+  if (demo) back.href = '/?demo#list'; // 시연용으로 열었으면 시연용으로
   document.querySelector('#title').className = 'hidden';
 }
 receiveFromApp();

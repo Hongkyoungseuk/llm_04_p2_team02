@@ -20,8 +20,9 @@ export function incomeText({ incomeStatus, incomeCondition }) {
   return { none: '제한 없음', unknown: '확인 필요' }[incomeStatus] ?? incomeCondition;
 }
 
-export function periodText({ applyStatus, applyStart, applyEnd }) {
-  return { none: '상시', unknown: '확인 필요' }[applyStatus] ?? `${applyStart ?? ''} ~ ${applyEnd ?? ''}`;
+// applyText는 앱의 신청 안내와 같은 문장. "상시인데 사업은 12월 31일까지"처럼 날짜만으로는 다 말할 수 없을 때 있다.
+export function periodText({ applyStatus, applyStart, applyEnd, applyText }) {
+  return applyText ?? { none: '상시', unknown: '확인 필요' }[applyStatus] ?? `${applyStart ?? ''} ~ ${applyEnd ?? ''}`;
 }
 
 // 화면에 필요한 값만 보낸다. "확인 필요"인 칸은 check로 표시한다.
