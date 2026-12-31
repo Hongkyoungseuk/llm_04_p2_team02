@@ -28,3 +28,15 @@ python3 approve.py --list ../list.csv
 ## 아직 안 되는 것
 - 온통청년 API (키 발급 전), 매주 자동 실행, 메일 알림, 금액·날짜 자동 대조
 - `import_extra.dart`로 실제 변환해 보는 시험
+
+## 공공데이터 API로 한 번에 받기 (`auto.py`)
+
+```bash
+python3 auto.py
+```
+
+새 광주 지원을 `output/candidates.csv` 끝에 더하고 중복 표시를 합니다. 승인 칸은 비워 두고, `list.csv`는 읽기만 합니다.
+
+- 필요한 것: "대한민국 공공서비스(혜택) 정보" 인증키 (https://www.data.go.kr/data/15113968/openapi.do). 클라우드 환경의 Network secrets(`api.odcloud.kr`, `Authorization`, Prefix `Infuser`) 또는 환경 변수 `DATA_GO_KR_KEY`.
+- 한계: 보조금24 자료 값이며 공고 원문 대조가 아닙니다. 이름이 다르면 중복을 놓칩니다(12/31 시험: 손으로 찾은 12건 중 6건).
+- 실제 키로는 아직 시험하지 않았습니다(가짜 응답으로만 시험).

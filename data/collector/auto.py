@@ -1,8 +1,8 @@
 """광클 새 지원 후보를 공공데이터 API에서 받아 중복 표시까지 채웁니다. 파이썬만 있으면 됩니다.
 
-  python3 auto.py --team 팀저장소폴더 [--out 결과/candidates.csv]
+  python3 auto.py   (data/collector 폴더에서)
 
-팀 저장소는 읽기만 합니다. 승인 칸은 비워 두고, 이미 있는 줄의 승인 칸과 적어 둔 값은 바꾸지 않습니다.
+output/candidates.csv에 씁니다. list.csv는 읽기만 합니다. 승인 칸은 비워 두고, 이미 있는 줄의 승인 칸과 적어 둔 값은 바꾸지 않습니다.
 키는 작업 환경의 비밀 칸(api.odcloud.kr, Authorization: Infuser)에 넣거나 DATA_GO_KR_KEY로 넘깁니다.
 """
 import argparse, csv, datetime, difflib, json, os, re, sys, urllib.error, urllib.parse, urllib.request
@@ -106,8 +106,9 @@ def money(t):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument('--team', required=True)
-    p.add_argument('--out', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), '결과', 'candidates.csv'))
+    here = os.path.dirname(os.path.abspath(__file__))
+    p.add_argument('--team', default=os.path.join(here, '..', '..'))
+    p.add_argument('--out', default=os.path.join(here, 'output', 'candidates.csv'))
     a = p.parse_args()
     team_list = os.path.join(a.team, 'data', 'list.csv')
     seed = a.out if os.path.exists(a.out) else os.path.join(a.team, 'data', 'collector', 'output', 'candidates.csv')
