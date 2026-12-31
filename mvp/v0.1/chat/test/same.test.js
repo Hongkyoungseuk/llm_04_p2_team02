@@ -23,7 +23,7 @@ test('앱에서 끝난 지원은 챗봇도 찾아 주지 않는다', () => {
   for (const [id, n] of Object.entries(SAME)) {
     const x = app.get(n);
     for (const day of DAYS) {
-      if (x.state === 'closed' || (x.ends && x.ends < day)) assert.ok(!shown(id, day), `${id} ${chat.get(id).title} ${day}`);
+      if (x.state === 'closed' || (x.end && x.end < day)) assert.ok(!shown(id, day), `${id} ${chat.get(id).title} ${day}`);
     }
   }
 });
