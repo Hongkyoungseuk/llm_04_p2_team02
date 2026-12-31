@@ -9,9 +9,12 @@ import { day, ids, readData, readFixture } from './helpers.js';
 
 const today = day(2026, 12, 29);
 // 시안을 뽑은 뒤에 원문을 다시 확인해 고친 자료는, 고치기 전의 것으로 되돌려서 규칙만 대조한다.
-const before = new Map(readFixture('before_fix').map((s) => [s.id, s]));
+const before = (file, list) => {
+  const old = new Map(readFixture(file).map((s) => [s.id, s]));
+  return list.map((s) => old.get(s.id) ?? s);
+};
 const { closed, ...guide } = readData('guide');
-const catalog = makeCatalog({ youth: readData('youth').map((s) => before.get(s.id) ?? s), senior: readData('senior'), guide });
+const catalog = makeCatalog({ youth: before('before_fix', readData('youth')), senior: before('before_fix_senior', readData('senior')), guide });
 
 function answersOf({ kid, none, ...json }) {
   const [kidYear, kidMonth] = kid?.split('-').map(Number) ?? [null, null];
@@ -25,6 +28,13 @@ const plain = (x) => ({
   g: x.group, who: x.who, near: Number(x.elsewhere), open: Number(x.open), end: Number(x.endsSoon(today)), loan: x.loan, month: x.month,
 });
 
+// 12월 31일에 팀 표에 맞춰 글을 고친 가족 지원 (life.js)
+const FIXED = {
+  '임신 1회 100만 원 바우처': '임신 1회 100만 원 바우처. 쌍둥이 이상은 더 줌',
+  '2026년 하반기는 7/28~9/30. 내년 모집은 확인 필요': '2026년 하반기는 7/28~9/30. 2027년 모집은 확인 필요',
+  '병원에 함께 가 줌. 이용료를 나중에 돌려줌': '병원에 함께 가 줌. 하루 6시간, 한 해 5번까지 이용료를 나중에 돌려줌',
+};
+
 // 시안을 뽑은 뒤 앱에서 일부러 바꾼 곳
 function expected(x, a) {
   const want = { ...x };
@@ -36,6 +46,8 @@ function expected(x, a) {
       .filter((t) => t !== '부모와 따로 살고 있나요?')
       .map((t) => (t === '부모와 따로 살고, 주 28시간 이상 일하나요?' ? '주 28시간 이상 일하나요?' : t));
   }
+  for (const key of ['get', 'when']) if (key in x) want[key] = FIXED[x[key]] ?? x[key];
+  if (x.id === 'b5' && a.gu === '광산구') Object.assign(want, { v: 'check', ask: ['맞벌이, 다자녀, 한부모처럼 아이를 돌보기 어려운 가정인가요?'] });
   // 이미 끝난 지원은 "곧 끝나는 지원"에 넣지 않는다.
   if (x.open === 0 && 'end' in x) want.end = 0;
   return want;
@@ -58,6 +70,10 @@ for (const [i, c] of cases.entries()) {
     assert.deepEqual(r.rank.map((x) => [x.field, x.percent, x.why, x.bySituation]), c.rank, '비율');
     assert.deepEqual(r.recommended.map((x) => x.field), c.rec, '추천');
     assert.deepEqual(r.others, c.others, '다른 분야');
-    for (const [field, want] of Object.entries(c.fields)) assert.deepEqual(ids(r.inField(field)), want, field);
+    for (const [field, want] of Object.entries(c.fields)) {
+      // 광산구 병원동행(b5)은 확인할 것이 생겨 순서가 뒤로 간다.
+      const moved = field === 'family' && a.gu === '광산구' && want.includes('b5'), got = ids(r.inField(field));
+      assert.deepEqual(moved ? got.sort() : got, moved ? [...want].sort() : want, field);
+    }
   });
 }

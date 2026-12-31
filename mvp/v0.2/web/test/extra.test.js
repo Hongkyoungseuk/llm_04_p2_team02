@@ -27,7 +27,7 @@ test('고르지 않으면 아무것도 더하지 않고, 고른 묶음만 더한
 
 test('대상인지 가리지 않고 모두 확인이 필요하다고 한다', () => {
   for (const x of extras({ extra: Object.keys(EXTRA_GROUPS) })) {
-    assert.deepEqual([x.verdict, x.ask.length > 0, x.note !== ''], ['check', true, true], x.name);
+    assert.deepEqual([x.verdict, x.ask.length > 0, x.note.includes('일에 ')], ['check', true, false], x.name);
     assert.doesNotMatch([...x.yes, ...x.ask, x.get].join(), /받을 수 있/, x.name);
   }
 });

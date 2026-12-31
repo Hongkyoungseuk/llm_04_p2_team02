@@ -1,5 +1,6 @@
 // 지원 고르기, 내 계획, 담은 지원 하나의 화면. (app/lib/ui/review/pick_page.dart, detail/plan_page.dart, plan_item_page.dart를 옮김)
 // act는 내 계획을 고치는 일들: move(지원, 단계, 알림), drop(번호, 알림), edit(번호, 고칠 값)
+import { compareRows } from './compare.js';
 import { loanTitle } from './rules/list.js';
 import { STAGE, changesOf, choicesOf, conflictText, conflictsIn, dateHint, nextText, nextUp, planLine, questionOf, questionText } from './rules/plan.js';
 import { LOAN, VERDICT } from './rules/support.js';
@@ -13,7 +14,7 @@ const KEEP = 3; // 지원 고르기에서 분야마다 먼저 보이는 수. 하
 const REMINDER = '준비할 서류와 최종 자격은 공식 안내와 담당 기관에서 확인하세요.';
 
 const bigButton = (text, onPress) => h('button', { type: 'button', class: 'big', 'data-key': 'next', onclick: onPress }, text);
-const warning = (pairs) => pairs.length > 0 && h('section', { class: 'box warn' }, h('h2', {}, '함께 받을 수 없어요'), pairs.map(([a, b]) => h('p', {}, words(conflictText(a, b)))));
+const warning = (pairs, go) => pairs.length > 0 && h('section', { class: 'box warn' }, h('h2', {}, '함께 받을 수 없어요'), pairs.map(([a, b]) => h('p', {}, words(conflictText(a, b)))), compareRows(pairs, go));
 
 // ── 목록 맨 위의 노란 줄: 담은 것이 없으면 지원 고르기, 있으면 내 계획 ──
 
@@ -32,7 +33,7 @@ export function planBar({ r, plan, go }) {
 
 // ── 지원 고르기: 누르면 바로 담긴다 ──
 
-// first는 먼저 볼 지원. 맨 앞에 따로 보여준다. onward는 추천 결과에서 이어서 온 것인지로, 다 고르면 목록으로 간다.
+// first는 먼저 볼 지원. 맨 앞에 따로 보여준다. onward는 추천 결과에서 이어서 온 것인지로, 다 고르면 메인화면으로 간다.
 export function pickScreen({ r, plan, first, fixing, onward, go, act, opened, openMore }) {
   const picked = plan.groups(r).active.map(([x]) => x), clash = conflictsIn(picked)[0];
   const card = (x) => {
@@ -61,7 +62,8 @@ export function pickScreen({ r, plan, first, fixing, onward, go, act, opened, op
     subtitle: `담은 지원으로 내 계획을 만들어요.${fixing ? '' : ' 안 담고 넘어가도 돼요.'}`,
     bottom: [
       h('p', { class: 'clash', role: 'status' }, clash && words(conflictText(...clash))),
-      bigButton(fixing ? `다 골랐어요 (${n}건)` : n ? `${n}건으로 내 화면 만들기` : '목록 보기', () => (onward ? go({ step: 'list' }) : history.back())),
+      clash && h('button', { type: 'button', class: 'link clash-link', 'data-key': 'compare', onclick: () => go({ step: 'compare', id: clash.map((x) => x.id).join(' ') }) }, '둘을 나란히 비교하기'),
+      bigButton(fixing ? `다 골랐어요 (${n}건)` : n ? `${n}건으로 내 화면 만들기` : '메인화면 보기', () => (onward ? go({ step: 'home' }) : history.back())),
     ],
   },
   group('먼저 볼 지원', first),
@@ -90,7 +92,7 @@ export function planScreen({ r, plan, go }) {
     subtitle: active.length ? `진행 중인 지원 ${active.length}건${asking.length ? ` · 오늘 확인할 것 ${asking.length}건` : ''}` : '진행 중인 지원이 없어요',
     bottom: active.length === 0 && bigButton('지원 담기', pick),
   },
-  warning(conflictsIn(active.map(([x]) => x))),
+  warning(conflictsIn(active.map(([x]) => x)), go),
   box('오늘 확인할 것', asking),
   box('진행 중', rest),
   hidden.length > 0 && section(`지금 목록에 없는 지원 ${hidden.length}건`, listOf(hidden.map(({ id, name, p }) =>

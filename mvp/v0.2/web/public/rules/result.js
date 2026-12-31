@@ -1,5 +1,5 @@
 // 고른 답 → 지원 목록 → 보여줄 순서. (app/lib/domain/result.dart를 옮김)
-// 타일의 자리를 정하는 부분(plan)은 타일 화면을 만들 때 옮긴다.
+// 타일의 자리를 정하는 부분(plan)은 tiles.js에 있다.
 import { kinObject } from './answers.js';
 import { extraSupports, groupsOf } from './extra.js';
 import { apartOf, incomeWithin, medianFor } from './household.js';
@@ -31,6 +31,7 @@ function supportsOf(a, catalog, now, { more, keep }) {
     income: working ? a.pick.income : null,
     rent: moving ? a.pick.rent : null,
     house: moving ? a.pick.house : null,
+    wed: groupsOf(a).has('marry'),
   };
   const out = [
     ...familySupports(a, today, { within, closed: catalog.closedLife }),

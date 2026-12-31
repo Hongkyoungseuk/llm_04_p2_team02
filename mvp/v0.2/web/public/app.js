@@ -1,8 +1,10 @@
 // 화면을 바꾸고 다시 그리는 곳. 고른 답은 이 기기에만 저장한다(store.js).
 // 채팅 화면에는 나이와 구만 넘기고, AI에는 이용자가 물어볼 때만 나이대, 구, 지원 목록을 보낸다.
 import { askAi } from './ai.js';
+import { compareScreen } from './compare.js';
 import { loadCatalog } from './data.js';
 import { demoDay, demoScreen, isDemo } from './demo.js';
+import { homeScreen } from './home.js';
 import { pickScreen, planItemScreen, planScreen } from './plan.js';
 import { closedScreen, endingScreen, itemScreen, listScreen, mineScreen, priorityContent } from './results.js';
 import { reviewScreen } from './review.js';
@@ -15,11 +17,11 @@ import { dateOnly } from './rules/util.js';
 import { contentOf } from './setup.js';
 import * as store from './store.js';
 import { h, icon, lines } from './ui/dom.js';
-import { heading } from './ui/parts.js';
+import { heading, logo } from './ui/parts.js';
 import { settle, toast } from './ui/toast.js';
 
 const RESULT_SCREENS = {
-  list: listScreen, item: itemScreen, ending: endingScreen, closed: closedScreen, mine: mineScreen,
+  home: homeScreen, compare: compareScreen, list: listScreen, item: itemScreen, ending: endingScreen, closed: closedScreen, mine: mineScreen,
   review: reviewScreen, pick: pickScreen, plan: planScreen, planItem: planItemScreen,
 };
 const root = document.querySelector('#app');
@@ -42,10 +44,11 @@ let catalog = null; // 지원 자료. 받는 동안은 null
 let failed = false; // 자료를 받지 못했는지
 let shownDay = null; // 마지막으로 그린 날
 let review = newReview(); // AI 추천을 어디까지 했는지
-const opened = new Set(); // 목록과 지원 고르기에서 "더 보기"를 누른 분야
+const opened = new Set(); // 리스트와 지원 고르기에서 "더 보기"를 누른 분야
+const homeView = { open: null }; // 타일 메인화면에서 펼친 타일
 
-// 지금 보는 화면. step: 화면 이름, id: 지원 번호, edit: 내 조건에서 고치러 온 화면이면 몇 번째로 연 것인지,
-// fixing: 내 계획에서 더 고르러 온 것인지, onward: 추천 결과에서 이어서 고르러 온 것인지
+// 지금 보는 화면. step: 화면 이름, id: 지원 번호(비교 화면은 "a21 a24"처럼 둘), edit: 내 조건에서 고치러 온 화면이면 몇 번째로 연 것인지,
+// fixing: 내 계획에서 더 고르러 온 것인지, onward: 추천 결과에서 이어서 고르러 온 것인지, field: 리스트에서 펼쳐 보여줄 분야
 let here = first;
 
 const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -78,11 +81,15 @@ function show(next, { back = false } = {}) {
   const early = gap !== null && !fixing && next.step !== 'demo' && (at < 0 || at > FLOW.indexOf(gap));
   here = early ? { step: gap } : next;
   if (early) history.replaceState(here, '');
+  if (here.field) opened.add(here.field);
   render();
   save();
   const place = back ? places.get(nameOf(here)) : null;
   root.querySelector('.body').scrollTop = place?.scroll ?? 0;
-  const pressed = place?.key && root.querySelector(`[data-key="${place.key}"]`);
+  // 타일에서 온 분야는 리스트 맨 위에 보이게 한다.
+  const section = !back && here.field && root.querySelector(`section[data-field="${here.field}"] h2`);
+  if (section) section.parentElement.scrollIntoView({ block: 'start' });
+  const pressed = section || (place?.key && root.querySelector(`[data-key="${place.key}"]`));
   (pressed || root.querySelector('h1')).focus({ preventScroll: true });
 }
 
@@ -111,7 +118,7 @@ function finishEdit() {
 function finishMine() {
   const gap = firstMissing(answers);
   if (gap) go({ step: gap, edit: 1 });
-  else history.back(); // 내 조건은 목록에서만 연다
+  else history.back(); // 내 조건은 메인화면과 리스트에서만 연다
 }
 
 // 고른 것을 모두 지우고 새 답으로 시작한다.
@@ -122,6 +129,7 @@ function reset(next = new Answers()) {
   plan = new Plan();
   review = newReview();
   opened.clear();
+  homeView.open = null;
   places.clear();
 }
 
@@ -222,7 +230,7 @@ const reviewActions = {
   swap: () => turnReview({ showAi: !review.showAi }),
   open: (id) => go({ step: 'item', id }),
   pick: () => go({ step: 'pick', onward: true }),
-  list: () => go({ step: 'list' }),
+  home: () => go({ step: 'home' }),
 };
 
 // ── 내 계획 고치기 ──
@@ -278,7 +286,7 @@ function startScreen() {
   const { title, subtitle, button } = STEPS.start;
   return h('form', { class: 'page start', onsubmit: goNext },
     h('div', { class: 'body' },
-      h('p', { class: 'brand' }, h('b', {}, '광클'), ' 광주청년클릭'),
+      h('p', { class: 'brand' }, logo()),
       h('section', { class: 'hello' },
         h('div', {}, heading(title(answers)), h('p', {}, lines(subtitle))),
         h('img', { src: '/images/otter_hello.webp', alt: '', width: 493, height: 480 }))),
@@ -311,7 +319,7 @@ function screen() {
   try {
     if (!make) return questionScreen();
     const r = complete() ? resultNow() : null;
-    const context = { a: answers, r, demo, plan, act, go, todos, opened, openMore, forget };
+    const context = { a: answers, r, demo, plan, act, go, todos, opened, openMore, forget, view: homeView };
     if (here.step === 'review') return make({ ...context, on: reviewActions, review: { ...review, shown: shownReview(r), hasAi: review.answer !== null } });
     if (here.step === 'pick') return make({ ...context, first: shownReview(r).first.map(({ item }) => item), fixing: here.fixing, onward: here.onward });
     return make({ ...context, id: here.id, edit: (step) => go({ step, edit: 1 }), finish: finishMine, again: openReview });
@@ -322,9 +330,11 @@ function screen() {
 }
 
 function render() {
-  root.replaceChildren(screen());
+  const page = screen();
+  root.replaceChildren(page);
   // 65세가 넘으면 결과 화면의 글자를 키운다.
   document.documentElement.classList.toggle('large', here.step in RESULT_SCREENS && answers.age >= 65);
+  page.dispatchEvent(new Event('placed')); // 크기를 재어 그리는 화면(home)은 놓인 뒤에 그린다
   settle();
   shownDay = today().getTime();
 }
@@ -355,10 +365,10 @@ document.addEventListener('visibilitychange', () => {
   if (!document.hidden && here.step in RESULT_SCREENS && shownDay !== today().getTime()) redraw();
 });
 
-// 전에 다 골라 두었으면 보던 화면이나 목록부터, 아니면 처음 화면부터.
-// 시연용 주소를 새로 열면 늘 예시 인물부터 고르고, 채팅에서 돌아왔을 때(#list)만 목록으로 간다.
+// 전에 다 골라 두었으면 보던 화면이나 메인화면부터, 아니면 처음 화면부터.
+// 시연용 주소를 새로 열면 늘 예시 인물부터 고르고, 채팅에서 돌아왔을 때(#list)만 메인화면으로 간다.
 if (saved && history.state?.step) here = history.state;
-else if (saved && (!demo || location.hash === '#list')) here = { step: 'list' };
+else if (saved && (!demo || location.hash === '#list')) here = { step: 'home' };
 history.replaceState(here, '', location.pathname + location.search);
 render();
 load();

@@ -6,11 +6,12 @@ import { STAGE } from './rules/plan.js';
 import { FLOW, STEPS, firstMissing } from './rules/steps.js';
 import { LOAN, VERDICT } from './rules/support.js';
 import { monthDay } from './rules/util.js';
-import { checkedText, openedText, whenText, words } from './rules/words.js';
+import { openedText, whenText, words } from './rules/words.js';
+import { compareRows } from './compare.js';
 import { planBar } from './plan.js';
 import { h, icon } from './ui/dom.js';
 import { FIELDS } from './ui/fields.js';
-import { frame, glyph, heading, listOf, marks, phoneSection, rowButton, section, small } from './ui/parts.js';
+import { frame, glyph, heading, listOf, logo, marks, phoneSection, rowButton, section, small } from './ui/parts.js';
 
 const LAST_WORD = '최종 자격은 담당 기관이 정합니다.';
 
@@ -21,7 +22,7 @@ export function priorityContent({ a, r, change }) {
   const place = new Map(r.rank.map((x, i) => [x.field, i + 1]));
   const preview = h('section', { class: 'box preview' },
     h('div', { class: 'preview-row', 'aria-hidden': 'true' }, r.rank.map(({ field }) => h('span', { class: 'glyph', 'data-field': field }, icon(FIELDS[field].icon)))),
-    h('p', { role: 'status' }, h('b', {}, FIELDS[r.rank[0].field].name), ' 분야가 목록에서 가장 먼저 보여요'),
+    h('p', { role: 'status' }, h('b', {}, FIELDS[r.rank[0].field].name), ' 분야가 가장 먼저 보여요'),
     a.priority.length > 0 && h('button', { type: 'button', class: 'link', onclick: () => change(() => { a.priority = []; }) }, '추천대로 되돌리기'));
   const cards = r.recommended.map(({ field, why, picked }) => h('label', { class: `card rank${picked ? ' on' : ''}`, 'data-field': field },
     h('input', { type: 'checkbox', name: 'priority', value: field, checked: picked, onclick: () => change(() => a.togglePriority(field, !picked)) }),
@@ -65,7 +66,7 @@ function fieldSection(s, { r, go, plan, todos, opened, openMore }) {
   const row = (x) => supportRow(x, { go, plan, showWho: !s.who });
   const count = s.field === 'culture' ? `행사 ${s.items.length}개` : s.items.length > 0 && `${s.items.length}건`;
   return h('section', { class: 'field', 'data-field': s.field },
-    h('h2', {}, glyph(glyphName), h('span', {}, name, s.who && h('small', {}, ` ${s.who}`)), count && h('span', { class: 'count' }, count)),
+    h('h2', { tabindex: -1 }, glyph(glyphName), h('span', {}, name, s.who && h('small', {}, ` ${s.who}`)), count && h('span', { class: 'count' }, count)),
     s.todos.length > 0 && h('div', { class: 'todos', role: 'group', 'aria-label': `${STAGE_NAMES[stage]} 할 일` }, s.todos.map(todoRow(stage, todos))),
     listOf((cut ? s.items.slice(0, s.keep) : s.items).map(row)),
     !cut && s.loans.length > 0 && [h('h3', {}, loanTitle(s.loans)), listOf(s.loans.map(row))],
@@ -81,12 +82,13 @@ export function listScreen(context) {
   return h('div', { class: 'page list' },
     h('div', { class: 'body' },
       h('header', { class: 'me' },
-        h('div', {},
-          h('p', { class: 'me-name' }, h('b', {}, '광클'), ' (광주청년클릭)'),
-          h('p', { class: 'me-tags' }, [...tagsOf(a), STAGE_NAMES[a.stage]].filter(Boolean).join(' · '))),
+        logo(),
+        // 고른 조건은 "내 조건"에서 보이고, 여기서는 화면 읽기로만 들려준다.
+        h('p', { class: 'hidden' }, [...tagsOf(a), STAGE_NAMES[a.stage]].filter(Boolean).join(' · ')),
         h('button', { type: 'button', class: 'pill-button', 'data-key': 'mine', onclick: () => go({ step: 'mine' }) }, '조건 바꾸기')),
       h('div', { class: 'content' },
-        heading(`살펴볼 지원 ${r.now.length}건`),
+        h('div', { class: 'list-title' }, heading(`살펴볼 지원 ${r.now.length}건`),
+          h('button', { type: 'button', class: 'pill-button', 'data-key': 'home', onclick: () => go({ step: 'home' }) }, '타일로 보기')),
         r.now.length > 0
           ? h('p', { class: 'summary' }, `맞아 보여요 ${ok} · 확인 필요 ${r.now.length - ok}`)
           : h('p', { class: 'summary' }, '지금 조건에 맞는 지원을 찾지 못했어요. 조건을 바꿔 볼까요?'),
@@ -102,9 +104,9 @@ export function listScreen(context) {
             ...empty.map((f) => h('p', { class: 'row' }, h('span', { class: 'row-text' }, h('b', {}, FIELDS[f].name)), h('span', { class: 'mark-text' }, f === 'move' ? '준비 중' : '맞는 지원 없음'))),
             ...(closed > 0 ? [rowButton({ key: 'closed', onPress: () => go({ step: 'closed' }) }, h('span', { class: 'row-text' }, h('b', {}, FIELDS.closed.name)), h('span', { class: 'mark-text' }, `${closed}건`), icon('next'))] : []),
           ])),
-        h('p', { class: 'note' }, `${monthDay(r.today)} 기준이에요. ${LAST_WORD}`))),
+        h('p', { class: 'note' }, LAST_WORD))),
     h('footer', { class: 'bottom' }, h('a', { class: 'big chat', href: chatLink(a, demo) },
-      h('img', { src: '/images/otter_face.webp', alt: '', width: 36, height: 36 }), '채팅으로 물어보기')));
+      h('img', { src: '/images/otter_chat.webp', alt: '', width: 36, height: 36 }), '채팅으로 물어보기')));
 }
 
 // ── 곧 끝나는 지원과 마감된 지원 ──
@@ -163,10 +165,10 @@ export function itemScreen({ r, id, plan, go, act }) {
   let bottom = toOfficial('big', official);
   if (!event && !p && x.open) bottom = put('picked', '내 계획에 담기', '내 계획에 담았어요.');
   else if (!event && !p && x.opens.length) bottom = put('later', '다음에 다시 보기로 담기', '다음에 열릴 때쯤 내 계획에서 알려드릴게요.');
-  const checked = [x.source && `${x.source}로만 확인했어요.`, x.note || checkedText(x, r.catalog), event ? '일정은 바뀔 수 있어요.' : LAST_WORD];
+  const checked = [x.source && `${x.source}로만 확인했어요.`, x.note, event ? '일정은 바뀔 수 있어요.' : LAST_WORD];
 
   return frame({
-    field: x.field, title: x.name, otter: true,
+    field: x.field, title: x.name,
     subtitle: subtitle.length > 0 && subtitle,
     chip: chip && h('span', { class: `chip${x.open && !x.hard && x.verdict === 'check' ? ' check' : ''}` }, chip),
     bottom,
@@ -174,8 +176,9 @@ export function itemScreen({ r, id, plan, go, act }) {
   x.hard && h('section', { class: 'box warn' }, h('h2', {}, '답한 내용으로는 어려워 보여요'), h('p', {}, words(x.hard))),
   h('div', { class: `facts${fitsHalf(x.get) && fitsHalf(when) ? ' beside' : ''}`, 'data-field': x.field },
     fact(event ? '장소와 요금' : '받는 것', x.get, big), fact(event ? '기간' : '신청', when, null, !event && !p && toOfficial('open', '신청 안내 열기', icon('next')))),
-  others.length > 0 && h('section', { class: 'box warn' }, h('h2', {}, '같이 못 받아요'), listOf(others.map((o) =>
-    rowButton({ key: o.id, onPress: () => go({ step: 'item', id: o.id }) }, h('span', { class: 'row-text' }, h('b', {}, words(o.name)), !o.open && small(o.closedText)), icon('next'))))),
+  others.length > 0 && h('section', { class: 'box warn' }, h('h2', {}, '같이 못 받아요'),
+    h('ul', { class: 'dots' }, others.map((o) => h('li', {}, words(`${o.name}${o.open ? '' : ' (지금은 접수가 끝났어요)'}`)))),
+    compareRows(others.map((o) => [x, o]), go, { other: true })),
   p && h('div', { class: 'box line' }, rowButton({ key: 'plan', onPress: () => go({ step: 'planItem', id }) },
     h('span', { class: 'row-text' }, h('b', {}, p.stage === 'picked' ? '내 계획에 담았어요' : STAGE[p.stage])), h('span', { class: 'mark-text' }, '내 계획에서 보기'), icon('next'))),
   !x.open && x.opens.length > 0 && fact('지난 신청', openedText(x.opens.at(-1))),

@@ -311,5 +311,153 @@
   "end": "2026-12-31",
   "url": "https://youth.jeonnam-gwangju.go.kr/www/50?policyId=1237",
   "quote": "재무관리 상담자 중 심사를 통한 연체예방지원금 지원(1인당 100만원/ 2회 분할)"
+ },
+ {
+  "id": 5,
+  "stage": 1,
+  "field": "",
+  "short": "청년월세 지원",
+  "icon": "closed",
+  "name": "청년월세 지원",
+  "by": "정부",
+  "age": [
+   19,
+   34
+  ],
+  "med": 60,
+  "medSoft": 1,
+  "noHouse": 1,
+  "rentNo": {
+   "전세": "월세로 사는 사람을 위한 지원입니다."
+  },
+  "rentAsk": {
+   "unknown": "월세로 계약할 예정인가요?"
+  },
+  "ask": [
+   "부모와 따로 살고 있나요?",
+   "부모를 포함한 원가구 소득이 중위소득 100% 이하인가요? (30세 이상이나 기혼 등은 안 볼 수 있어 구청에 문의)",
+   "재산이 기준 이하인가요? (청년가구 1억 2,200만 원, 원가구 4억 7,000만 원)"
+  ],
+  "more": [
+   {
+    "q": "apart",
+    "done": "부모와 따로 살고 있나요?"
+   }
+  ],
+  "get": "월 최대 20만 원, 최장 24개월 (생애 1회)",
+  "when": "매년 3~5월 (2026년은 3/30~5/29)",
+  "state": "closed",
+  "url": "https://youth.jeonnam-gwangju.go.kr/www/50?policyId=1261",
+  "quote": "(청년독립가구) 중위소득 60% 이하 및 (청년 원가구) 기준 중위소득 100% 이하 (둘다 충족)",
+  "opens": [
+   "2026-03-30"
+  ]
+ },
+ {
+  "id": 8,
+  "stage": 1,
+  "field": "",
+  "short": "서구 전입 청년 웰컴박스",
+  "icon": "closed",
+  "name": "서구 전입 청년 웰컴박스",
+  "by": "구",
+  "gu": "서구",
+  "age": [
+   19,
+   39
+  ],
+  "ask": [
+   "1인 가구이고, 이 지원을 받은 적이 없나요?",
+   "전입 후 신청 기한과 접수 여부를 서구청에 확인하세요. (062-360-4797)"
+  ],
+  "get": "생활용품과 청년정책 책자",
+  "when": "예산이 떨어질 때까지",
+  "state": "ask",
+  "url": "https://www.seogu.gwangju.kr/api/eminwon/gosiXmlView.es?method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&mid=a10807010000&not_ancmt_mgt_no=53962",
+  "quote": "전입 청년 웰컴 박스 지원은 최초 1번만 가능"
+ },
+ {
+  "id": 13,
+  "stage": 2,
+  "field": "",
+  "short": "청년13(일+삶)통장",
+  "icon": "closed",
+  "name": "청년13(일+삶)통장",
+  "by": "시",
+  "age": [
+   19,
+   39
+  ],
+  "age19": 1,
+  "live": 1,
+  "job": [
+   "work"
+  ],
+  "ask": [
+   "3개월 이상 계속 일하고 있나요?",
+   "월급이 920,556원에서 3,077,086원 사이인가요?",
+   "일용직이나 공무원이 아닌가요?",
+   "다른 자산형성 지원을 받은 적이 없나요?"
+  ],
+  "more": [
+   {
+    "q": "tenure",
+    "min": 3,
+    "done": "3개월 이상 계속 일하고 있나요?"
+   },
+   {
+    "q": "wage",
+    "min": 920556,
+    "max": 3077086,
+    "done": "월급이 920,556원에서 3,077,086원 사이인가요?"
+   },
+   {
+    "q": "history",
+    "bar": [
+     "emergency",
+     "asset",
+     "workexp",
+     "kua",
+     "kuaOld"
+    ],
+    "done": "다른 자산형성 지원을 받은 적이 없나요?"
+   }
+  ],
+  "get": "10개월 저축 100만 원에 시가 100만 원 추가",
+  "when": "2026년은 1/8~1/18. 내년 공고도 1월 초에 먼저 확인",
+  "state": "closed",
+  "conflict": 18,
+  "url": "https://youth.jeonnam-gwangju.go.kr/www/50?policyId=1032",
+  "quote": "최소 3개월 이전 (25년 10월 2일)부터 계속 근로하고 있는 자",
+  "opens": [
+   "2026-01-08"
+  ]
+ },
+ {
+  "id": 19,
+  "stage": 3,
+  "field": "job",
+  "short": "소득세 감면",
+  "icon": "percent",
+  "name": "중소기업 취업자 소득세 감면",
+  "by": "정부",
+  "age": [
+   15,
+   34
+  ],
+  "military": 1,
+  "job": [
+   "work"
+  ],
+  "sme": 1,
+  "ask": [
+   "회사가 감면 대상 업종인가요? 회사에 물어보세요.",
+   "근로계약일에 나이 조건에 맞았나요?"
+  ],
+  "get": "소득세 90% 감면, 연 200만 원 한도",
+  "when": "취업한 달의 다음 달 말일까지 회사에 신청",
+  "state": "always",
+  "url": "https://law.go.kr/LSW/lsRvsDocListP.do?lsId=001584&lsRvsGubun=all",
+  "quote": "제30조제1항 전단 중 \"2026년 12월 31일\"을 \"2029년 12월 31일\"로"
  }
 ]

@@ -51,11 +51,13 @@ export function familySupports(a, today, { within = () => null, closed = {} } = 
         yes: ['아이가 0~23개월에 들어갑니다.'], ask: [], url: `${KIUM}childNewAdo25`, month: age < 12 ? 1_000_000 : 500_000,
       });
     }
-    if (age < 108) {
+    // 2026년은 9세 미만, 2027년부터 10세 미만. (팀 표 33번의 법령 안내)
+    const until = today.getFullYear() < 2027 ? 9 : 10;
+    if (age < until * 12) {
       add({
         id: 'b2', name: '아동수당', short: '아동수당', icon: 'baby', amount: '월 10만 5천 원',
         get: '광주 월 10만 5천 원', when: '주민센터, 온라인에서 신청',
-        yes: ['2026년 기준 9세 미만입니다.'], ask: [], url: `${KIUM}infant2`, month: 105_000,
+        yes: [`${today.getFullYear()}년 기준 ${until}세 미만입니다.`], ask: [], url: `${KIUM}infant2`, month: 105_000,
       });
     }
     if (age < 24) {
@@ -93,13 +95,14 @@ export function familySupports(a, today, { within = () => null, closed = {} } = 
       동구: { under: 19, amount: '무료', phone: '062-670-0575', until: '18세까지', get: '병원에 함께 가 줌. 동구는 무료' },
       남구: { under: 19, amount: '무료', phone: '062-670-0577', until: '18세까지', get: '병원에 함께 가 줌. 남구는 무료' },
       북구: { under: 13, amount: '1,000원에 이용', phone: '062-251-4921', until: '12세까지', get: '병원에 함께 가 줌. 북구 이용료 1,000원' },
-      광산구: { under: 13, amount: '이용료 돌려줌', phone: '062-942-9332', until: '12세까지', get: '병원에 함께 가 줌. 이용료를 나중에 돌려줌' },
+      광산구: { under: 13, amount: '이용료 돌려줌', phone: '062-942-9332', until: '12세까지', get: '병원에 함께 가 줌. 하루 6시간, 한 해 5번까지 이용료를 나중에 돌려줌' },
     }[gu];
-    if (escort && age < escort.under * 12) {
+    if (escort && age < escort.under * 12 && (gu !== '광산구' || age >= 3)) {
       add({
         id: 'b5', name: '아동 병원동행', short: '병원 동행', icon: 'hospital', amount: escort.amount,
         get: escort.get, when: `전화 신청 ${escort.phone}`,
-        yes: [`${gu}에 살고, ${escort.until}에 들어갑니다.`], ask: [], url: `${KIUM}infant40`,
+        yes: [`${gu}에 살고, ${escort.until}에 들어갑니다.`],
+        ask: only(gu === '광산구' && '맞벌이, 다자녀, 한부모처럼 아이를 돌보기 어려운 가정인가요?'), url: `${KIUM}infant40`,
         endsOn: gu === '광산구' ? YEAR_END : null,
       });
     }
@@ -150,7 +153,7 @@ export function familySupports(a, today, { within = () => null, closed = {} } = 
   if (pregnant) {
     add({
       id: 'b15', name: '임신·출산 진료비', short: '임신·출산 진료비', icon: 'health', amount: '100만 원',
-      get: '임신 1회 100만 원 바우처', when: '건강보험공단(1577-1000), 국민행복카드 카드사',
+      get: '임신 1회 100만 원 바우처. 쌍둥이 이상은 더 줌', when: '건강보험공단(1577-1000), 국민행복카드 카드사',
       yes: [a.pick.sex === 'm' ? '배우자가 임신 중입니다.' : '임신 중입니다.'], ask: [], url: `${KIUM}prgncyInftiy2`,
     });
     if (gu === '서구' && a.pick.weeks !== 'lt16') {
@@ -162,7 +165,7 @@ export function familySupports(a, today, { within = () => null, closed = {} } = 
     }
     add({
       id: 'b17', name: '임신부 가사지원', short: '임신부 가사지원', icon: 'closed', amount: '최대 20만 원',
-      get: '청소, 정리수납 비용 최대 20만 원', when: '2026년 하반기는 7/28~9/30. 내년 모집은 확인 필요',
+      get: '청소, 정리수납 비용 최대 20만 원', when: '2026년 하반기는 7/28~9/30. 2027년 모집은 확인 필요',
       yes: ['임신 중입니다.'], ask: ['광주 5개 구에 3개월 넘게 살았나요?'], url: `${KIUM}prgncyInftiy25`, open: false,
     });
   }

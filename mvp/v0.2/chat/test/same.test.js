@@ -15,7 +15,7 @@ const SAME = {
   P015: 24, P017: 2, P019: 21, P022: 12, P024: 5, P025: 15, P037: 167, P038: 196, P040: 20,
 };
 // 앱에는 아직 접수 중으로 나오지만 팀 표(4번)에서 마감을 확인한 것. 앱의 자료를 고치면 여기서 지운다.
-const APP_IS_LATE = ['P003'];
+const APP_IS_LATE = [];
 const DAYS = ['2026-12-30', '2026-12-31', '2027-01-04', '2027-08-01'];
 const shown = (id, today) => { const { items, more } = search(policies, {}, today); return [...items, ...more].some(({ policy }) => policy.id === id); };
 

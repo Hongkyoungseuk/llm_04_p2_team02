@@ -1,4 +1,5 @@
 // 지원 목록에 무엇을 어떤 차례로 보여줄지. (app/lib/ui/home/list_view.dart, detail/field_page.dart의 계산을 옮김)
+import { inConflict } from './plan.js';
 import { SUPPORT_FIELDS } from './result.js';
 import { compareVerdict } from './support.js';
 import { daysBetween } from './util.js';
@@ -41,5 +42,5 @@ export function closedOrder(r) {
   return [...r.closed].sort((a, b) => again(a) - again(b));
 }
 
-// 함께 받을 수 없는 지원들. 자료에는 한쪽에만 적혀 있어도 서로 마찬가지다.
-export const conflictsOf = (x, r) => r.supports.filter((o) => x.conflict === o.id || o.conflict === x.id);
+// 함께 받을 수 없는 지원들
+export const conflictsOf = (x, r) => r.supports.filter((o) => inConflict(x, o));

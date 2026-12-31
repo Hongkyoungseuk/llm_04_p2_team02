@@ -102,7 +102,7 @@ export const STEPS = {
   priority: {
     label: '추천 순서',
     title: () => '이 순서로\n보여드릴게요',
-    subtitle: '중요한 것을 누르면 목록에서 먼저 보여요.',
+    subtitle: '중요한 것을 누르면 메인화면에서 더 크게 보여요.',
     button: () => '추천 혜택 보기',
     missing: () => [], // 누르지 않아도 된다
   },

@@ -8,7 +8,7 @@ const JOB_TEXT = { work: '회사에 다니는 사람', seek: '일자리를 찾�
 const medianAsk = (max) => `가구 소득이 중위소득 ${max}% 이하인가요?`;
 
 // 지원 한 건을 판정한다. 맞지 않는 이유(no)가 하나라도 있으면 목록에서 뺀다.
-// u: age, gu, stage(이사 단계 0~3, 이사와 상관없으면 null), here(이미 광주에 사는지), workGu, company, income, rent, house
+// u: age, gu, stage(이사 단계 0~3, 이사와 상관없으면 null), here(이미 광주에 사는지), workGu, company, income, rent, house, wed(결혼했거나 곧 결혼하는지)
 export function judgeYouth(s, u, { job, moved }) {
   const yes = [], ask = [], no = [];
 
@@ -25,7 +25,7 @@ export function judgeYouth(s, u, { job, moved }) {
   if (s.age) {
     const [from, to] = s.age, range = `${from}~${to}세`;
     if (u.age >= from && u.age <= to) {
-      if (s.age39 === 1 && u.age === 39) ask.push('만 39세도 되는지 공고에서 확인하세요.');
+      if ((s.age39 === 1 && u.age === 39) || s.ageCheck?.includes(u.age)) ask.push(`만 ${u.age}세도 되는지 공고에서 확인하세요.`);
       else if (s.age19 === 1 && u.age === 19) ask.push('공고에 적힌 출생일 범위에 들어가는지 확인하세요.');
       else yes.push(`나이가 ${range}에 들어갑니다.`);
     } else if (s.ageAsk && u.age > to && u.age <= s.ageAsk[0]) {
@@ -66,8 +66,12 @@ export function judgeYouth(s, u, { job, moved }) {
 
   // 소득이 없는 구직자·학생은 본인 소득 상한을 따지지 않음
   if (s.income != null && (job === 'work' || job === 'self')) {
-    const limit = `${comma(s.income)}만 원`;
-    under(u.income ?? '0-99999', s.income, `연소득이 ${limit} 이하입니다.`, `연소득이 ${limit} 이하인가요?`, `연소득이 ${limit}을 넘습니다.`);
+    // 청년(19~39세)이 아닌 사람과 신혼부부는 기준이 다른 지원이 있다. (보증료 지원)
+    const max = u.age >= 19 && u.age <= 39 ? s.income : s.incomeOther ?? s.income, limit = `${comma(max)}만 원`;
+    const income = u.income ?? '0-99999', [low, high] = income.split('-').map(Number), wed = u.wed ? s.incomeWed ?? null : null;
+    if (wed !== null && high > max && low < wed) {
+      ask.push(`${low >= max ? '' : `연소득이 ${limit} 이하인가요? `}혼인신고한 지 7년이 안 된 신혼부부는 연소득 ${comma(wed)}만 원까지 됩니다.${low >= max ? ' 해당하나요?' : ''}`);
+    } else under(income, max, `연소득이 ${limit} 이하입니다.`, `연소득이 ${limit} 이하인가요?`, `연소득이 ${limit}을 넘습니다.`);
   }
   // 가구 중위소득은 먼저 확인할 것으로 두고, 답이 있으면 youthSupports에서 고친다.
   if (s.med != null) under('0-999', s.med, `가구 소득이 중위소득 ${s.med}% 이하입니다.`, medianAsk(s.med), `가구 소득이 중위소득 ${s.med}%를 넘습니다.`);

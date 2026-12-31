@@ -6,11 +6,12 @@ import { daysBetween, isoDate, monthDay } from './util.js';
 
 const FIRST_COUNT = 3;
 
-// 돌려주는 모양: byAi(AI가 골랐는지. 화면에는 이때만 AI라고 적는다), first [{ item, reason }], cautions [글], questions [{ item, text, more }]
+// 돌려주는 모양: byAi(AI가 골랐는지. 화면에는 이때만 AI라고 적는다), first [{ item, reason }], cautions [글], clashes [함께 받을 수 없는 짝], questions [{ item, text, more }]
 const review = (r, first, byAi) => ({
   byAi,
   first,
   cautions: cautionsOf(r),
+  clashes: clashesOf(r),
   questions: first.filter(({ item }) => item.ask.length).map(({ item }) => ({ item, text: item.ask[0], more: item.ask.length - 1 })),
 });
 
@@ -18,12 +19,12 @@ const review = (r, first, byAi) => ({
 export const reviewByRules = (r, skip = []) => review(r, pickFirst(r, new Set(skip)), false);
 
 // 분야의 추천 점수에, 조건이 맞는지와 곧 끝나는지를 더해 고른다. 한 분야만 나오지 않게 이미 고른 분야는 점수를 낮춘다.
-function pickFirst(r, skip) {
+export function pickFirst(r, skip = new Set(), count = FIRST_COUNT) {
   const weight = new Map(r.rank.map((x) => [x.field, x.weight])), used = {};
   const left = r.rank.filter((x) => x.field !== 'culture').flatMap((x) => r.inField(x.field)).filter((x) => x.open && !skip.has(x.id));
   const score = (x) => weight.get(x.field) + (x.verdict === 'ok' ? 20 : 0) + (x.endsSoon(r.today) ? 15 : 0) - (x.elsewhere ? 30 : 0) - x.ask.length * 2 - (used[x.field] ?? 0) * 25;
   const first = [];
-  while (first.length < FIRST_COUNT && left.length) {
+  while (first.length < count && left.length) {
     const best = left.reduce((a, b) => (score(b) > score(a) ? b : a)); // 같으면 앞의 것
     left.splice(left.indexOf(best), 1);
     used[best.field] = (used[best.field] ?? 0) + 1;
@@ -41,12 +42,13 @@ function reasonOf(r, x) {
   ].filter(Boolean).join(' ');
 }
 
+// 조심하라고 알릴 짝. 대출은 지원과 따로 두므로, 대출이 낀 짝은 그 지원의 화면에서만 알려 준다.
+const clashesOf = (r) => conflictsIn(r.supports.filter((x) => !x.hard && !x.aside)).filter(([a, b]) => a.open || b.open);
+
 function cautionsOf(r) {
-  // 대출은 지원과 따로 두므로, 대출이 낀 짝은 그 지원의 화면에서만 알려 준다.
-  const clashes = conflictsIn(r.supports.filter((x) => !x.hard && !x.aside)).filter(([a, b]) => a.open || b.open);
   const loans = r.supports.filter((x) => x.open && x.aside && !x.hard);
   return [
-    ...clashes.map(([a, b]) => conflictText(a, b)),
+    ...clashesOf(r).map(([a, b]) => conflictText(a, b)),
     r.ending.length > 0 && `${r.endingTitle.replace('끝나는 지원', '끝나는 지원이')} ${r.ending.length}건 있어요.`,
     loans.length > 0 && `${loans.some((x) => x.loan === 2) ? '대출과 주택연금' : '갚아야 하는 대출'} ${loans.length}건은 지원금이 아니라서 따로 두었어요.`,
   ].filter(Boolean);

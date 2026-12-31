@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { EXAMPLES } from '../public/rules/answers.js';
 import { Result } from '../public/rules/result.js';
 import { Support } from '../public/rules/support.js';
-import { checkedText, openedText, phonesIn, phonesOf, plainDates, whenText, words } from '../public/rules/words.js';
+import { openedText, phonesIn, phonesOf, plainDates, whenText, words } from '../public/rules/words.js';
 import { catalog, day } from './helpers.js';
 
 const jisu = (now = day(2026, 12, 31)) => new Result(EXAMPLES[0].make(), catalog, now);
@@ -22,12 +22,6 @@ test('신청 안내에서 전화번호를 찾는다', () => {
   assert.deepEqual(phonesIn('연중 · 주민센터 방문 · 보건복지상담센터 129', { contactLast: true }), [{ gu: '', number: '129' }]);
   assert.deepEqual(phonesIn('시간당 기본 12,790원. 2026-12-31까지'), []);
   assert.deepEqual(phonesIn('북구 062-410-6253, 동구 062-608-2114'), [{ gu: '북구', number: '062-410-6253' }, { gu: '동구', number: '062-608-2114' }]);
-});
-
-test('확인한 날과, 그 뒤에 고친 날을 적는다', () => {
-  const r = jisu();
-  assert.equal(checkedText(r.find('a3'), catalog), '2026년 12월 28일에 확인하고 12월 31일에 고친 내용이에요.');
-  assert.equal(checkedText(r.find('a20'), catalog), '2026년 12월 28일에 확인한 내용이에요.');
 });
 
 test('곧 끝나는데 자료에 그 날이 없으면 붙여 적는다', () => {

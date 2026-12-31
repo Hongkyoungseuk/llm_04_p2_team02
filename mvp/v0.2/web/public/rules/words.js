@@ -1,8 +1,6 @@
 // 자료에 적힌 글을 화면에 보여줄 말로 바꾼다. (app/lib/ui/common.dart, domain/phones.dart와 상세 화면의 글을 옮김)
 import { daysBetween, monthDay } from './util.js';
 
-const fullDay = (d) => `${d.getFullYear()}년 ${monthDay(d)}`;
-
 // "2026-11-13부터"를 "2026년 11월 13일부터"로. 뒤에 이어지는 "~04-30"도 함께 바꾼다.
 export function plainDates(text) {
   const day = /(?<![\d-])(20\d{2})-(\d{2})-(\d{2})(?![\d-]|\.\d)/g;
@@ -31,15 +29,6 @@ export function whenText(x, today) {
 
 // 지난 신청이 열린 날
 export const openedText = (last) => `${last.getFullYear()}년에는 ${monthDay(last)}에 열렸어요. 새 공고가 나왔는지 확인해 보세요.`;
-
-// 자료를 확인한 날과, 그 뒤에 고쳤으면 고친 날
-export function checkedText(x, catalog) {
-  const day = catalog.checkedAt;
-  if (!day) return '';
-  const fixed = catalog.news.filter((n) => (n.added.includes(x.dataKey) || x.dataKey in n.changed) && n.date > day).map((n) => n.date);
-  if (!fixed.length) return `${fullDay(day)}에 확인한 내용이에요.`;
-  return `${fullDay(day)}에 확인하고 ${monthDay(new Date(Math.max(...fixed)))}에 고친 내용이에요.`;
-}
 
 const FULL_NUMBER = /(?:(동구|서구|남구|북구|광산구) )?(?<![\d-])(0\d{1,2}-\d{3,4}(?:-\d{4})?|1\d{3}-\d{4})(?![\d-])/g;
 const SHORT_NUMBER = /(?<![\d,.-])1\d{2,3}(?![\d,.-]|개|원|명)/g;

@@ -27,14 +27,8 @@ export const groupsOf = (a) => new Set([...a.extra, ...(a.has('wed') ? ['marry']
 
 const agesText = (min, max) => (min === null ? `${max}세 이하` : max === null ? `${min}세 이상` : `${min}~${max}세`);
 
-// 팀원이 언제 조사했고, 공고를 직접 열어 봤는지.
-function checkedText(on, read) {
-  const date = on ? parseDay(on) : null;
-  const day = date ? `${date.getMonth() + 1}월 ${date.getDate()}일에 ` : '';
-  if (read === 'all') return `${day}공고나 공식 발표를 확인한 내용이에요.`;
-  if (read === 'part') return `${day}일부만 공고나 공식 발표로 확인한 내용이에요.`;
-  return `${day}조사한 내용이고, 공고는 아직 직접 열어 보지 않았어요.`;
-}
+// 팀원이 공고를 직접 열어 보지 못했으면 그 말. 다 확인했으면 빈 글.
+const readText = (read) => ({ all: '', part: '일부만 공고로 확인한 내용이에요.' })[read] ?? '공고는 아직 직접 열어 보지 않은 내용이에요.';
 
 // 오늘 신청을 받는지, 앞으로 열리는지, 언제 끝나는지. 접수 기간이 적혀 있으면 날짜에 맞춰 저절로 바뀐다.
 export function extraState(s, today) {
@@ -80,7 +74,7 @@ export function extraSupports(catalog, a, today, keep = new Set()) {
         opens: strings(s.opens).map(parseDay),
         loan: loanOf(s.loan),
         conflict: s.conflict == null ? '' : `x${s.conflict}`,
-        note: checkedText(s.on, s.read),
+        note: readText(s.read),
       }));
     }
   }

@@ -139,9 +139,18 @@ const planOrder = (items) => [...items].sort(([x, p], [y, q]) => {
 // 지금 할 수 있는 것부터. 결과를 기다리는 것은 할 일이 없으므로 뒤로 둔다.
 export const nextUp = (active) => active.find(([, p]) => p.stage !== 'waiting') ?? active[0];
 
+// 함께 받을 수 없는지. 자료에는 한쪽에만 적혀 있어도 서로 마찬가지다.
+export const inConflict = (a, b) => a.conflict === b.id || b.conflict === a.id;
+
 // 함께 받을 수 없는 지원의 짝
-export const conflictsIn = (items) =>
-  items.flatMap((a) => items.filter((b) => a.id < b.id && (a.conflict === b.id || b.conflict === a.id)).map((b) => [a, b]));
+export const conflictsIn = (items) => items.flatMap((a) => items.filter((b) => a.id < b.id && inConflict(a, b)).map((b) => [a, b]));
+
+// 나란히 비교할 둘. 지금 접수하는 것을 앞에 둔다. 하나라도 목록에 없거나 함께 받을 수 있는 짝이면 null.
+export function comparePair(r, idA, idB) {
+  const a = r.find(idA), b = r.find(idB);
+  if (!a || !b || !inConflict(a, b)) return null;
+  return b.open && !a.open ? [b, a] : [a, b];
+}
 
 export function conflictText(a, b) {
   const closed = [a, b].filter((x) => !x.open);

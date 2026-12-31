@@ -4,6 +4,8 @@ import { h, icon, lines } from './dom.js';
 
 export const heading = (text) => h('h1', { id: 'title', tabindex: -1 }, lines(text));
 export const glyph = (name) => h('span', { class: 'glyph' }, icon(name));
+// 로고. 그림 둘레에 빈자리가 있어 style.css에서 왼쪽으로 조금 당긴다.
+export const logo = () => h('img', { class: 'logo', src: '/logo.svg', alt: '광클', width: 356, height: 140 });
 export const small = (text) => text && h('small', {}, words(text));
 export const section = (title, ...children) => h('section', { class: 'box' }, h('h2', {}, title), children);
 export const listOf = (rows) => h('ul', { class: 'rows' }, rows.map((row) => h('li', {}, row)));

@@ -1,5 +1,6 @@
 // 추천 결과: AI에게 물어볼지 먼저 묻고, 먼저 볼 지원 세 건과 이유를 보여준다. (app/lib/ui/review/review_page.dart를 옮김)
 import { AI_WAIT_SECONDS } from './ai.js';
+import { compareRows } from './compare.js';
 import { ageBand } from './rules/review.js';
 import { VERDICT } from './rules/support.js';
 import { words } from './rules/words.js';
@@ -11,8 +12,8 @@ const plain = (text, onPress) => h('button', { type: 'button', class: 'plain', o
 const dots = (items) => h('ul', { class: 'dots' }, items.map((text) => h('li', {}, words(text))));
 
 // review: stage(ask 묻기 전, wait 기다리는 중, done 결과), shown(보여줄 추천), hasAi(AI의 답이 있는지), failed
-// on: ask 물어보기, show 그냥 보기, swap AI와 규칙 바꿔 보기, pick 지원 고르기, list 목록 보기
-export function reviewScreen({ a, r, review, on }) {
+// on: ask 물어보기, show 그냥 보기, swap AI와 규칙 바꿔 보기, pick 지원 고르기, home 메인화면 보기
+export function reviewScreen({ a, r, review, on, go }) {
   const { stage, shown, hasAi, failed } = review, frame = { otter: true, back: '이전' };
 
   if (stage === 'ask') {
@@ -36,7 +37,7 @@ export function reviewScreen({ a, r, review, on }) {
   }
 
   if (!shown.first.length) {
-    return pickFrame({ ...frame, title: '지금은 맞는\n지원이 없어요', subtitle: '상황이 바뀌면 조건을 바꿔 다시 볼 수 있어요.', bottom: big('목록 보기', on.list) });
+    return pickFrame({ ...frame, title: '지금은 맞는\n지원이 없어요', subtitle: '상황이 바뀌면 조건을 바꿔 다시 볼 수 있어요.', bottom: big('메인화면 보기', on.home) });
   }
 
   // 규칙이 적은 이유에는 판정이 이미 들어 있어서, AI가 적은 이유일 때만 판정을 따로 보여준다.
@@ -54,7 +55,7 @@ export function reviewScreen({ a, r, review, on }) {
     h('h2', { class: 'step-title' }, '먼저 볼 지원', h('small', {}, `${r.now.length}건 중 ${shown.first.length}건`)),
     h('ol', { class: 'firsts' }, shown.first.map(card)),
     hasAi && plain(shown.byAi ? 'AI 없이 고른 순서로 보기' : 'AI가 고른 순서로 보기', on.swap),
-    shown.cautions.length > 0 && h('section', { class: 'box warn cautions' }, h('h2', {}, '조심할 것'), dots(shown.cautions)),
+    shown.cautions.length > 0 && h('section', { class: 'box warn cautions' }, h('h2', {}, '조심할 것'), dots(shown.cautions), compareRows(shown.clashes, go)),
     shown.questions.length > 0 && [
       h('h2', { class: 'step-title' }, '먼저 확인할 것'),
       shown.questions.map(({ item, text, more }) => h('p', { class: 'ask-first' }, h('b', {}, item.short, more > 0 && h('small', {}, ` 외 ${more}가지`)), words(text))),
