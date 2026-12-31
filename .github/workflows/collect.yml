@@ -1,0 +1,33 @@
+# 매주 금요일 오전 9시 47분(한국 시간)쯤 새 지원 후보를 받아 data/collector/output/candidates.csv에 더합니다.
+# 키는 저장소 Settings → Secrets and variables → Actions의 DATA_GO_KR_KEY에 넣습니다.
+name: 새 지원 후보 수집
+
+on:
+  schedule:
+    - cron: '47 0 * * 5'   # UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: collect
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: 수집
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+        run: python3 data/collector/auto.py
+      - name: 바뀌었으면 올리기
+        run: |
+          file=data/collector/output/candidates.csv
+          if git diff --quiet -- "$file"; then echo "새로 바뀐 것 없음"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "안시현: 새 지원 후보 자동 수집" -- "$file"
+          git pull --rebase origin main
+          git push

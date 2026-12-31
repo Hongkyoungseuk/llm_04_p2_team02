@@ -40,3 +40,8 @@ python3 auto.py
 - 필요한 것: "대한민국 공공서비스(혜택) 정보" 인증키 (https://www.data.go.kr/data/15113968/openapi.do). 클라우드 환경의 Network secrets(`api.odcloud.kr`, `Authorization`, Prefix `Infuser`) 또는 환경 변수 `DATA_GO_KR_KEY`.
 - 한계: 보조금24 자료 값이며 공고 원문 대조가 아닙니다. 이름이 다르면 중복을 놓칩니다(12/31 시험: 손으로 찾은 12건 중 6건).
 - 실제 키로는 아직 시험하지 않았습니다(가짜 응답으로만 시험).
+
+### 매주 자동 실행 (GitHub Actions)
+
+`.github/workflows/collect.yml`이 금요일 오전 9시 47분(한국 시간)쯤 돌립니다. GitHub 사정으로 늦어질 수 있습니다.
+키는 저장소 Settings → Secrets and variables → Actions → `DATA_GO_KR_KEY`에 넣습니다. 바로 돌려 보려면 Actions 탭에서 `Run workflow`를 누릅니다.
