@@ -68,7 +68,7 @@ cp .env.example .env   # .env를 열어 GEMINI_API_KEY 값 넣기
 npm start
 ```
 
-<http://localhost:3000>을 엽니다. 키가 없으면 예시 질문만 답합니다. `.env`는 깃허브에 올리지 않습니다. 앱의 소스는 이 저장소에 없습니다.
+<http://localhost:3000>을 엽니다. 키가 없으면 예시 질문만 답합니다. `.env`는 깃허브에 올리지 않습니다. 앱의 소스와 실행 방법은 [mvp/v0.1/app](mvp/v0.1/app/README.md)에 있습니다.
 
 **알아둘 점**
 

@@ -30,7 +30,7 @@
 | 12/30 | **1차 배포본 (앱)** | <https://gwangju-app-3.vercel.app> | 박홍 | 팀 [리드미](readme.md) |
 | 12/30 12:29 | 앱을 다시 배포 | 같은 주소 | 박홍 | [이서림 확인 기록](이서림/qa/my-qa-1230.md) |
 
-- 앱(`gwangju-app-3`)의 소스는 저장소에 없습니다. 무엇이 언제 바뀌었는지는 확인 기록에 적힌 것만 압니다.
+- 앱(`gwangju-app-3`)의 소스는 12/31에 [mvp/v0.1/app](mvp/v0.1/app/README.md)로 올라왔습니다(박홍). 그전에 무엇이 언제 바뀌었는지는 확인 기록에 적힌 것만 압니다.
 - 시연용 주소는 <https://gwangju-app-3.vercel.app/?demo>입니다([영상 대본](video/script.md)).
 
 
