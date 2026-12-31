@@ -62,7 +62,7 @@
 **챗봇을 내 컴퓨터에서 실행하기** (Node.js 22 이상)
 
 ```bash
-cd 홍경석/MVP/v0.0.2
+cd mvp/v0.1/chat
 npm install
 cp .env.example .env   # .env를 열어 GEMINI_API_KEY 값 넣기
 npm start
