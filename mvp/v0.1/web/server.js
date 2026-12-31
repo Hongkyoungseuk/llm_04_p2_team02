@@ -6,6 +6,7 @@ import { extname, join, relative } from 'node:path';
 import { Readable } from 'node:stream';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { POST } from '../api/chat.js';
+import review from '../api/review.js';
 import { MOUNTS } from './mounts.js';
 
 const TYPES = {
@@ -27,15 +28,17 @@ export function fileFor(url) {
   return relative(dir, file).startsWith('..') || !TYPES[extname(file)] ? null : file;
 }
 
-// 버셀이 하는 것처럼 api/chat.js를 부른다.
-async function answerChat(req, res) {
-  if (req.method !== 'POST') {
-    res.writeHead(405).end();
-    return;
-  }
-  const headers = { 'x-real-ip': req.socket.remoteAddress };
-  const answer = await POST(new Request('http://localhost/api/chat', { method: 'POST', headers, body: Readable.toWeb(req), duplex: 'half' }));
-  res.writeHead(answer.status, { 'content-type': TYPES['.json'] }).end(await answer.text());
+// 버셀이 하는 것처럼 api 폴더의 파일을 부른다.
+const API = {
+  '/api/chat': (request) => (request.method === 'POST' ? POST(request) : new Response(null, { status: 405 })),
+  '/api/review': (request) => review.fetch(request),
+};
+
+async function callApi(req, res) {
+  const headers = new Headers({ ...req.headers, 'x-real-ip': req.socket.remoteAddress });
+  const body = ['GET', 'HEAD'].includes(req.method) ? undefined : Readable.toWeb(req);
+  const answer = await API[req.url](new Request(`http://${req.headers.host}${req.url}`, { method: req.method, headers, body, duplex: 'half' }));
+  res.writeHead(answer.status, Object.fromEntries(answer.headers)).end(Buffer.from(await answer.arrayBuffer()));
 }
 
 export const server = createServer(async (req, res) => {
@@ -44,8 +47,8 @@ export const server = createServer(async (req, res) => {
     res.writeHead(302, { location: '/chat/' }).end();
     return;
   }
-  if (req.url === '/api/chat') {
-    await answerChat(req, res);
+  if (Object.hasOwn(API, req.url)) {
+    await callApi(req, res);
     return;
   }
   const file = fileFor(req.url);
@@ -59,7 +62,7 @@ export const server = createServer(async (req, res) => {
 });
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
-  // Gemini 키는 chat/.env에 있을 때만 읽는다. 없으면 채팅은 예시 질문만 답한다.
+  // Gemini 키는 chat/.env에 있을 때만 읽는다. 없으면 채팅은 예시 질문만 답하고, 추천은 규칙이 고른다.
   const env = fileURLToPath(new URL('../chat/.env', import.meta.url));
   if (existsSync(env)) process.loadEnvFile(env);
   const port = Number(process.env.PORT) || 3200;

@@ -36,12 +36,14 @@ export function frame({ field, title, subtitle, chip, otter, bottom }, ...childr
     bottom && h('footer', { class: 'bottom' }, bottom));
 }
 
-// 고르는 화면의 틀: 조건 고르기처럼 큰 제목만 있다.
-export function pickFrame({ title, subtitle, bottom, back = true }, ...children) {
+// 고르는 화면의 틀: 조건 고르기처럼 큰 제목만 있다. otter는 제목 옆의 수달, back은 뒤로 가기의 글(빈 글이면 없음).
+export function pickFrame({ title, subtitle, bottom, back = '뒤로', otter }, ...children) {
   return h('div', { class: 'page' },
-    back ? backRow('뒤로') : h('header', { class: 'top' }),
+    back ? backRow(back) : h('header', { class: 'top' }),
     h('div', { class: 'body' },
-      h('div', { class: 'title' }, heading(title), h('p', {}, subtitle)),
+      h('div', { class: 'title' },
+        otter ? h('div', { class: 'with-otter' }, heading(title), h('img', { src: '/images/otter_look.webp', alt: '', width: 382, height: 480 })) : heading(title),
+        h('p', {}, subtitle)),
       h('div', { class: 'content' }, children)),
     h('footer', { class: 'bottom' }, bottom));
 }

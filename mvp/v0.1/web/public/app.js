@@ -1,11 +1,15 @@
-// 화면을 바꾸고 다시 그리는 곳. 고른 답은 이 기기에만 저장한다(store.js). 채팅 화면에는 나이와 구만 넘긴다.
+// 화면을 바꾸고 다시 그리는 곳. 고른 답은 이 기기에만 저장한다(store.js).
+// 채팅 화면에는 나이와 구만 넘기고, AI에는 이용자가 물어볼 때만 나이대, 구, 지원 목록을 보낸다.
+import { askAi } from './ai.js';
 import { loadCatalog } from './data.js';
 import { demoDay, demoScreen, isDemo } from './demo.js';
 import { pickScreen, planItemScreen, planScreen } from './plan.js';
 import { closedScreen, endingScreen, itemScreen, listScreen, mineScreen, priorityContent } from './results.js';
+import { reviewScreen } from './review.js';
 import { Answers } from './rules/answers.js';
 import { Plan } from './rules/plan.js';
 import { Result } from './rules/result.js';
+import { aiRequest, reviewByAi, reviewByRules } from './rules/review.js';
 import { FLOW, QUESTION_NAMES, SEGMENTS, STEPS, firstMissing } from './rules/steps.js';
 import { dateOnly } from './rules/util.js';
 import { contentOf } from './setup.js';
@@ -16,7 +20,7 @@ import { settle, toast } from './ui/toast.js';
 
 const RESULT_SCREENS = {
   list: listScreen, item: itemScreen, ending: endingScreen, closed: closedScreen, mine: mineScreen,
-  pick: pickScreen, plan: planScreen, planItem: planItemScreen,
+  review: reviewScreen, pick: pickScreen, plan: planScreen, planItem: planItemScreen,
 };
 const root = document.querySelector('#app');
 const demo = isDemo(location.search); // 시연용 주소로 열었는지
@@ -37,10 +41,11 @@ let plan = saved?.plan ?? new Plan(); // 내 계획에 담은 지원
 let catalog = null; // 지원 자료. 받는 동안은 null
 let failed = false; // 자료를 받지 못했는지
 let shownDay = null; // 마지막으로 그린 날
+let review = newReview(); // AI 추천을 어디까지 했는지
 const opened = new Set(); // 목록과 지원 고르기에서 "더 보기"를 누른 분야
 
 // 지금 보는 화면. step: 화면 이름, id: 지원 번호, edit: 내 조건에서 고치러 온 화면이면 몇 번째로 연 것인지,
-// fixing: 내 계획에서 더 고르러 온 것인지
+// fixing: 내 계획에서 더 고르러 온 것인지, onward: 추천 결과에서 이어서 고르러 온 것인지
 let here = first;
 
 const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -90,8 +95,10 @@ function goNext(event) {
     showQuestion(left[0]);
     return;
   }
+  const next = FLOW[FLOW.indexOf(here.step) + 1];
   if (here.edit) finishEdit();
-  else go({ step: FLOW[FLOW.indexOf(here.step) + 1] ?? 'list' });
+  else if (next) go({ step: next });
+  else openReview();
 }
 
 // 내 조건에서 하나를 바꿔 새로 물을 것이 생기면 그 화면까지 이어서 열고, 다 답하면 내 조건으로 돌아간다.
@@ -113,6 +120,7 @@ function reset(next = new Answers()) {
   answers = next;
   todosDone = new Set();
   plan = new Plan();
+  review = newReview();
   opened.clear();
   places.clear();
 }
@@ -139,6 +147,7 @@ function refreshButton() {
 
 function touch(edit) {
   edit();
+  review = newReview(); // 조건이 바뀌면 옛 추천은 쓰지 않는다
   save();
   refreshButton();
 }
@@ -147,6 +156,7 @@ function touch(edit) {
 function change(edit) {
   const before = new Set(missing()), { name, value } = document.activeElement ?? {};
   edit();
+  review = newReview();
   save();
   root.querySelector('.content').replaceChildren(...content());
   refreshButton();
@@ -169,6 +179,50 @@ const todos = {
     else todosDone.delete(key);
     save();
   },
+};
+
+// ── AI 추천 ──
+
+// stage: ask(물어보기 전), wait(기다리는 중), done(결과). answer: 검사를 통과한 AI의 답, showAi: 그 답을 보여주는 중인지, failed: 답하지 못했는지
+function newReview() {
+  return { stage: 'ask', answer: null, showAi: false, failed: false };
+}
+
+function openReview() {
+  review = newReview();
+  go({ step: 'review' });
+}
+
+// 지금 보여줄 추천. AI의 답이 없으면 규칙이 고른 것.
+const shownReview = (r) => (review.showAi && reviewByAi(r, review.answer)) || reviewByRules(r, plan.groups(r).received.map(([x]) => x.id));
+
+// 같은 화면에서 다음 모습으로 바꾸고 맨 위부터 보여준다.
+function turnReview(values) {
+  Object.assign(review, values);
+  if (here.step !== 'review') return;
+  render();
+  root.querySelector('h1').focus({ preventScroll: true });
+}
+
+async function askReview() {
+  const mine = review, r = resultNow();
+  turnReview({ stage: 'wait' });
+  const answer = await askAi(aiRequest(r)), good = reviewByAi(r, answer) !== null;
+  if (review !== mine) return; // 기다리는 동안 조건을 바꿨으면 옛 답은 버린다
+  if (mine.stage === 'wait') turnReview({ stage: 'done', answer: good ? answer : null, showAi: good, failed: !good });
+  else if (good) { // 기다리지 않고 보는 중이면 화면을 바꾸지 않고, 바꿔 볼 수 있게만 한다
+    mine.answer = answer;
+    if (here.step === 'review') redraw();
+  }
+}
+
+const reviewActions = {
+  ask: askReview,
+  show: () => turnReview({ stage: 'done' }),
+  swap: () => turnReview({ showAi: !review.showAi }),
+  open: (id) => go({ step: 'item', id }),
+  pick: () => go({ step: 'pick', onward: true }),
+  list: () => go({ step: 'list' }),
 };
 
 // ── 내 계획 고치기 ──
@@ -257,7 +311,10 @@ function screen() {
   try {
     if (!make) return questionScreen();
     const r = complete() ? resultNow() : null;
-    return make({ a: answers, r, demo, id: here.id, fixing: here.fixing, plan, act, go, todos, opened, openMore, edit: (step) => go({ step, edit: 1 }), finish: finishMine, forget });
+    const context = { a: answers, r, demo, plan, act, go, todos, opened, openMore, forget };
+    if (here.step === 'review') return make({ ...context, on: reviewActions, review: { ...review, shown: shownReview(r), hasAi: review.answer !== null } });
+    if (here.step === 'pick') return make({ ...context, first: shownReview(r).first.map(({ item }) => item), fixing: here.fixing, onward: here.onward });
+    return make({ ...context, id: here.id, edit: (step) => go({ step, edit: 1 }), finish: finishMine, again: openReview });
   } catch (error) {
     console.error(error);
     return noticeScreen('결과를\n만들지 못했어요', '처음부터 다시 고르기', forget);

@@ -10,6 +10,6 @@
   "scripts": {
     "start": "node web/server.js",
     "build": "node web/build.js",
-    "test": "node --test web/test/*.test.js chat/test/*.test.js"
+    "test": "node --test web/test/*.test.js chat/test/*.test.js app/server/test/*.test.js"
   }
 }

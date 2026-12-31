@@ -188,7 +188,7 @@ export function itemScreen({ r, id, plan, go, act }) {
 
 // ── 내 조건: 고른 답을 모아 보고 하나씩 바꾼다 ──
 
-export function mineScreen({ a, r, edit, finish, forget }) {
+export function mineScreen({ a, r, edit, finish, forget, again }) {
   const row = (step, value, empty) => rowButton({ key: step, onPress: () => edit(step) },
     h('span', { class: 'row-name' }, STEPS[step].label), h('span', { class: `row-text${empty ? ' empty' : ''}` }, value), icon('next'));
   const rows = FLOW.slice(1).filter((step) => step !== 'priority').map((step) => {
@@ -208,6 +208,7 @@ export function mineScreen({ a, r, edit, finish, forget }) {
     bottom: h('button', { type: 'button', class: 'big', onclick: finish }, firstMissing(a) === null ? '추천 혜택 보기' : '남은 질문에 답하기'),
   },
   h('div', { class: 'box' }, listOf(rows)),
-  h('p', { class: 'note' }, '고른 내용은 이 기기에만 저장해요. 채팅으로 물어볼 때만 나이와 구를 보내요.'),
+  r && h('div', { class: 'box line' }, rowButton({ key: 'again', onPress: again }, h('span', { class: 'row-text' }, h('b', {}, '추천 다시 받기')), icon('next'))),
+  h('p', { class: 'note' }, '고른 내용은 이 기기에만 저장해요. 채팅으로 물어볼 때는 나이와 구를, AI에게 추천을 물어볼 때는 나이대와 구, 지원 목록을 보내요.'),
   h('button', { type: 'button', class: 'danger', onclick: () => ask.showModal() }, '저장한 내용 모두 지우기'), ask);
 }

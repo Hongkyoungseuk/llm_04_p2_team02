@@ -11,7 +11,7 @@ export const demoDay = () => new Date(2026, 11, 30); // 2026년 12월 30일
 export function demoScreen(choose) {
   const day = demoDay();
   return pickFrame({
-    back: false,
+    back: '',
     title: '시연용\n예시 인물',
     subtitle: '모두 가상 인물이에요. 여기서 고른 내용은 이 창을 닫으면 지워져요.',
     bottom: h('button', { type: 'button', class: 'big', onclick: () => choose() }, '처음부터 직접 고르기'),

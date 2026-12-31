@@ -21,7 +21,7 @@ test('채팅 화면은 /chat/에서 열리고, 쓰는 파일이 모두 있다', 
   for (const url of urls) assert.ok(existsSync(fileFor(at(url))), url);
 });
 
-test('/chat은 /chat/으로 보내고, /api/chat은 챗봇의 답을 돌려준다', async () => {
+test('/chat은 /chat/으로 보내고, /api/chat과 /api/review는 서버의 답을 돌려준다', async () => {
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
   try {
@@ -35,6 +35,14 @@ test('/chat은 /chat/으로 보내고, /api/chat은 챗봇의 답을 돌려준�
     assert.ok((await answer.json()).items.length > 0);
     assert.equal((await ask('{')).status, 400);
     assert.equal((await fetch(`${base}/api/chat`)).status, 405);
+    // AI 추천: 박홍 님 서버가 답한다. 키가 없으면 AI를 부르지 않고 503
+    delete process.env.GEMINI_API_KEY;
+    const example = readFileSync(new URL('../../app/server/examples/jisu.json', import.meta.url), 'utf8');
+    const review = (options) => fetch(`${base}/api/review`, options);
+    assert.equal((await review({ method: 'POST', body: example })).status, 503);
+    assert.equal((await review({ method: 'POST', body: '{}' })).status, 400);
+    assert.equal((await review({ method: 'POST', body: example, headers: { origin: 'https://evil.test' } })).status, 403);
+    assert.equal((await review()).status, 405);
   } finally {
     server.closeAllConnections();
     server.close();

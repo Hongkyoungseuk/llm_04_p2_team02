@@ -32,7 +32,8 @@ export function planBar({ r, plan, go }) {
 
 // ── 지원 고르기: 누르면 바로 담긴다 ──
 
-export function pickScreen({ r, plan, fixing, go, act, opened, openMore }) {
+// first는 먼저 볼 지원. 맨 앞에 따로 보여준다. onward는 추천 결과에서 이어서 온 것인지로, 다 고르면 목록으로 간다.
+export function pickScreen({ r, plan, first, fixing, onward, go, act, opened, openMore }) {
   const picked = plan.groups(r).active.map(([x]) => x), clash = conflictsIn(picked)[0];
   const card = (x) => {
     const p = plan.of(x.id), on = plan.isActive(x.id), started = p !== null && p.stage !== 'picked';
@@ -48,7 +49,7 @@ export function pickScreen({ r, plan, fixing, go, act, opened, openMore }) {
       h('button', { type: 'button', class: 'see', 'data-key': `see ${x.id}`, 'aria-label': `${x.name} 자세히 보기`, onclick: () => go({ step: 'item', id: x.id }) }, '자세히'));
   };
   const group = (title, items, key) => {
-    const cut = items.length > KEEP + 1 && !opened.has(key), hidden = items.length - KEEP;
+    const cut = key && items.length > KEEP + 1 && !opened.has(key), hidden = items.length - KEEP;
     return items.length > 0 && h('section', { class: 'pick-group' },
       h('h2', {}, title, h('small', {}, `${items.length}건`)),
       h('div', { class: 'cards' }, (cut ? items.slice(0, KEEP) : items).map(card)),
@@ -60,10 +61,11 @@ export function pickScreen({ r, plan, fixing, go, act, opened, openMore }) {
     subtitle: `담은 지원으로 내 계획을 만들어요.${fixing ? '' : ' 안 담고 넘어가도 돼요.'}`,
     bottom: [
       h('p', { class: 'clash', role: 'status' }, clash && words(conflictText(...clash))),
-      bigButton(fixing ? `다 골랐어요 (${n}건)` : n ? `${n}건으로 내 화면 만들기` : '목록 보기', () => history.back()),
+      bigButton(fixing ? `다 골랐어요 (${n}건)` : n ? `${n}건으로 내 화면 만들기` : '목록 보기', () => (onward ? go({ step: 'list' }) : history.back())),
     ],
   },
-  r.rank.filter(({ field }) => field !== 'culture').map(({ field }) => group(FIELDS[field].name, r.inField(field), `pick ${field}`)),
+  group('먼저 볼 지원', first),
+  r.rank.filter(({ field }) => field !== 'culture').map(({ field }) => group(FIELDS[field].name, r.inField(field).filter((x) => !first.includes(x)), `pick ${field}`)),
   ((loans) => group(loanTitle(loans), loans, 'pick loan'))(r.supports.filter((x) => x.open && x.aside)));
 }
 
